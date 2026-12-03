@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panduan & Simulator Eksposur Sony a6300</title>
-  <!-- Memuat Tailwind CSS via CDN -->
+  <title>Sony a6300 Studio — Panduan &amp; Simulator Eksposur</title>
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Memuat Font Inter dan JetBrains Mono untuk HUD Kamera -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -22,6 +23,8 @@
             alpha: {
               50: '#fff7ed',
               100: '#ffedd5',
+              200: '#fed7aa',
+              400: '#fb923c',
               500: '#f97316',
               600: '#ea580c',
               700: '#c2410c',
@@ -32,163 +35,191 @@
     };
   </script>
   <style>
-    /* Kustomisasi slider agar rapi dan nyaman disentuh di perangkat mobile */
+    /* Slider ergonomis ramah sentuhan jempol di HP */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      height: 8px;
+      height: 10px;
       border-radius: 9999px;
-      background: #e2e8f0;
+      background: #cbd5e1;
       outline: none;
+      touch-action: pan-y;
+    }
+    .dark input[type="range"] {
+      background: #334155;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #ea580c;
       border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.12s ease;
     }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      border-color: #0f172a;
+    }
+    input[type="range"]::-webkit-slider-thumb:active,
     input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
-      background: #c2410c;
+      transform: scale(1.12);
+      background: #f97316;
     }
     input[type="range"]:disabled {
-      opacity: 0.55;
+      opacity: 0.45;
       cursor: not-allowed;
     }
     input[type="range"]:disabled::-webkit-slider-thumb {
       background: #64748b;
-      cursor: not-allowed;
       transform: none;
     }
-    /* Animasi kedipan rana (shutter flash) */
+
+    /* Animasi kedipan rana (Shutter Flash) */
     @keyframes shutterBlink {
       0% { opacity: 0; }
-      20% { opacity: 0.95; }
+      18% { opacity: 0.96; }
       100% { opacity: 0; }
     }
     .animate-shutter {
       animation: shutterBlink 0.28s ease-out forwards;
     }
-    /* Animasi muncul halus untuk panel tab */
+
+    /* Transisi panel tab */
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .tab-panel {
-      animation: fadeSlide 0.22s ease-out;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    /* Hilangkan scrollbar kasar pada strip skenario mobile namun tetap bisa di-scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-alpha-100 selection:text-alpha-700 pb-24 md:pb-12">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-alpha-100 selection:text-alpha-700 pb-24 md:pb-12 transition-colors duration-200">
 
-  <!-- Header Utama & Navigasi Tab Desktop -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Identitas Aplikasi -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
-          <span class="font-bold text-lg tracking-tight text-alpha-500">&alpha;</span>
+  <!-- ===================================================================== -->
+  <!-- HEADER UTAMA & NAVIGASI DESKTOP + TOMBOL TEMA TERANG / GELAP          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <!-- Logo Sony Alpha Style -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-700 text-white flex items-center justify-center shadow-sm shrink-0">
+          <span class="font-extrabold text-lg tracking-tight text-alpha-500">&alpha;</span>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Sony a6300 Studio</h1>
-          <p class="text-xs text-slate-500 hidden sm:block">Panduan Praktis &amp; Simulator Segitiga Eksposur</p>
+        <div class="truncate">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">Sony a6300 Studio</h1>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-alpha-500/15 text-alpha-600 dark:text-alpha-400">ILCE-6300</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Panduan Interaktif Mode P/A/S/M &amp; Simulator Eksposur</p>
         </div>
       </div>
 
-      <!-- Navigasi Tab untuk Desktop (Tampil mulai ukuran md) -->
-      <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" aria-label="Navigasi Utama">
-        <button data-tab="simulator" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-alpha-600 shadow-sm">
-          Simulasi Eksposur
+      <!-- Navigasi Tab Desktop (4 Menu Utama) -->
+      <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700" aria-label="Navigasi Utama">
+        <button data-tab="simulator" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-alpha-600 dark:text-alpha-400 shadow-sm">
+          Simulator
         </button>
-        <button data-tab="modes" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-          Panduan Mode
+        <button data-tab="modes" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Mode Dial
         </button>
-        <button data-tab="controls" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-          Cara Atur di a6300
+        <button data-tab="controls" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Kontrol a6300
+        </button>
+        <button data-tab="challenges" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+          <span>Tantangan</span>
+          <span id="desktop-challenge-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-alpha-500/15 text-alpha-600 dark:text-alpha-400">0/4</span>
         </button>
       </nav>
+
+      <!-- Tombol Ganti Tema Terang (Studio Light) / Gelap (Alpha Dark) -->
+      <button id="theme-toggle-btn" class="px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0" title="Ganti Tema Studio Light / Alpha Dark">
+        <svg id="theme-icon-sun" class="w-4 h-4 text-amber-500 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        <svg id="theme-icon-moon" class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <span id="theme-label" class="hidden sm:inline">Alpha Dark</span>
+      </button>
     </div>
   </header>
 
-  <!-- Konten Utama -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7">
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA                                                          -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-6">
 
     <!-- =================================================================== -->
-    <!-- TAB 1: SIMULASI EKSPOSUR (SIMULATOR INTERAKTIF)                     -->
+    <!-- TAB 1: SIMULATOR SEGITIGA EKSPOSUR & MODE P/A/S/M                   -->
     <!-- =================================================================== -->
-    <section id="tab-simulator" class="tab-panel space-y-6">
-      <!-- Baris Pengaturan Cepat: Kondisi Cahaya & Mode Pemotretan -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <!-- Pilih Kondisi Cahaya -->
-        <div class="space-y-1.5">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">1. Kondisi Cahaya Lingkungan</span>
-          <div class="flex flex-wrap gap-2" id="lighting-selector">
-            <button data-ev="15" class="light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-alpha-50 border-alpha-500 text-alpha-700">
-              ☀️ Siang Terik (EV 15)
-            </button>
-            <button data-ev="11" class="light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50">
-              ⛅ Mendung / Indoor Terang (EV 11)
-            </button>
-            <button data-ev="7" class="light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50">
-              🌆 Sore / Ruangan Redup (EV 7)
-            </button>
-          </div>
+    <section id="tab-simulator" class="tab-panel space-y-4 sm:space-y-6">
+
+      <!-- Strip Pilihan 4 Skenario Pemotretan (Horizontal Scroll di HP) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">1. Pilih Skenario Pemotretan</span>
+          <span id="scene-ev-pill" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cahaya: EV 14</span>
         </div>
-
-        <!-- Pilih Mode Pemotretan (A / S / M) -->
-        <div class="space-y-1.5">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">2. Mode Dial Kamera</span>
-          <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto" id="mode-selector">
-            <button data-mode="A" class="cam-mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
-              Mode A <span class="font-normal hidden sm:inline">(Aperture)</span>
-            </button>
-            <button data-mode="S" class="cam-mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
-              Mode S <span class="font-normal hidden sm:inline">(Shutter)</span>
-            </button>
-            <button data-mode="M" class="cam-mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-alpha-600 shadow-sm">
-              Mode M <span class="font-normal hidden sm:inline">(Manual)</span>
-            </button>
-          </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5" id="scenario-selector">
+          <button data-scene="portrait" class="scene-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-alpha-50 dark:bg-alpha-500/15 border-alpha-500 text-alpha-700 dark:text-alpha-300">
+            ☀️ Potret Outdoor Siang
+          </button>
+          <button data-scene="cyclist" class="scene-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-alpha-400">
+            🚴 Aksi Pesepeda Cepat
+          </button>
+          <button data-scene="cafe" class="scene-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-alpha-400">
+            ☕ Kafe Indoor Redup
+          </button>
+          <button data-scene="waterfall" class="scene-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-alpha-400">
+            🌊 Pemandangan Air Terjun
+          </button>
         </div>
       </div>
 
-      <!-- Grid Utama Simulator: Viewfinder Kiri/Atas + Panel Kontrol Kanan/Bawah -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Layout Utama: Sticky Viewfinder di HP + Panel Kontrol Jempol -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
-        <!-- Kolom Kiri (7 kolom di desktop): Layar Viewfinder Sony a6300 & Evaluasi -->
-        <div class="lg:col-span-7 space-y-4">
-          <!-- Bingkai Layar Kamera -->
-          <div class="bg-slate-900 rounded-2xl p-2 sm:p-3 shadow-lg border border-slate-800">
-            <!-- Bar Info Atas Viewfinder -->
-            <div class="flex items-center justify-between px-2 pb-2 text-[11px] font-mono text-slate-300">
-              <div class="flex items-center gap-2.5">
-                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white font-bold" id="hud-top-mode">M</span>
-                <span>RAW+J</span>
-                <span class="text-emerald-400">AF-C</span>
-                <span class="hidden sm:inline text-slate-400">24MP 3:2</span>
+        <!-- =============================================================== -->
+        <!-- KOLOM VIEWFINDER (STICKY DI ATAS LAYAR HP SAAT SCROLL KONTROL)  -->
+        <!-- =============================================================== -->
+        <div class="lg:col-span-7 sticky top-14 sm:top-16 z-30 lg:static space-y-3">
+          <div class="bg-slate-900 rounded-2xl p-2 sm:p-3 shadow-xl border border-slate-800">
+            <!-- Bar OSD Atas Viewfinder Sony a6300 -->
+            <div class="flex items-center justify-between px-1.5 pb-1.5 text-[10px] sm:text-[11px] font-mono text-slate-200">
+              <div class="flex items-center gap-1.5 sm:gap-2">
+                <span id="hud-top-mode" class="px-1.5 py-0.5 rounded bg-alpha-600 text-white font-bold">P</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">RAW+J</span>
+                <span class="text-emerald-400 font-bold">AF-C</span>
+                <span class="hidden sm:inline text-slate-400">24M 3:2</span>
               </div>
-              <div class="flex items-center gap-3">
-                <button id="toggle-grid-btn" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors cursor-pointer" title="Aktifkan/Matikan Garis Bantu Rule of 3rds">
-                  Grid: OFF
+              <div class="flex items-center gap-2">
+                <button id="toggle-hist-btn" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors cursor-pointer" title="Tampilkan/Sembunyikan Histogram">
+                  HIST
+                </button>
+                <button id="toggle-grid-btn" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors cursor-pointer" title="Garis Bantu Rule of 3rds">
+                  GRID
                 </button>
                 <span class="flex items-center gap-1 text-emerald-400">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><rect x="4" y="9" width="11" height="6" fill="currentColor"/></svg>
-                  92%
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><rect x="4" y="9" width="12" height="6" fill="currentColor"/></svg>
+                  <span class="hidden sm:inline">94%</span>
                 </span>
               </div>
             </div>
 
-            <!-- Area Kanvas Prosedural -->
-            <div class="relative w-full aspect-[3/2] bg-slate-950 rounded-xl overflow-hidden select-none">
+            <!-- Area Kanvas Prosedural (Tinggi ~36vh di HP agar pas dengan kontrol di bawah) -->
+            <div class="relative w-full h-[35vh] min-h-[210px] max-h-[300px] lg:h-auto lg:max-h-none lg:aspect-[3/2] bg-slate-950 rounded-xl overflow-hidden select-none">
               <canvas id="viewfinder-canvas" class="w-full h-full block"></canvas>
 
-              <!-- Overlay Garis Bantu Rule of 3rds -->
+              <!-- Garis Bantu Rule of 3rds -->
               <div id="rule-of-thirds" class="hidden absolute inset-0 pointer-events-none">
                 <div class="w-full h-full grid grid-cols-3 grid-rows-3">
                   <div class="border-r border-b border-white/25"></div>
@@ -203,279 +234,357 @@
                 </div>
               </div>
 
-              <!-- Peringatan Camera Shake di Viewfinder -->
-              <div id="hud-shake-warning" class="hidden absolute top-3 left-3 bg-amber-500/90 text-slate-950 px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
-                <span>Goyangan Tangan! (&lt; 1/60)</span>
+              <!-- Histogram Real-time Khas OSD Sony a6300 -->
+              <div id="histogram-box" class="absolute bottom-2.5 right-2.5 bg-black/75 backdrop-blur-xs border border-white/20 rounded-lg p-1.5 pointer-events-none">
+                <canvas id="histogram-canvas" width="96" height="44" class="block"></canvas>
               </div>
 
-              <!-- Overlay Kedipan Rana (Shutter) -->
+              <!-- Badge Peringatan Camera Shake -->
+              <div id="hud-shake-warning" class="hidden absolute top-2.5 left-2.5 bg-amber-500/95 text-slate-950 px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-bold flex items-center gap-1 shadow">
+                <span>⚠️ Goyangan Tangan (&lt;1/60)</span>
+              </div>
+
+              <!-- Badge Mode Program Shift (P*) aktif -->
+              <div id="hud-pshift-badge" class="hidden absolute top-2.5 right-2.5 bg-alpha-600/95 text-white px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-mono font-bold shadow">
+                P* Shift Aktif
+              </div>
+
+              <!-- Overlay Kedipan Rana -->
               <div id="shutter-flash" class="pointer-events-none absolute inset-0 bg-black opacity-0"></div>
             </div>
 
-            <!-- HUD Bawah Bergaya Layar Sony a6300 -->
-            <div class="mt-2.5 bg-black/90 rounded-xl px-3 py-2.5 border border-slate-800 font-mono text-white">
-              <div class="grid grid-cols-4 gap-2 items-center text-center">
-                <!-- Shutter Speed -->
-                <div class="flex flex-col items-center">
-                  <span class="text-[10px] text-slate-400 font-sans uppercase">Shutter</span>
-                  <span id="hud-shutter" class="text-sm sm:text-base font-bold text-white">1/250</span>
+            <!-- Bar Info Bawah OSD Sony a6300 + Tombol Jepret Cepat di HP -->
+            <div class="mt-2 bg-black/95 rounded-xl px-2.5 py-2 border border-slate-800 font-mono text-white flex items-center justify-between gap-2">
+              <div class="grid grid-cols-4 gap-1.5 sm:gap-3 items-center text-center flex-1">
+                <div>
+                  <span class="text-[9px] text-slate-400 font-sans uppercase block leading-none">Shutter</span>
+                  <span id="hud-shutter" class="text-xs sm:text-base font-bold text-white">1/250</span>
                 </div>
-                <!-- Aperture -->
-                <div class="flex flex-col items-center">
-                  <span class="text-[10px] text-slate-400 font-sans uppercase">Aperture</span>
-                  <span id="hud-aperture" class="text-sm sm:text-base font-bold text-white">F2.8</span>
+                <div>
+                  <span class="text-[9px] text-slate-400 font-sans uppercase block leading-none">Aperture</span>
+                  <span id="hud-aperture" class="text-xs sm:text-base font-bold text-white">F4.0</span>
                 </div>
-                <!-- Exposure Meter (MM) -->
-                <div class="flex flex-col items-center">
-                  <span class="text-[10px] text-slate-400 font-sans uppercase flex items-center gap-1">
-                    <span class="bg-white text-black px-1 rounded text-[9px] font-bold">M.M.</span>
+                <div>
+                  <span class="text-[9px] text-slate-400 font-sans uppercase flex items-center justify-center gap-1 leading-none">
+                    <span id="hud-meter-label" class="bg-white text-black px-1 rounded text-[8px] font-extrabold">EV</span>
                     <span id="hud-ev-num" class="text-emerald-400 font-bold">+0.0</span>
                   </span>
-                  <!-- Skala -2 .. 0 .. +2 -->
-                  <div class="w-full max-w-[110px] mt-1">
-                    <div class="relative h-2 bg-slate-800 rounded-full overflow-hidden">
-                      <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-white/60 -translate-x-1/2"></div>
-                      <div id="hud-ev-marker" class="absolute top-0 bottom-0 w-2.5 rounded-full bg-emerald-400 transition-all duration-150 -translate-x-1/2" style="left: 50%;"></div>
-                    </div>
-                    <div class="flex justify-between text-[9px] text-slate-400 mt-0.5 leading-none">
-                      <span>-2</span><span>-1</span><span>0</span><span>+1</span><span>+2</span>
+                  <div class="w-full max-w-[92px] mx-auto mt-1">
+                    <div class="relative h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                      <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-white/70 -translate-x-1/2"></div>
+                      <div id="hud-ev-marker" class="absolute top-0 bottom-0 w-2 rounded-full bg-emerald-400 transition-all duration-150 -translate-x-1/2" style="left: 50%;"></div>
                     </div>
                   </div>
                 </div>
-                <!-- ISO -->
-                <div class="flex flex-col items-center">
-                  <span class="text-[10px] text-slate-400 font-sans uppercase">ISO</span>
-                  <span id="hud-iso" class="text-sm sm:text-base font-bold text-alpha-500">100</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tombol Ambil Foto & Preset Skenario Cepat -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-sm font-bold text-slate-900">Uji Hasil Jepretan</h2>
-                <p class="text-xs text-slate-500">Tekan tombol rana untuk melihat analisis eksposur, bokeh, gerakan, &amp; noise.</p>
-              </div>
-              <button id="shutter-btn" class="px-5 py-3 rounded-xl bg-alpha-600 hover:bg-alpha-700 active:scale-[0.98] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-                <span>Ambil Foto (Shutter)</span>
-              </button>
-            </div>
-
-            <!-- Preset Skenario Cepat -->
-            <div class="pt-3 border-t border-slate-100">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block mb-2">Preset Skenario Cepat</span>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <button data-preset="portrait" class="preset-btn px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-alpha-50 border border-slate-200 hover:border-alpha-300 text-xs font-semibold text-slate-700 hover:text-alpha-700 transition-all cursor-pointer text-center">
-                  👤 Potret Bokeh
-                </button>
-                <button data-preset="freeze" class="preset-btn px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-alpha-50 border border-slate-200 hover:border-alpha-300 text-xs font-semibold text-slate-700 hover:text-alpha-700 transition-all cursor-pointer text-center">
-                  🚴 Bekukan Gerakan
-                </button>
-                <button data-preset="landscape" class="preset-btn px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-alpha-50 border border-slate-200 hover:border-alpha-300 text-xs font-semibold text-slate-700 hover:text-alpha-700 transition-all cursor-pointer text-center">
-                  🏔️ Pemandangan Tajam
-                </button>
-                <button data-preset="lowlight" class="preset-btn px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-alpha-50 border border-slate-200 hover:border-alpha-300 text-xs font-semibold text-slate-700 hover:text-alpha-700 transition-all cursor-pointer text-center">
-                  🌆 Indoor Redup
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel Evaluasi Hasil Foto (Muncul setelah tombol Shutter ditekan) -->
-          <div id="evaluation-panel" class="hidden bg-white rounded-2xl border-2 border-alpha-200 p-4 sm:p-5 shadow-sm space-y-4">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <span class="w-9 h-9 rounded-xl bg-alpha-100 text-alpha-700 flex items-center justify-center font-bold text-lg">📸</span>
                 <div>
-                  <h3 class="text-base font-bold text-slate-900">Evaluasi Hasil Foto</h3>
-                  <p id="eval-settings-summary" class="text-xs font-mono text-slate-500">Mode M • f/2.8 • 1/250 • ISO 100</p>
+                  <span class="text-[9px] text-slate-400 font-sans uppercase block leading-none">ISO</span>
+                  <span id="hud-iso" class="text-xs sm:text-base font-bold text-alpha-400">100</span>
                 </div>
               </div>
-              <button id="close-eval-btn" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition-colors cursor-pointer" aria-label="Tutup Evaluasi">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+
+              <!-- Tombol Jepret Foto Terintegrasi (Mudah Dijangkau Jempol) -->
+              <button id="shutter-btn" class="px-3 sm:px-4 py-2 rounded-xl bg-alpha-600 hover:bg-alpha-500 active:scale-95 text-white font-sans font-bold text-xs shadow-md flex items-center gap-1.5 transition-all cursor-pointer shrink-0" title="Ambil Foto & Simpan ke Galeri Perbandingan">
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-white bg-white/25 inline-block"></span>
+                <span>Jepret</span>
               </button>
             </div>
+          </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="eval-cards">
-              <!-- Diisi secara dinamis oleh JavaScript -->
-            </div>
-
-            <div id="eval-tip" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <!-- Tips otomatis -->
-            </div>
+          <!-- Galeri Bandingkan Jepretan (Desktop tampil di bawah viewfinder, di HP tampil rapi di bawah kontrol) -->
+          <div class="hidden lg:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3" id="gallery-desktop-slot">
+            <!-- Diisi otomatis dari #gallery-card -->
           </div>
         </div>
 
-        <!-- Kolom Kanan (5 kolom di desktop): Slider Interaktif Segitiga Eksposur -->
-        <div class="lg:col-span-5 space-y-4">
+        <!-- =============================================================== -->
+        <!-- KOLOM KONTROL KAMERA (PEMILIH MODE P/A/S/M & SLIDER JEMPOL)     -->
+        <!-- =============================================================== -->
+        <div class="lg:col-span-5 space-y-3.5 sm:space-y-4">
 
-          <!-- KARTU 1: APERTURE -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-3">
+          <!-- Pemilih Mode Dial Kamera: P, A, S, M -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">2. Pilih Mode Dial (P / A / S / M)</span>
+              <span id="mode-role-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-alpha-50 dark:bg-alpha-500/15 text-alpha-700 dark:text-alpha-300">Program Auto</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700" id="mode-selector">
+              <button data-mode="P" class="cam-mode-btn py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white dark:bg-slate-900 text-alpha-600 dark:text-alpha-400 shadow-sm">
+                P <span class="block text-[10px] font-medium opacity-80">Program</span>
+              </button>
+              <button data-mode="A" class="cam-mode-btn py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-slate-600 dark:text-slate-300">
+                A <span class="block text-[10px] font-medium opacity-80">Aperture</span>
+              </button>
+              <button data-mode="S" class="cam-mode-btn py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-slate-600 dark:text-slate-300">
+                S <span class="block text-[10px] font-medium opacity-80">Shutter</span>
+              </button>
+              <button data-mode="M" class="cam-mode-btn py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-slate-600 dark:text-slate-300">
+                M <span class="block text-[10px] font-medium opacity-80">Manual</span>
+              </button>
+            </div>
+
+            <!-- Penjelasan singkat cara kerja mode aktif -->
+            <p id="mode-helper-text" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/70 rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-700/70">
+              <strong>Mode P (Program Auto):</strong> Kamera memilih kombinasi Aperture &amp; Shutter Speed otomatis. Geser <strong>Program Shift (P*)</strong> untuk menukar pasangan bukaan &amp; kecepatan tanpa mengubah kecerahan foto!
+            </p>
+          </div>
+
+          <!-- KARTU KHUSUS MODE P: PROGRAM SHIFT (P*) & EXPOSURE COMPENSATION -->
+          <div id="mode-p-panel" class="bg-gradient-to-br from-alpha-50 to-orange-50/40 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-alpha-300 dark:border-alpha-500/40 p-4 shadow-sm space-y-4">
+            <!-- Kontrol Program Shift (P*) -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Program Shift (P*)</h3>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-alpha-600 text-white">Control Dial</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 dark:text-slate-400">Geser pasangan Aperture &amp; Shutter dengan EV tetap</p>
+                </div>
+                <span id="pshift-val-display" class="font-mono text-sm font-bold text-alpha-700 dark:text-alpha-400 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-alpha-200 dark:border-slate-700">P (Default)</span>
+              </div>
+              <input id="pshift-slider" type="range" min="-4" max="4" step="1" value="0" class="w-full" />
+              <div class="flex justify-between text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                <span>&larr; Bukaan Lebar (Bokeh)</span>
+                <span>Shutter Cepat (Beku) &rarr;</span>
+              </div>
+            </div>
+
+            <!-- Kontrol Exposure Compensation (+/- EV) -->
+            <div class="pt-3 border-t border-alpha-200/80 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Exposure Compensation (+/- EV)</h4>
+                  <p class="text-[11px] text-slate-600 dark:text-slate-400">Perintahkan kamera membuat foto lebih terang/gelap</p>
+                </div>
+                <span id="expcomp-val-display" class="font-mono text-sm font-bold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">0.0 EV</span>
+              </div>
+              <input id="expcomp-slider" type="range" min="-20" max="20" step="3" value="0" class="w-full" />
+              <div class="flex justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <span>-2.0 EV (Lebih Gelap)</span>
+                <span>0.0</span>
+                <span>+2.0 EV (Lebih Terang)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU APERTURE (BUKAAN LENSA) -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-3">
-                <!-- Ilustrasi SVG Diafragma Animasi -->
-                <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
-                  <svg class="w-9 h-9" viewBox="0 0 40 40">
+                <!-- Ilustrasi Diafragma Animasi -->
+                <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0">
+                  <svg class="w-8 h-8" viewBox="0 0 40 40">
                     <circle cx="20" cy="20" r="18" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <!-- Lubang diafragma yang membesar/mengecil -->
-                    <circle id="aperture-svg-hole" cx="20" cy="20" r="12" fill="#f97316" class="transition-all duration-200"/>
+                    <circle id="aperture-svg-hole" cx="20" cy="20" r="10" fill="#f97316" class="transition-all duration-200"/>
                     <circle cx="20" cy="20" r="18" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
                   </svg>
                 </div>
                 <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Aperture (Bukaan)</h3>
-                    <span id="aperture-auto-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">AUTO (Mode S)</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Aperture (Bukaan)</h3>
+                    <span id="aperture-auto-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300">AUTO</span>
                   </div>
-                  <p class="text-xs text-slate-500">Mengatur cahaya &amp; efek bokeh latar</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Kedalaman ruang tajam &amp; bokeh</p>
                 </div>
               </div>
-              <span id="aperture-val-display" class="font-mono text-lg font-bold text-alpha-600">f/2.8</span>
+              <span id="aperture-val-display" class="font-mono text-base sm:text-lg font-bold text-alpha-600 dark:text-alpha-400">f/4.0</span>
             </div>
 
-            <input id="aperture-slider" type="range" min="0" max="9" step="1" value="3" class="w-full" />
+            <input id="aperture-slider" type="range" min="0" max="9" step="1" value="5" class="w-full" />
 
-            <div class="flex justify-between text-[11px] font-medium text-slate-500">
+            <div class="flex justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
               <span>f/1.4 (Bokeh Kuat)</span>
-              <span id="aperture-effect-label" class="text-slate-800 font-semibold">Latar Buram</span>
+              <span id="aperture-effect-label" class="text-slate-800 dark:text-slate-200 font-semibold">Latar Lembut</span>
               <span>f/16 (Tajam Merata)</span>
             </div>
           </div>
 
-          <!-- KARTU 2: SHUTTER SPEED -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-3">
+          <!-- KARTU SHUTTER SPEED (KECEPATAN RANA) -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-3">
-                <!-- Ilustrasi Mini Shutter / Gerakan -->
-                <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center shrink-0 text-white">
-                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0 text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="12" cy="13" r="8" class="text-slate-400"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 2.5" class="text-alpha-500"/>
                     <path stroke-linecap="round" d="M9 2h6"/>
                   </svg>
                 </div>
                 <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Shutter Speed</h3>
-                    <span id="shutter-auto-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">AUTO (Mode A)</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Shutter Speed</h3>
+                    <span id="shutter-auto-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300">AUTO</span>
                   </div>
-                  <p class="text-xs text-slate-500">Membekukan aksi atau efek gerak</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Bekukan aksi atau efek gerak halus</p>
                 </div>
               </div>
-              <span id="shutter-val-display" class="font-mono text-lg font-bold text-alpha-600">1/250</span>
+              <span id="shutter-val-display" class="font-mono text-base sm:text-lg font-bold text-alpha-600 dark:text-alpha-400">1/250</span>
             </div>
 
             <input id="shutter-slider" type="range" min="0" max="12" step="1" value="8" class="w-full" />
 
-            <div class="flex justify-between text-[11px] font-medium text-slate-500">
-              <span>1" (Blur Gerak)</span>
-              <span id="shutter-effect-label" class="text-slate-800 font-semibold">Cukup Tajam</span>
-              <span>1/4000 (Beku)</span>
+            <div class="flex justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <span>1" (Motion Blur)</span>
+              <span id="shutter-effect-label" class="text-slate-800 dark:text-slate-200 font-semibold">Aman Genggam</span>
+              <span>1/4000 (Freeze)</span>
             </div>
 
-            <!-- Indikator Peringatan Camera Shake -->
-            <div id="slider-shake-alert" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800 flex items-center gap-2">
-              <span class="text-base">⚠️</span>
-              <span><strong>Risiko Camera Shake:</strong> Di bawah <code>1/60</code>, gunakan tripod agar foto tidak goyang.</span>
+            <div id="slider-shake-alert" class="hidden rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 px-3 py-2 text-[11px] text-amber-800 dark:text-amber-300">
+              ⚠️ <strong>Risiko Camera Shake:</strong> Di bawah <code>1/60</code>, gunakan tripod agar foto tidak berbayang.
             </div>
           </div>
 
-          <!-- KARTU 3: ISO -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-3">
+          <!-- KARTU ISO (SENSITIVITAS SENSOR) -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-3">
-                <!-- Ilustrasi Mini Sensor / Noise -->
-                <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
-                  <div class="grid grid-cols-3 gap-1" id="iso-mini-grid">
-                    <span class="w-2 h-2 rounded-xs bg-alpha-500/40"></span>
-                    <span class="w-2 h-2 rounded-xs bg-alpha-500/80"></span>
-                    <span class="w-2 h-2 rounded-xs bg-alpha-500/40"></span>
-                    <span class="w-2 h-2 rounded-xs bg-alpha-500/80"></span>
-                    <span class="w-2 h-2 rounded-xs bg-alpha-500"></span>
-                    <span class="w-2 h-2 rounded-xs bg-alpha-500/80"></span>
-                    <span class="w-2 h-2 rounded-xs bg-alpha-500/40"></span>
-                    <span class="w-2 h-2 rounded-xs bg-alpha-500/80"></span>
-                    <span class="w-2 h-2 rounded-xs bg-alpha-500/40"></span>
+                <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0">
+                  <div class="grid grid-cols-3 gap-1">
+                    <span class="w-1.5 h-1.5 rounded-xs bg-alpha-500/40"></span>
+                    <span class="w-1.5 h-1.5 rounded-xs bg-alpha-500/90"></span>
+                    <span class="w-1.5 h-1.5 rounded-xs bg-alpha-500/40"></span>
+                    <span class="w-1.5 h-1.5 rounded-xs bg-alpha-500/90"></span>
+                    <span class="w-1.5 h-1.5 rounded-xs bg-alpha-500"></span>
+                    <span class="w-1.5 h-1.5 rounded-xs bg-alpha-500/90"></span>
+                    <span class="w-1.5 h-1.5 rounded-xs bg-alpha-500/40"></span>
+                    <span class="w-1.5 h-1.5 rounded-xs bg-alpha-500/90"></span>
+                    <span class="w-1.5 h-1.5 rounded-xs bg-alpha-500/40"></span>
                   </div>
                 </div>
                 <div>
-                  <h3 class="text-sm sm:text-base font-bold text-slate-900">ISO (Sensitivitas)</h3>
-                  <p class="text-xs text-slate-500">Kepekaan cahaya &amp; tingkat noise</p>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white">ISO (Sensitivitas)</h3>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Kepekaan sensor &amp; tingkat bintik noise</p>
                 </div>
               </div>
-              <span id="iso-val-display" class="font-mono text-lg font-bold text-alpha-600">100</span>
+              <span id="iso-val-display" class="font-mono text-base sm:text-lg font-bold text-alpha-600 dark:text-alpha-400">100</span>
             </div>
 
             <input id="iso-slider" type="range" min="0" max="8" step="1" value="0" class="w-full" />
 
-            <div class="flex justify-between text-[11px] font-medium text-slate-500">
-              <span>100 (Sangat Bersih)</span>
-              <span id="iso-effect-label" class="text-emerald-700 font-semibold">Noise Minimal</span>
+            <div class="flex justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <span>100 (Bersih)</span>
+              <span id="iso-effect-label" class="text-emerald-700 dark:text-emerald-400 font-semibold">Sangat Bersih</span>
               <span>25600 (Noise Tinggi)</span>
             </div>
           </div>
 
-          <!-- Ringkasan Status Eksposur Real-time -->
-          <div id="live-exposure-banner" class="rounded-2xl border p-4 flex items-center justify-between gap-3 bg-emerald-50 border-emerald-200 text-emerald-900 transition-colors">
-            <div class="flex items-center gap-2.5">
-              <span id="live-exp-icon" class="text-xl">✅</span>
-              <div>
-                <p id="live-exp-title" class="text-sm font-bold">Eksposur Seimbang (Pas)</p>
-                <p id="live-exp-desc" class="text-xs opacity-85">Meteran M.M. berada di sekitar 0.0 EV.</p>
+          <!-- Galeri Bandingkan Jepretan (Tampil di Mobile di bawah Kontrol) -->
+          <div class="lg:hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3" id="gallery-mobile-slot">
+            <div id="gallery-card" class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white">Galeri Bandingkan Jepretan</h3>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Tekan tombol <strong>Jepret</strong> untuk menyimpan hingga 4 foto &amp; EXIF.</p>
+                </div>
+                <button id="clear-gallery-btn" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">Hapus Semua</button>
+              </div>
+              <div id="shots-grid" class="grid grid-cols-2 gap-2.5">
+                <div class="col-span-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-4 text-center text-xs text-slate-500 dark:text-slate-400">
+                  Belum ada foto dijepret. Ubah pengaturan lalu tekan <strong>Jepret</strong> pada layar kamera untuk membandingkan hasilnya.
+                </div>
               </div>
             </div>
-            <span id="live-exp-badge" class="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-white/80">0.0 EV</span>
           </div>
+
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: PANDUAN MODE DIAL SONY A6300                                 -->
+    <!-- TAB 2: PANDUAN LENGKAP MODE DIAL SONY A6300 (TERMASUK MODE P)       -->
     <!-- =================================================================== -->
-    <section id="tab-modes" class="tab-panel hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-        <div class="max-w-3xl">
-          <span class="inline-block px-3 py-1 rounded-full bg-alpha-50 text-alpha-700 text-xs font-bold mb-2">Mode Dial Sony a6300</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Mengenal Fungsi &amp; Perbedaan Setiap Mode</h2>
-          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-            Roda putar <strong>Mode Dial</strong> di bagian atas kanan Sony a6300 menentukan seberapa besar kendali yang kamu pegang dibanding sistem otomatis kamera. Klik salah satu mode pada tombol di bawah untuk melihat detail penggunaannya.
-          </p>
-        </div>
+    <section id="tab-modes" class="tab-panel hidden space-y-5 sm:space-y-6">
 
-        <!-- Pemilih Mode Interaktif Bergaya Dial -->
-        <div class="mt-5 flex flex-wrap gap-2" id="mode-guide-pills">
-          <!-- Diisi via JS -->
-        </div>
+      <!-- Bagian 1: Roda Mode Dial Interaktif -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-alpha-50 dark:bg-alpha-500/15 text-alpha-700 dark:text-alpha-300 text-xs font-bold mb-2">Roda Mode Dial Sony a6300</span>
+        <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">Fungsi &amp; Perbedaan Semua Mode Kamera</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+          Ketuk posisi mana pun pada ilustrasi <strong>Mode Dial</strong> di bawah ini (termasuk <strong>Mode P</strong>) untuk melihat cara kerja, pembagian kendali, dan kapan waktu terbaik menggunakannya.
+        </p>
 
-        <!-- Kartu Detail Mode Terpilih -->
-        <div id="mode-detail-card" class="mt-5 rounded-2xl bg-slate-50 border border-slate-200 p-5 transition-all">
-          <!-- Diisi via JS -->
+        <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Roda Mode Dial SVG Interaktif -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 border-4 border-slate-700 shadow-xl flex items-center justify-center select-none">
+              <!-- Penanda Indeks Putih di Atas Dial -->
+              <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-1.5 h-4 bg-alpha-500 rounded-full shadow"></div>
+              <!-- Lingkaran Dalam Tekstur Dial -->
+              <div class="w-32 h-32 rounded-full bg-slate-900 border-2 border-slate-700 flex flex-col items-center justify-center text-center p-2 shadow-inner">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Mode Aktif</span>
+                <span id="dial-center-code" class="text-2xl font-extrabold text-alpha-400 font-mono mt-0.5">P</span>
+                <span id="dial-center-name" class="text-[11px] text-slate-300 font-semibold leading-tight mt-0.5">Program Auto</span>
+              </div>
+              <!-- Tombol-tombol Posisi Dial Melingkar (Diisi via JS) -->
+              <div id="dial-buttons-ring" class="absolute inset-0"></div>
+            </div>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-2.5">Ketuk huruf/ikon pada dial untuk memilih mode</span>
+          </div>
+
+          <!-- Kartu Detail Mode Terpilih -->
+          <div id="mode-detail-card" class="lg:col-span-7 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 sm:p-5 space-y-3.5">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
         </div>
       </div>
 
-      <!-- Tabel Perbandingan Ringkas Semua Mode -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-100">
-          <h3 class="text-base sm:text-lg font-bold text-slate-900">Tabel Perbandingan Mode Pemotretan</h3>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ringkasan pembagian tugas antara fotografer dan kamera Sony a6300.</p>
+      <!-- Bagian 2: Penjelasan Mendalam Khusus Mode P vs AUTO -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-alpha-600 text-white text-[11px] font-bold mb-1">Fokus Panduan</span>
+            <h3 class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">Apa Bedanya Mode P (Program Auto) dengan Mode AUTO?</h3>
+          </div>
+          <button id="try-mode-p-btn" class="px-3.5 py-2 rounded-xl bg-alpha-600 hover:bg-alpha-700 text-white text-xs font-bold transition-all cursor-pointer">
+            Coba Mode P di Simulator &rarr;
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          Banyak pengguna pemula mengira <strong>Mode P</strong> sama persis dengan <strong>AUTO</strong> karena kamera sama-sama memilih angka Aperture dan Shutter Speed secara otomatis. Padahal, <strong>Mode P membuka kendali kreatif penting</strong> yang dikunci di Mode AUTO:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 space-y-1.5">
+            <div class="text-alpha-600 dark:text-alpha-400 font-bold text-sm">1. Fitur Program Shift (P*)</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Saat di Mode P, putar <strong>Control Dial (atas)</strong> untuk menggeser kombinasi Aperture &amp; Shutter Speed secara berpasangan (indikator berubah menjadi <code>P*</code>). Misal dari <code>f/4 • 1/250</code> digeser ke <code>f/2.0 • 1/1000</code> untuk bokeh lebih kuat tanpa mengubah kecerahan foto!
+            </p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 space-y-1.5">
+            <div class="text-alpha-600 dark:text-alpha-400 font-bold text-sm">2. Bebas Atur ISO, WB &amp; Fokus</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Di Mode AUTO, kamera sering menaikkan ISO terlalu tinggi atau memilih titik fokus sembarangan. Di Mode P, kamu bebas mengunci <strong>ISO 100</strong>, mengatur <strong>White Balance</strong>, <strong>Focus Mode (AF-S/AF-C)</strong>, serta memotret file <strong>RAW</strong>.
+            </p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 space-y-1.5">
+            <div class="text-alpha-600 dark:text-alpha-400 font-bold text-sm">3. Exposure Compensation (+/-)</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Jika foto dirasa terlalu gelap saat <em>backlight</em> atau terlalu silau, tekan tombol arah bawah (<strong>+/-</strong>) di Control Wheel untuk menaikkan atau menurunkan kecerahan dari <code>-2.0</code> hingga <code>+2.0 EV</code> secara instan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 3: Tabel Perbandingan Semua Mode (Horizontal Scroll Aman di HP 360px) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Tabel Perbandingan Lengkap Mode Dial a6300</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Geser tabel ke samping pada layar HP untuk melihat seluruh kolom.</p>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="w-full min-w-[680px] text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs uppercase tracking-wider">
-                <th class="py-3.5 px-4 font-bold">Mode</th>
-                <th class="py-3.5 px-4 font-bold">Kelompok</th>
-                <th class="py-3.5 px-4 font-bold">Kamu Mengatur</th>
-                <th class="py-3.5 px-4 font-bold">Kamera Mengatur</th>
-                <th class="py-3.5 px-4 font-bold">Paling Cocok Untuk</th>
+              <tr class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 text-[11px] uppercase tracking-wider">
+                <th class="py-3 px-4 font-bold">Mode</th>
+                <th class="py-3 px-4 font-bold">Kategori</th>
+                <th class="py-3 px-4 font-bold">Kamu Mengatur</th>
+                <th class="py-3 px-4 font-bold">Kamera Mengatur</th>
+                <th class="py-3 px-4 font-bold">Kapan Dipakai</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-700" id="mode-comparison-tbody">
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300" id="mode-comparison-tbody">
               <!-- Diisi via JS -->
             </tbody>
           </table>
@@ -484,165 +593,186 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: CARA ATUR DI SONY A6300                                      -->
+    <!-- TAB 3: KONTROL & TOMBOL FISIK SONY A6300                            -->
     <!-- =================================================================== -->
-    <section id="tab-controls" class="tab-panel hidden space-y-6">
-      <!-- Pengantar & Ilustrasi Tata Letak Bodi -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-        <span class="inline-block px-3 py-1 rounded-full bg-alpha-50 text-alpha-700 text-xs font-bold mb-2">Ergonomi &amp; Tombol Fisik</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Cara Mengatur Eksposur Langsung di Sony a6300</h2>
-        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-          Kamu tidak perlu masuk ke menu panjang hanya untuk mengubah Aperture, Shutter Speed, atau ISO. Gunakan kombinasi roda putar dan tombol pintasan fisik berikut ini.
-        </p>
+    <section id="tab-controls" class="tab-panel hidden space-y-5 sm:space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-alpha-50 dark:bg-alpha-500/15 text-alpha-700 dark:text-alpha-300 text-xs font-bold mb-2">Ergonomi Bodi Sony a6300</span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">Cara Mengubah Pengaturan Langsung dari Tombol &amp; Dial</h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+            Sony a6300 dirancang agar semua pengaturan eksposur utama bisa diubah cepat menggunakan ibu jari dan jari telunjuk tanpa melepas pandangan dari layar atau viewfinder.
+          </p>
+        </div>
 
-        <!-- Diagram Visual Sederhana Tata Letak Tombol -->
-        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Diagram Visual Tampak Atas & Belakang -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Tampak Atas -->
-          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
-            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-alpha-500"></span>
-              Tampak Atas Bodi (Top Plate)
+              1. Tampak Atas Bodi (Top Plate)
             </h3>
-            <div class="bg-slate-900 rounded-xl p-4 text-white flex items-center justify-between gap-3">
-              <div class="text-center">
-                <div class="w-12 h-12 rounded-full border-2 border-slate-500 bg-slate-800 flex items-center justify-center font-mono text-xs font-bold mx-auto">M A S</div>
-                <span class="text-[11px] text-slate-300 mt-1.5 block">Mode Dial</span>
+            <div class="bg-slate-900 rounded-xl p-4 text-white grid grid-cols-4 gap-2 text-center items-center border border-slate-700">
+              <div>
+                <div class="w-12 h-12 rounded-full border-2 border-slate-500 bg-slate-800 flex items-center justify-center font-mono text-[11px] font-bold mx-auto">P A S M</div>
+                <span class="text-[10px] text-slate-300 mt-1.5 block">Mode Dial</span>
               </div>
-              <div class="text-center">
-                <div class="w-12 h-12 rounded-full border-2 border-alpha-500 bg-slate-800 flex items-center justify-center font-mono text-xs font-bold text-alpha-400 mx-auto">DIAL</div>
-                <span class="text-[11px] text-alpha-400 font-semibold mt-1.5 block">Control Dial</span>
+              <div>
+                <div class="w-12 h-12 rounded-full border-2 border-alpha-500 bg-slate-800 flex items-center justify-center font-mono text-[11px] font-bold text-alpha-400 mx-auto">DIAL</div>
+                <span class="text-[10px] text-alpha-400 font-bold mt-1.5 block">Control Dial</span>
               </div>
-              <div class="text-center">
+              <div>
                 <div class="w-9 h-9 rounded-full border border-slate-500 bg-slate-700 flex items-center justify-center font-mono text-xs font-bold mx-auto">C1</div>
-                <span class="text-[11px] text-slate-300 mt-1.5 block">Tombol C1</span>
+                <span class="text-[10px] text-slate-300 mt-1.5 block">Custom 1</span>
               </div>
-              <div class="text-center">
-                <div class="w-11 h-11 rounded-full border-2 border-white bg-slate-700 flex items-center justify-center text-[10px] font-bold mx-auto">SHUTTER</div>
-                <span class="text-[11px] text-slate-300 mt-1.5 block">ON / OFF</span>
+              <div>
+                <div class="w-11 h-11 rounded-full border-2 border-white bg-slate-700 flex items-center justify-center text-[9px] font-bold mx-auto">SHUTTER</div>
+                <span class="text-[10px] text-slate-300 mt-1.5 block">ON / OFF</span>
               </div>
             </div>
-            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc pl-4">
-              <li><strong>Control Dial (Roda Atas):</strong> Mengubah <strong>Aperture</strong> di Mode A, atau <strong>Shutter Speed</strong> di Mode S &amp; Mode M.</li>
-              <li><strong>Tombol C1:</strong> Pintasan kustom (bawaan: <em>Focus Area</em>, bisa diubah sesuai kebutuhan).</li>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>Control Dial (Roda Kanan Atas):</strong> Mengatur <strong>Program Shift (P*)</strong> di Mode P, <strong>Aperture</strong> di Mode A, dan <strong>Shutter Speed</strong> di Mode S maupun Mode M.</li>
+              <li><strong>Tombol C1:</strong> Pintasan cepat dekat shutter (bawaan: <em>Focus Area</em>).</li>
             </ul>
           </div>
 
           <!-- Tampak Belakang -->
-          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
-            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-alpha-500"></span>
-              Tampak Belakang (Rear Controls)
+              2. Tampak Belakang (Control Wheel &amp; Fn)
             </h3>
-            <div class="bg-slate-900 rounded-xl p-4 text-white flex items-center justify-around gap-3">
+            <div class="bg-slate-900 rounded-xl p-4 text-white flex items-center justify-around gap-2 border border-slate-700">
               <div class="flex flex-col gap-2 items-center">
-                <span class="px-2.5 py-1 rounded bg-slate-700 text-[11px] font-bold border border-slate-500">AF/MF • AEL</span>
-                <span class="px-3 py-1 rounded bg-alpha-600 text-xs font-bold">Fn</span>
+                <span class="px-2.5 py-1 rounded bg-slate-700 text-[10px] font-bold border border-slate-500">AF/MF • AEL</span>
+                <span class="px-3.5 py-1 rounded bg-alpha-600 text-xs font-bold">Fn</span>
               </div>
-              <!-- Control Wheel -->
               <div class="relative w-24 h-24 rounded-full border-2 border-slate-500 bg-slate-800 flex items-center justify-center">
                 <span class="absolute top-1 text-[9px] text-slate-300 font-bold">DISP</span>
                 <span class="absolute right-1.5 text-[10px] text-alpha-400 font-bold">ISO</span>
-                <span class="absolute bottom-1 text-[9px] text-slate-300 font-bold">+/-</span>
+                <span class="absolute bottom-1 text-[9px] text-amber-300 font-bold">+/-</span>
                 <span class="absolute left-1 text-[9px] text-slate-300 font-bold">DRIVE</span>
                 <div class="w-8 h-8 rounded-full bg-slate-700 border border-slate-500 flex items-center justify-center text-[9px] font-bold">OK</div>
               </div>
               <div class="text-center">
-                <span class="px-2.5 py-1 rounded bg-slate-700 text-[11px] font-bold border border-slate-500 block">C2 / 🗑️</span>
+                <span class="px-2.5 py-1 rounded bg-slate-700 text-[10px] font-bold border border-slate-500 block">C2 / 🗑️</span>
                 <span class="text-[10px] text-slate-400 mt-1 block">Custom 2</span>
               </div>
             </div>
-            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc pl-4">
-              <li><strong>Control Wheel (Roda Belakang):</strong> Mengubah <strong>Aperture</strong> saat di Mode M. Tekan sisi kanan bertuliskan <strong>ISO</strong> untuk langsung mengatur nilai ISO.</li>
-              <li><strong>Tombol Fn (Function):</strong> Membuka 12 pintasan cepat (Focus Mode, Focus Area, White Balance, Metering, dll.) tanpa masuk menu utama.</li>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>Control Wheel (Putar):</strong> Mengubah <strong>Aperture</strong> saat di Mode M.</li>
+              <li><strong>Arah Kanan (ISO) &amp; Bawah (+/-):</strong> Tekan sisi kanan untuk ubah <strong>ISO</strong>; tekan sisi bawah untuk <strong>Exposure Compensation (+/- EV)</strong> di Mode P/A/S.</li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- Panduan Membaca Meteran M.M. -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900">Cara Membaca Meteran Eksposur (M.M.) di Layar</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Saat memotret di <strong>Mode M (Manual)</strong>, Sony a6300 menampilkan indikator <strong>M.M. (Metered Manual)</strong> di bagian bawah layar dan viewfinder untuk memberi tahu apakah kombinasi eksposurmu sudah pas.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="rounded-xl bg-slate-100 border border-slate-200 p-4">
-            <div class="font-mono text-sm font-bold text-slate-800 mb-1">M.M. -1.3 hingga -2.0</div>
-            <p class="text-xs font-bold text-rose-600 mb-1">Terlalu Gelap (Underexposed)</p>
-            <p class="text-xs text-slate-600 leading-relaxed">Solusi: Buka aperture lebih lebar (angka F lebih kecil), perlambat Shutter Speed, atau naikkan ISO.</p>
+      <!-- Panduan Kustomisasi Wajib Sony a6300 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-2">
+          <div class="flex items-center gap-2 text-alpha-600 dark:text-alpha-400 font-bold text-sm">
+            <span>👁️</span>
+            <span>Kustomisasi Eye AF di Tombol AEL</span>
           </div>
-          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
-            <div class="font-mono text-sm font-bold text-emerald-800 mb-1">M.M. 0.0 (Seimbang)</div>
-            <p class="text-xs font-bold text-emerald-700 mb-1">Eksposur Pas</p>
-            <p class="text-xs text-emerald-800/90 leading-relaxed">Cahaya yang masuk ke sensor seimbang sesuai kondisi lingkungan. Titik awal terbaik sebelum berkreasi.</p>
-          </div>
-          <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
-            <div class="font-mono text-sm font-bold text-amber-800 mb-1">M.M. +1.3 hingga +2.0</div>
-            <p class="text-xs font-bold text-amber-700 mb-1">Terlalu Terang (Overexposed)</p>
-            <p class="text-xs text-amber-900/80 leading-relaxed">Solusi: Percepat Shutter Speed, kecilkan bukaan (angka F lebih besar), atau turunkan ISO ke 100.</p>
-          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Buka <strong>Menu Roda Gigi (Custom Settings) &rarr; hal. 7 &rarr; Custom Key (Shoot) &rarr; AEL Button &rarr; Eye AF</strong>. Pastikan tuas kecil di sekitar tombol AEL berada di posisi <strong>AF/MF</strong> (bukan AEL). Saat memotret wajah, cukup tahan tombol AEL maka kotak hijau akan mengunci tepat di pupil mata subjek.
+          </p>
         </div>
-      </div>
 
-      <!-- Tips Setting Cepat & Kustomisasi Wajib Sony a6300 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
-          <div class="text-alpha-600 font-bold text-sm">👁️ Pasang Eye AF di Tombol AEL</div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Masuk ke <strong>Menu Roda Gigi (hal. 7) &rarr; Custom Key (Shoot) &rarr; AEL Button &rarr; Eye AF</strong>. Saat memotret orang, cukup tahan tombol AEL agar fokus terkunci otomatis tepat di mata subjek.
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-2">
+          <div class="flex items-center gap-2 text-alpha-600 dark:text-alpha-400 font-bold text-sm">
+            <span>💾</span>
+            <span>Menyimpan Setting ke Memory Recall (1 &amp; 2)</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Atur dulu kombinasi favoritmu (misal: Mode A, <code>f/1.8</code>, ISO Auto, AF-C untuk Potret). Lalu masuk ke <strong>Menu Kamera (ikon kamera) &rarr; hal. 9 &rarr; Memory &rarr; pilih 1 atau 2</strong>. Nantinya kamu tinggal memutar Mode Dial ke angka <strong>1</strong> atau <strong>2</strong> untuk memanggil seluruh setting tersebut dalam 1 detik!
           </p>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
-          <div class="text-alpha-600 font-bold text-sm">📐 Aktifkan Garis Bantu Komposisi</div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Buka <strong>Menu Roda Gigi (hal. 1) &rarr; Grid Line &rarr; Rule of 3rds Grid</strong>. Membantu menjaga garis horizon tetap lurus dan menempatkan subjek secara proporsional.
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-2">
+          <div class="flex items-center gap-2 text-alpha-600 dark:text-alpha-400 font-bold text-sm">
+            <span>📊</span>
+            <span>Menampilkan Histogram &amp; Leveling di Layar</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Tekan tombol <strong>DISP</strong> (arah atas pada Control Wheel) berulang kali untuk mengganti tampilan layar hingga muncul <strong>Histogram</strong> (grafik sebaran cahaya) dan <strong>Digital Level Gauge</strong> agar garis horizon foto pemandangan tidak miring.
           </p>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
-          <div class="text-alpha-600 font-bold text-sm">🔋 Tips Hemat Baterai NP-FW50</div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Matikan <strong>Pre-AF</strong> (<em>Roda Gigi hal. 3</em>) dan <strong>Eye-Start AF</strong> (<em>Roda Gigi hal. 4</em>) agar motor lensa tidak terus-menerus mencari fokus saat kamera tidak dipakai memotret.
-          </p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
-          <div class="text-alpha-600 font-bold text-sm">💾 Format Kartu Memori di Kamera</div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Sebelum sesi pemotretan baru, biasakan memformat SD card langsung dari <strong>Menu Koper (hal. 5) &rarr; Format</strong> agar struktur folder video XAVC S 4K dan foto RAW selalu stabil.
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-2">
+          <div class="flex items-center gap-2 text-alpha-600 dark:text-alpha-400 font-bold text-sm">
+            <span>🔋</span>
+            <span>Trik Hemat Baterai NP-FW50 &amp; Format Kartu</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Matikan <strong>Pre-AF</strong> (<em>Roda Gigi hal. 3</em>) dan <strong>Eye-Start AF</strong> (<em>Roda Gigi hal. 4</em>) agar baterai jauh lebih awet. Biasakan memformat kartu SD langsung lewat <strong>Menu Koper (Setup) &rarr; hal. 5 &rarr; Format</strong> sebelum memotret.
           </p>
         </div>
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- TAB 4: TANTANGAN PRAKTIK INTERAKTIF (4 STUDI KASUS)                 -->
+    <!-- =================================================================== -->
+    <section id="tab-challenges" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-alpha-50 dark:bg-alpha-500/15 text-alpha-700 dark:text-alpha-300 text-xs font-bold mb-1.5">Latihan Studi Kasus Lapangan</span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">Tantangan Segitiga Eksposur &amp; Mode P</h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Uji pemahamanmu dengan menyelesaikan 4 misi fotografi nyata. Klik <strong>Mulai Misi di Simulator</strong>, atur kamera sesuai target, lalu periksa hasilnya!
+          </p>
+        </div>
+        <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl px-4 py-3 border border-slate-200 dark:border-slate-700 text-center shrink-0">
+          <span class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 block">Skor Selesai</span>
+          <span id="challenge-score-text" class="text-2xl font-extrabold font-mono text-alpha-600 dark:text-alpha-400">0 / 4</span>
+        </div>
+      </div>
+
+      <!-- Daftar 4 Kartu Tantangan -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="challenges-grid">
+        <!-- Diisi via JS -->
+      </div>
+    </section>
+
   </main>
 
-  <!-- Navigasi Bawah Khusus Mobile (Fixed Bottom Nav Bar) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]" aria-label="Navigasi Mobile">
-    <div class="grid grid-cols-3 gap-1">
-      <button data-tab="simulator" class="mobile-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-alpha-600 bg-alpha-50 font-semibold transition-all">
+  <!-- ===================================================================== -->
+  <!-- NAVIGASI BAWAH TETAP KHUSUS HP (< 768px) — RAMAH JEMPOL (4 MENU)      -->
+  <!-- ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]" aria-label="Navigasi Mobile">
+    <div class="grid grid-cols-4 gap-1">
+      <button data-tab="simulator" class="mobile-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-alpha-600 dark:text-alpha-400 bg-alpha-50 dark:bg-alpha-500/15 font-bold transition-all cursor-pointer">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/></svg>
-        <span class="text-[11px]">Simulasi</span>
+        <span class="text-[11px]">Simulator</span>
       </button>
-      <button data-tab="modes" class="mobile-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 font-medium transition-all">
+      <button data-tab="modes" class="mobile-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 dark:text-slate-400 font-medium transition-all cursor-pointer">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
         <span class="text-[11px]">Mode Dial</span>
       </button>
-      <button data-tab="controls" class="mobile-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 font-medium transition-all">
+      <button data-tab="controls" class="mobile-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 dark:text-slate-400 font-medium transition-all cursor-pointer">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="text-[11px]">Atur a6300</span>
+        <span class="text-[11px]">Kontrol a6300</span>
+      </button>
+      <button data-tab="challenges" class="mobile-nav-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 dark:text-slate-400 font-medium transition-all cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[11px]">Tantangan</span>
+        <span id="mobile-challenge-dot" class="hidden absolute top-1.5 right-3 w-2 h-2 rounded-full bg-emerald-500"></span>
       </button>
     </div>
   </nav>
 
-  <!-- =================================================================== -->
-  <!-- LOGIKA JAVASCRIPT: SIMULATOR, RUMUS EV, KANVAS PROSEDURAL & TAB     -->
-  <!-- =================================================================== -->
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: LOGIKA SIMULATOR, MODE P SHIFT, HISTOGRAM, DIAL & MISI    -->
+  <!-- ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      // -----------------------------------------------------------------
-      // 1. DATA STANDAR FOTOGRAFI (APERTURE, SHUTTER, ISO)
-      // -----------------------------------------------------------------
+      // -------------------------------------------------------------------
+      // 1. KONSTANTA FOTOGRAFI & SKENARIO PEMOTRETAN
+      // -------------------------------------------------------------------
       const APERTURES = [1.4, 1.8, 2.0, 2.8, 3.5, 4.0, 5.6, 8.0, 11, 16];
       const SHUTTERS = [
         { label: '1"',     sec: 1 },
@@ -661,70 +791,110 @@
       ];
       const ISOS = [100, 200, 400, 800, 1600, 3200, 6400, 12800, 25600];
 
-      // State Utama Simulator
-      const state = {
-        sceneEV: 15,         // 15 (Siang Terik), 11 (Mendung/Indoor Terang), 7 (Sore/Redup)
-        mode: 'M',           // 'A', 'S', 'M'
-        apertureIdx: 3,      // f/2.8
-        shutterIdx: 11,      // 1/2000 -> ~EV 14 (cukup pas untuk siang terik)
-        isoIdx: 0,           // ISO 100
-        showGrid: false,
-        animTime: 0,
+      const SCENARIOS = {
+        portrait:  { id: 'portrait',  name: 'Potret Outdoor Siang',   ev: 13 },
+        cyclist:   { id: 'cyclist',   name: 'Aksi Pesepeda Cepat',    ev: 14 },
+        cafe:      { id: 'cafe',      name: 'Kafe Indoor Redup',      ev: 7  },
+        waterfall: { id: 'waterfall', name: 'Pemandangan Air Terjun', ev: 12 },
       };
 
-      // Inisialisasi agar saat pertama dibuka eksposur pas 0.0 EV di Siang Terik (f/2.8, 1/4000, ISO 100 -> EV 15)
-      state.apertureIdx = 3; // f/2.8
-      state.shutterIdx = 12; // 1/4000 -> log2(7.84 * 4000) = log2(31360) = 14.94 (~15 EV)
-      state.isoIdx = 0;      // ISO 100
+      // State Utama Aplikasi
+      const state = {
+        scene: 'portrait',
+        mode: 'P',          // 'P', 'A', 'S', 'M'
+        apertureIdx: 5,     // f/4.0
+        shutterIdx: 8,      // 1/250
+        isoIdx: 0,          // ISO 100
+        pShift: 0,          // -4 .. +4 langkah Program Shift (P*)
+        expComp: 0,         // -2.0 .. +2.0 EV (kelipatan ~0.3 EV)
+        showGrid: false,
+        showHist: true,
+        animTime: 0,
+        shots: [],          // Maksimal 4 jepretan terakhir untuk perbandingan
+        solvedChallenges: new Set(),
+      };
 
-      // -----------------------------------------------------------------
-      // 2. REFERENSI ELEMEN DOM
-      // -----------------------------------------------------------------
+      // -------------------------------------------------------------------
+      // 2. REFERENSI DOM
+      // -------------------------------------------------------------------
       const canvas = document.getElementById('viewfinder-canvas');
       const ctx = canvas.getContext('2d');
+      const histCanvas = document.getElementById('histogram-canvas');
+      const histCtx = histCanvas.getContext('2d');
 
       const apertureSlider = document.getElementById('aperture-slider');
       const shutterSlider = document.getElementById('shutter-slider');
       const isoSlider = document.getElementById('iso-slider');
+      const pShiftSlider = document.getElementById('pshift-slider');
+      const expCompSlider = document.getElementById('expcomp-slider');
 
       const apertureValEl = document.getElementById('aperture-val-display');
       const shutterValEl = document.getElementById('shutter-val-display');
       const isoValEl = document.getElementById('iso-val-display');
+      const pShiftValEl = document.getElementById('pshift-val-display');
+      const expCompValEl = document.getElementById('expcomp-val-display');
 
       const apertureEffectEl = document.getElementById('aperture-effect-label');
       const shutterEffectEl = document.getElementById('shutter-effect-label');
       const isoEffectEl = document.getElementById('iso-effect-label');
-
       const apertureAutoBadge = document.getElementById('aperture-auto-badge');
       const shutterAutoBadge = document.getElementById('shutter-auto-badge');
       const apertureSvgHole = document.getElementById('aperture-svg-hole');
       const sliderShakeAlert = document.getElementById('slider-shake-alert');
 
+      const modePPanel = document.getElementById('mode-p-panel');
+      const modeRoleBadge = document.getElementById('mode-role-badge');
+      const modeHelperText = document.getElementById('mode-helper-text');
+      const sceneEvPill = document.getElementById('scene-ev-pill');
+
       const hudTopMode = document.getElementById('hud-top-mode');
       const hudShutter = document.getElementById('hud-shutter');
       const hudAperture = document.getElementById('hud-aperture');
       const hudIso = document.getElementById('hud-iso');
+      const hudMeterLabel = document.getElementById('hud-meter-label');
       const hudEvNum = document.getElementById('hud-ev-num');
       const hudEvMarker = document.getElementById('hud-ev-marker');
       const hudShakeWarning = document.getElementById('hud-shake-warning');
-
-      const liveExpBanner = document.getElementById('live-exposure-banner');
-      const liveExpIcon = document.getElementById('live-exp-icon');
-      const liveExpTitle = document.getElementById('live-exp-title');
-      const liveExpDesc = document.getElementById('live-exp-desc');
-      const liveExpBadge = document.getElementById('live-exp-badge');
-
-      const evalPanel = document.getElementById('evaluation-panel');
-      const evalSummary = document.getElementById('eval-settings-summary');
-      const evalCards = document.getElementById('eval-cards');
-      const evalTip = document.getElementById('eval-tip');
+      const hudPShiftBadge = document.getElementById('hud-pshift-badge');
       const shutterFlash = document.getElementById('shutter-flash');
 
-      // -----------------------------------------------------------------
-      // 3. RUMUS EV FOTOGRAFI AKURAT
-      // -----------------------------------------------------------------
+      // -------------------------------------------------------------------
+      // 3. TEMA TERANG (STUDIO LIGHT) & GELAP (ALPHA DARK)
+      // -------------------------------------------------------------------
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeLabel.textContent = isDark ? 'Studio Light' : 'Alpha Dark';
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = !document.documentElement.classList.contains('dark');
+        applyTheme(isDark);
+      });
+
+      // Pindahkan elemen galeri antara slot mobile & slot desktop saat resize
+      function syncGallerySlot() {
+        const card = document.getElementById('gallery-card');
+        const desktopSlot = document.getElementById('gallery-desktop-slot');
+        const mobileSlot = document.getElementById('gallery-mobile-slot');
+        if (!card || !desktopSlot || !mobileSlot) return;
+        if (window.innerWidth >= 1024) {
+          if (card.parentElement !== desktopSlot) desktopSlot.appendChild(card);
+        } else {
+          if (card.parentElement !== mobileSlot) mobileSlot.appendChild(card);
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // 4. KALKULASI EKSPOSUR & PROGRAM SHIFT (P*)
+      // -------------------------------------------------------------------
+      function getSceneEV() {
+        return SCENARIOS[state.scene].ev;
+      }
+
       function getCameraEV(f, sec, iso) {
-        // EV_100 = log2(N^2 / t) - log2(ISO / 100)
         return Math.log2((f * f) / sec) - Math.log2(iso / 100);
       }
 
@@ -732,77 +902,111 @@
         const f = APERTURES[state.apertureIdx];
         const sec = SHUTTERS[state.shutterIdx].sec;
         const iso = ISOS[state.isoIdx];
-        // Positif = Terlalu Terang (+EV), Negatif = Terlalu Gelap (-EV)
-        return state.sceneEV - getCameraEV(f, sec, iso);
+        // Positif = Lebih Terang (+EV), Negatif = Lebih Gelap (-EV)
+        return getSceneEV() - getCameraEV(f, sec, iso);
       }
 
-      function autoAdjustForPriorityMode() {
+      // Algoritma Program Line Sony a6300 untuk Mode P + Program Shift (P*)
+      function computeAutoExposure() {
+        const sceneEV = getSceneEV();
         const iso = ISOS[state.isoIdx];
-        if (state.mode === 'A') {
-          // Pengguna atur Aperture & ISO -> Cari Shutter Speed paling dekat dengan 0 EV
+        // Target EV kamera dipengaruhi Exposure Compensation (expComp)
+        const targetCamEV = sceneEV - state.expComp;
+
+        if (state.mode === 'P') {
+          // Bangun semua pasangan (apertureIdx, shutterIdx) yang menghasilkan eksposur mendekati targetCamEV
+          const pairs = [];
+          for (let a = 0; a < APERTURES.length; a++) {
+            const f = APERTURES[a];
+            const idealSec = (f * f) / (Math.pow(2, targetCamEV) * (iso / 100));
+            let bestS = 0;
+            let minErr = Infinity;
+            for (let s = 0; s < SHUTTERS.length; s++) {
+              const err = Math.abs(Math.log2(SHUTTERS[s].sec) - Math.log2(idealSec));
+              if (err < minErr) {
+                minErr = err;
+                bestS = s;
+              }
+            }
+            if (minErr <= 0.65) {
+              pairs.push({ a, s: bestS, err: minErr });
+            }
+          }
+
+          // Fallback jika kondisi cahaya sangat ekstrem
+          if (pairs.length === 0) {
+            pairs.push({ a: 3, s: 8, err: 0 });
+          }
+
+          // Pilih pasangan dasar (default program line: seimbang di sekitar f/4.0 atau tengah daftar)
+          let defaultIdx = pairs.findIndex((p) => p.a >= 4);
+          if (defaultIdx === -1) defaultIdx = Math.floor(pairs.length / 2);
+
+          // Geser sesuai nilai Program Shift (P*):
+          // pShift negatif -> apertureIdx lebih kecil (f/ besar bukaannya -> bokeh)
+          // pShift positif -> apertureIdx lebih besar & shutterIdx lebih cepat (freeze)
+          const shiftedIdx = Math.max(0, Math.min(pairs.length - 1, defaultIdx + state.pShift));
+          state.apertureIdx = pairs[shiftedIdx].a;
+          state.shutterIdx = pairs[shiftedIdx].s;
+
+        } else if (state.mode === 'A') {
           const f = APERTURES[state.apertureIdx];
-          const targetSec = (f * f) / (Math.pow(2, state.sceneEV) * (iso / 100));
-          let bestIdx = 0;
+          const idealSec = (f * f) / (Math.pow(2, targetCamEV) * (iso / 100));
+          let bestS = 0;
           let minErr = Infinity;
-          SHUTTERS.forEach((s, idx) => {
-            const err = Math.abs(Math.log2(s.sec) - Math.log2(targetSec));
+          SHUTTERS.forEach((sObj, idx) => {
+            const err = Math.abs(Math.log2(sObj.sec) - Math.log2(idealSec));
             if (err < minErr) {
               minErr = err;
-              bestIdx = idx;
+              bestS = idx;
             }
           });
-          state.shutterIdx = bestIdx;
+          state.shutterIdx = bestS;
+
         } else if (state.mode === 'S') {
-          // Pengguna atur Shutter & ISO -> Cari Aperture paling dekat dengan 0 EV
           const sec = SHUTTERS[state.shutterIdx].sec;
-          const targetF = Math.sqrt(sec * Math.pow(2, state.sceneEV) * (iso / 100));
-          let bestIdx = 0;
+          const idealF = Math.sqrt(sec * Math.pow(2, targetCamEV) * (iso / 100));
+          let bestA = 0;
           let minErr = Infinity;
           APERTURES.forEach((fVal, idx) => {
-            const err = Math.abs(Math.log2(fVal) - Math.log2(targetF));
+            const err = Math.abs(Math.log2(fVal) - Math.log2(idealF));
             if (err < minErr) {
               minErr = err;
-              bestIdx = idx;
+              bestA = idx;
             }
           });
-          state.apertureIdx = bestIdx;
+          state.apertureIdx = bestA;
         }
       }
 
-      // -----------------------------------------------------------------
-      // 4. PRE-GENERATED NOISE TILE & OFFSCREEN BUFFER UNTUK BLUR
-      // -----------------------------------------------------------------
+      // -------------------------------------------------------------------
+      // 5. KANVAS PROSEDURAL 4 SKENARIO + HISTOGRAM REAL-TIME
+      // -------------------------------------------------------------------
       const noiseCanvas = document.createElement('canvas');
       noiseCanvas.width = 160;
       noiseCanvas.height = 160;
       const noiseCtx = noiseCanvas.getContext('2d');
-      function buildNoiseTexture() {
-        const img = noiseCtx.createImageData(noiseCanvas.width, noiseCanvas.height);
-        const data = img.data;
-        for (let i = 0; i < data.length; i += 4) {
+      (function buildNoiseTile() {
+        const img = noiseCtx.createImageData(160, 160);
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
           const base = Math.random() * 255;
-          // Sedikit variasi warna (chroma noise) seperti sensor digital di ISO tinggi
-          data[i] = Math.min(255, Math.max(0, base + (Math.random() - 0.5) * 45));
-          data[i + 1] = Math.min(255, Math.max(0, base + (Math.random() - 0.5) * 30));
-          data[i + 2] = Math.min(255, Math.max(0, base + (Math.random() - 0.5) * 55));
-          data[i + 3] = 255;
+          d[i] = Math.min(255, Math.max(0, base + (Math.random() - 0.5) * 45));
+          d[i + 1] = Math.min(255, Math.max(0, base + (Math.random() - 0.5) * 30));
+          d[i + 2] = Math.min(255, Math.max(0, base + (Math.random() - 0.5) * 55));
+          d[i + 3] = 255;
         }
         noiseCtx.putImageData(img, 0, 0);
-      }
-      buildNoiseTexture();
+      })();
 
-      // Offscreen buffer untuk latar belakang (agar blur bokeh tajam & efisien)
       const bgCanvas = document.createElement('canvas');
       const bgCtx = bgCanvas.getContext('2d');
 
-      // -----------------------------------------------------------------
-      // 5. RENDERING KANVAS PROSEDURAL (VIEWFINDER SONY A6300)
-      // -----------------------------------------------------------------
       function resizeCanvas() {
         const rect = canvas.parentElement.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(300, Math.floor(rect.width * dpr));
-        const h = Math.max(200, Math.floor(rect.height * dpr));
+        const w = Math.max(280, Math.floor(rect.width * dpr));
+        const h = Math.max(180, Math.floor(rect.height * dpr));
         if (canvas.width !== w || canvas.height !== h) {
           canvas.width = w;
           canvas.height = h;
@@ -811,235 +1015,253 @@
         }
       }
 
-      // Palet warna sesuai kondisi cahaya lingkungan
-      function getScenePalette() {
-        if (state.sceneEV === 15) {
-          // Siang Terik
-          return {
-            skyTop: '#2563eb',
-            skyBottom: '#93c5fd',
-            sunColor: '#fef08a',
-            mountainFar: '#64748b',
-            mountainNear: '#475569',
-            groundTop: '#65a30d',
-            groundBottom: '#3f6212',
-            road: '#cbd5e1',
-            treeLeaf: '#15803d',
-            bokehColor: 'rgba(255, 250, 210, 0.85)',
-            isEvening: false,
-          };
-        } else if (state.sceneEV === 11) {
-          // Mendung / Indoor Terang
-          return {
-            skyTop: '#64748b',
-            skyBottom: '#cbd5e1',
-            sunColor: '#f1f5f9',
-            mountainFar: '#475569',
-            mountainNear: '#334155',
-            groundTop: '#4d7c0f',
-            groundBottom: '#365314',
-            road: '#94a3b8',
-            treeLeaf: '#166534',
-            bokehColor: 'rgba(255, 248, 225, 0.78)',
-            isEvening: false,
-          };
-        } else {
-          // Sore / Ruangan Redup (EV 7)
-          return {
-            skyTop: '#1e1b4b',
-            skyBottom: '#c2410c',
-            sunColor: '#fb923c',
-            mountainFar: '#312e81',
-            mountainNear: '#1e293b',
-            groundTop: '#1e293b',
-            groundBottom: '#0f172a',
-            road: '#475569',
-            treeLeaf: '#064e3b',
-            bokehColor: 'rgba(253, 186, 116, 0.95)',
-            isEvening: true,
-          };
-        }
-      }
+      // Gambar Latar Belakang Skenario ke Offscreen Buffer
+      function drawScenarioBackground(c, w, h, fVal) {
+        const bokehRatio = Math.max(0, 1 - (Math.log2(fVal) - Math.log2(1.4)) / (Math.log2(16) - Math.log2(1.4)));
+        const bokehR = (w * 0.004) + bokehRatio * (w * 0.025);
 
-      // Menggambar Latar Belakang (Langit, Gunung, Pohon, Titik Cahaya Bokeh)
-      function drawBackgroundScene(c, w, h, fVal) {
-        const pal = getScenePalette();
+        if (state.scene === 'portrait' || state.scene === 'cyclist') {
+          // Taman Outdoor Siang Cerah
+          const sky = c.createLinearGradient(0, 0, 0, h * 0.65);
+          sky.addColorStop(0, '#1d4ed8');
+          sky.addColorStop(1, '#93c5fd');
+          c.fillStyle = sky;
+          c.fillRect(0, 0, w, h);
 
-        // Langit
-        const skyGrad = c.createLinearGradient(0, 0, 0, h * 0.65);
-        skyGrad.addColorStop(0, pal.skyTop);
-        skyGrad.addColorStop(1, pal.skyBottom);
-        c.fillStyle = skyGrad;
-        c.fillRect(0, 0, w, h);
-
-        // Matahari / Cahaya Latar
-        c.fillStyle = pal.sunColor;
-        c.beginPath();
-        c.arc(w * 0.82, h * 0.22, w * 0.055, 0, Math.PI * 2);
-        c.fill();
-
-        // Awan lembut
-        c.fillStyle = pal.isEvening ? 'rgba(251, 146, 60, 0.25)' : 'rgba(255, 255, 255, 0.55)';
-        const drawCloud = (cx, cy, s) => {
+          // Matahari & Awan
+          c.fillStyle = '#fef08a';
           c.beginPath();
-          c.arc(cx, cy, s, 0, Math.PI * 2);
-          c.arc(cx + s * 0.9, cy - s * 0.2, s * 1.1, 0, Math.PI * 2);
-          c.arc(cx + s * 1.9, cy, s * 0.85, 0, Math.PI * 2);
+          c.arc(w * 0.85, h * 0.2, w * 0.05, 0, Math.PI * 2);
           c.fill();
-        };
-        drawCloud(w * 0.14, h * 0.18, w * 0.032);
-        drawCloud(w * 0.48, h * 0.14, w * 0.026);
 
-        // Pegunungan Jauh
-        c.fillStyle = pal.mountainFar;
-        c.beginPath();
-        c.moveTo(0, h * 0.62);
-        c.lineTo(w * 0.22, h * 0.34);
-        c.lineTo(w * 0.44, h * 0.54);
-        c.lineTo(w * 0.72, h * 0.29);
-        c.lineTo(w, h * 0.56);
-        c.lineTo(w, h * 0.68);
-        c.lineTo(0, h * 0.68);
-        c.closePath();
-        c.fill();
+          c.fillStyle = 'rgba(255,255,255,0.65)';
+          const cloud = (cx, cy, r) => {
+            c.beginPath();
+            c.arc(cx, cy, r, 0, Math.PI * 2);
+            c.arc(cx + r * 0.9, cy - r * 0.15, r * 1.15, 0, Math.PI * 2);
+            c.arc(cx + r * 1.9, cy, r * 0.85, 0, Math.PI * 2);
+            c.fill();
+          };
+          cloud(w * 0.15, h * 0.18, w * 0.03);
+          cloud(w * 0.52, h * 0.14, w * 0.025);
 
-        // Pegunungan Dekat
-        c.fillStyle = pal.mountainNear;
-        c.beginPath();
-        c.moveTo(0, h * 0.64);
-        c.lineTo(w * 0.15, h * 0.46);
-        c.lineTo(w * 0.36, h * 0.60);
-        c.lineTo(w * 0.60, h * 0.43);
-        c.lineTo(w * 0.88, h * 0.58);
-        c.lineTo(w, h * 0.50);
-        c.lineTo(w, h * 0.70);
-        c.lineTo(0, h * 0.70);
-        c.closePath();
-        c.fill();
-
-        // Padang Rumput & Jalan
-        const groundGrad = c.createLinearGradient(0, h * 0.60, 0, h);
-        groundGrad.addColorStop(0, pal.groundTop);
-        groundGrad.addColorStop(1, pal.groundBottom);
-        c.fillStyle = groundGrad;
-        c.fillRect(0, h * 0.60, w, h * 0.40);
-
-        // Jalur Sepeda (Midground)
-        c.fillStyle = pal.road;
-        c.fillRect(0, h * 0.69, w, h * 0.085);
-        c.strokeStyle = 'rgba(255,255,255,0.5)';
-        c.setLineDash([w * 0.03, w * 0.025]);
-        c.lineWidth = Math.max(1.5, h * 0.005);
-        c.beginPath();
-        c.moveTo(0, h * 0.732);
-        c.lineTo(w, h * 0.732);
-        c.stroke();
-        c.setLineDash([]);
-
-        // Pepohonan di latar belakang
-        const trees = [0.08, 0.18, 0.46, 0.55, 0.87, 0.94];
-        trees.forEach((tx, i) => {
-          const x = w * tx;
-          const baseY = h * 0.63;
-          const scale = (i % 2 === 0 ? 1 : 0.82) * (w * 0.032);
-          c.fillStyle = '#451a03';
-          c.fillRect(x - scale * 0.16, baseY - scale * 0.6, scale * 0.32, scale * 0.8);
-          c.fillStyle = pal.treeLeaf;
+          // Bukit & Pepohonan
+          c.fillStyle = '#475569';
           c.beginPath();
-          c.arc(x, baseY - scale * 1.0, scale * 0.95, 0, Math.PI * 2);
-          c.fill();
-        });
-
-        // Titik-titik cahaya latar (menjadi bulatan BOKEH saat aperture lebar!)
-        // Radius bokeh membesar secara realistis saat nilai f mengecil (f/1.4 -> besar, f/16 -> titik tajam)
-        const bokehFactor = Math.max(0, (1 - (Math.log2(fVal) - Math.log2(1.4)) / (Math.log2(16) - Math.log2(1.4))));
-        const bokehRadius = (w * 0.005) + bokehFactor * (w * 0.026);
-        const lights = [
-          { x: 0.09, y: 0.53, color: pal.isEvening ? '#fde047' : '#ffffff' },
-          { x: 0.16, y: 0.50, color: pal.isEvening ? '#fb923c' : '#fef9c3' },
-          { x: 0.45, y: 0.52, color: pal.isEvening ? '#38bdf8' : '#ffffff' },
-          { x: 0.52, y: 0.49, color: pal.isEvening ? '#fde047' : '#fef08a' },
-          { x: 0.68, y: 0.55, color: pal.isEvening ? '#f472b6' : '#ffffff' },
-          { x: 0.84, y: 0.51, color: pal.isEvening ? '#fb923c' : '#fef9c3' },
-          { x: 0.92, y: 0.54, color: pal.isEvening ? '#fde047' : '#ffffff' },
-        ];
-
-        lights.forEach((pt) => {
-          const lx = w * pt.x;
-          const ly = h * pt.y;
-          c.save();
-          c.globalAlpha = pal.isEvening ? (0.45 + bokehFactor * 0.35) : (0.35 + bokehFactor * 0.35);
-          c.fillStyle = pt.color;
-          c.beginPath();
-          c.arc(lx, ly, bokehRadius, 0, Math.PI * 2);
-          c.fill();
-          // Cincin lembut khas lensa bukaan lebar
-          if (bokehFactor > 0.35) {
-            c.strokeStyle = 'rgba(255,255,255,0.45)';
-            c.lineWidth = 1.5;
-            c.stroke();
-          }
-          c.restore();
-        });
-      }
-
-      // Menggambar Kincir Angin (Objek Bergerak 1 - Memperlihatkan Motion Blur Rotasi)
-      function drawWindmill(c, w, h, angle, alpha) {
-        const cx = w * 0.74;
-        const baseY = h * 0.65;
-        const towerH = h * 0.25;
-        const hubY = baseY - towerH;
-
-        c.save();
-        c.globalAlpha = alpha;
-        // Menara kincir (diam, digambar sekali di luar loop trail)
-        c.translate(cx, hubY);
-        c.rotate(angle);
-        c.fillStyle = '#f8fafc';
-        c.strokeStyle = '#334155';
-        c.lineWidth = Math.max(1, w * 0.002);
-        for (let i = 0; i < 4; i++) {
-          c.rotate(Math.PI / 2);
-          c.beginPath();
-          c.moveTo(0, 0);
-          c.lineTo(-w * 0.012, -h * 0.14);
-          c.lineTo(w * 0.012, -h * 0.14);
+          c.moveTo(0, h * 0.64);
+          c.lineTo(w * 0.28, h * 0.36);
+          c.lineTo(w * 0.58, h * 0.56);
+          c.lineTo(w * 0.86, h * 0.34);
+          c.lineTo(w, h * 0.52);
+          c.lineTo(w, h * 0.7);
+          c.lineTo(0, h * 0.7);
           c.closePath();
           c.fill();
-          c.stroke();
+
+          const grass = c.createLinearGradient(0, h * 0.58, 0, h);
+          grass.addColorStop(0, '#65a30d');
+          grass.addColorStop(1, '#365314');
+          c.fillStyle = grass;
+          c.fillRect(0, h * 0.58, w, h * 0.42);
+
+          // Jalur Aspal
+          c.fillStyle = '#cbd5e1';
+          c.fillRect(0, h * 0.68, w, h * 0.09);
+
+          // Pohon & Kilau Bokeh Dedaunan
+          [0.08, 0.19, 0.52, 0.64, 0.88].forEach((tx, idx) => {
+            const x = w * tx;
+            const y = h * 0.61;
+            const s = (idx % 2 === 0 ? 1 : 0.84) * (w * 0.032);
+            c.fillStyle = '#451a03';
+            c.fillRect(x - s * 0.15, y - s * 0.5, s * 0.3, s * 0.7);
+            c.fillStyle = '#15803d';
+            c.beginPath();
+            c.arc(x, y - s * 0.95, s * 0.95, 0, Math.PI * 2);
+            c.fill();
+          });
+
+          // Titik cahaya bokeh di latar
+          [
+            { x: 0.11, y: 0.51 }, { x: 0.18, y: 0.48 }, { x: 0.51, y: 0.50 },
+            { x: 0.62, y: 0.53 }, { x: 0.76, y: 0.49 }, { x: 0.90, y: 0.52 }
+          ].forEach((pt) => {
+            c.save();
+            c.globalAlpha = 0.38 + bokehRatio * 0.35;
+            c.fillStyle = '#fef9c3';
+            c.beginPath();
+            c.arc(w * pt.x, h * pt.y, bokehR, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          });
+
+        } else if (state.scene === 'cafe') {
+          // Kafe Indoor Redup dengan Lampu Edison Hangat
+          const wall = c.createLinearGradient(0, 0, 0, h);
+          wall.addColorStop(0, '#1c1917');
+          wall.addColorStop(0.65, '#292524');
+          wall.addColorStop(1, '#451a03');
+          c.fillStyle = wall;
+          c.fillRect(0, 0, w, h);
+
+          // Jendela Kafe & Rak Kayu
+          c.fillStyle = '#0f172a';
+          c.fillRect(w * 0.54, h * 0.14, w * 0.38, h * 0.44);
+          c.strokeStyle = '#78350f';
+          c.lineWidth = Math.max(2, w * 0.005);
+          c.strokeRect(w * 0.54, h * 0.14, w * 0.38, h * 0.44);
+
+          // Meja Kayu Kafe
+          c.fillStyle = '#78350f';
+          c.fillRect(0, h * 0.72, w, h * 0.28);
+
+          // Lampu-lampu Bokeh Hangat di Latar Kafe
+          const cafeLights = [
+            { x: 0.12, y: 0.22, col: '#fb923c' },
+            { x: 0.24, y: 0.28, col: '#fde047' },
+            { x: 0.60, y: 0.26, col: '#f59e0b' },
+            { x: 0.72, y: 0.34, col: '#fde047' },
+            { x: 0.84, y: 0.24, col: '#fb7185' },
+            { x: 0.66, y: 0.45, col: '#38bdf8' },
+            { x: 0.80, y: 0.46, col: '#fb923c' },
+          ];
+          cafeLights.forEach((pt) => {
+            c.save();
+            c.globalAlpha = 0.55 + bokehRatio * 0.35;
+            c.fillStyle = pt.col;
+            c.beginPath();
+            c.arc(w * pt.x, h * pt.y, bokehR * 1.15, 0, Math.PI * 2);
+            c.fill();
+            if (bokehRatio > 0.3) {
+              c.strokeStyle = 'rgba(255,255,255,0.45)';
+              c.lineWidth = 1.5;
+              c.stroke();
+            }
+            c.restore();
+          });
+
+        } else if (state.scene === 'waterfall') {
+          // Pemandangan Alam & Tebing Air Terjun
+          const sky = c.createLinearGradient(0, 0, 0, h * 0.45);
+          sky.addColorStop(0, '#0284c7');
+          sky.addColorStop(1, '#bae6fd');
+          c.fillStyle = sky;
+          c.fillRect(0, 0, w, h);
+
+          // Tebing Batu Kiri & Kanan
+          c.fillStyle = '#334155';
+          c.beginPath();
+          c.moveTo(0, h * 0.2);
+          c.lineTo(w * 0.42, h * 0.26);
+          c.lineTo(w * 0.36, h * 0.76);
+          c.lineTo(0, h * 0.8);
+          c.closePath();
+          c.fill();
+
+          c.fillStyle = '#1e293b';
+          c.beginPath();
+          c.moveTo(w, h * 0.16);
+          c.lineTo(w * 0.62, h * 0.25);
+          c.lineTo(w * 0.68, h * 0.76);
+          c.lineTo(w, h * 0.82);
+          c.closePath();
+          c.fill();
+
+          // Rimbun Hutan Hijau di Atas Tebing
+          c.fillStyle = '#166534';
+          c.beginPath();
+          c.arc(w * 0.15, h * 0.22, w * 0.14, 0, Math.PI * 2);
+          c.arc(w * 0.32, h * 0.24, w * 0.11, 0, Math.PI * 2);
+          c.arc(w * 0.72, h * 0.22, w * 0.12, 0, Math.PI * 2);
+          c.arc(w * 0.88, h * 0.18, w * 0.15, 0, Math.PI * 2);
+          c.fill();
+
+          // Kolam Sungai di Bawah
+          const river = c.createLinearGradient(0, h * 0.72, 0, h);
+          river.addColorStop(0, '#0ea5e9');
+          river.addColorStop(1, '#0369a1');
+          c.fillStyle = river;
+          c.fillRect(0, h * 0.72, w, h * 0.28);
         }
+      }
+
+      // Gambar Subjek Potret Manusia + Kotak Eye AF Hijau
+      function drawPortraitSubject(c, w, h, pxNorm) {
+        const px = w * pxNorm;
+        const baseY = h * 1.02;
+        const s = w * 0.165;
+
+        c.save();
+        // Bahu & Jaket
+        c.fillStyle = '#1e293b';
+        c.beginPath();
+        c.moveTo(px - s * 0.9, baseY);
+        c.quadraticCurveTo(px - s * 0.75, baseY - s * 1.15, px - s * 0.24, baseY - s * 1.24);
+        c.lineTo(px + s * 0.24, baseY - s * 1.24);
+        c.quadraticCurveTo(px + s * 0.75, baseY - s * 1.15, px + s * 0.9, baseY);
+        c.closePath();
+        c.fill();
+
+        // Tali Kamera Sony Alpha
+        c.strokeStyle = '#ea580c';
+        c.lineWidth = Math.max(2.5, s * 0.05);
+        c.beginPath();
+        c.moveTo(px - s * 0.26, baseY - s * 1.22);
+        c.quadraticCurveTo(px, baseY - s * 0.45, px + s * 0.26, baseY - s * 1.22);
+        c.stroke();
+
+        // Leher & Wajah
+        c.fillStyle = '#f1c29b';
+        c.fillRect(px - s * 0.14, baseY - s * 1.5, s * 0.28, s * 0.32);
+
+        c.fillStyle = '#f8cba6';
+        c.beginPath();
+        c.ellipse(px, baseY - s * 1.84, s * 0.39, s * 0.47, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Rambut
+        c.fillStyle = '#0f172a';
+        c.beginPath();
+        c.arc(px, baseY - s * 1.96, s * 0.42, Math.PI * 0.92, Math.PI * 2.08);
+        c.quadraticCurveTo(px + s * 0.34, baseY - s * 2.15, px - s * 0.34, baseY - s * 2.12);
+        c.fill();
+
+        // Mata & Senyum
+        c.fillStyle = '#0f172a';
+        c.beginPath();
+        c.arc(px - s * 0.14, baseY - s * 1.85, s * 0.04, 0, Math.PI * 2);
+        c.arc(px + s * 0.14, baseY - s * 1.85, s * 0.04, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#9a3412';
+        c.lineWidth = Math.max(1.8, s * 0.03);
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(px, baseY - s * 1.71, s * 0.12, 0.15 * Math.PI, 0.85 * Math.PI);
+        c.stroke();
+
+        // Kotak Fokus Eye AF Hijau Khas Sony a6300
+        const eyeX = px + s * 0.14;
+        const eyeY = baseY - s * 1.85;
+        const box = s * 0.23;
+        c.strokeStyle = '#22c55e';
+        c.lineWidth = Math.max(1.6, w * 0.003);
+        c.strokeRect(eyeX - box / 2, eyeY - box / 2, box, box);
+
         c.restore();
       }
 
-      function drawWindmillTower(c, w, h) {
-        const cx = w * 0.74;
-        const baseY = h * 0.65;
-        const towerH = h * 0.25;
-        c.fillStyle = '#e2e8f0';
-        c.strokeStyle = '#475569';
-        c.lineWidth = Math.max(1.5, w * 0.0025);
-        c.beginPath();
-        c.moveTo(cx - w * 0.022, baseY);
-        c.lineTo(cx - w * 0.009, baseY - towerH);
-        c.lineTo(cx + w * 0.009, baseY - towerH);
-        c.lineTo(cx + w * 0.022, baseY);
-        c.closePath();
-        c.fill();
-        c.stroke();
-      }
-
-      // Menggambar Pesepeda (Objek Bergerak 2 - Memperlihatkan Motion Blur Linear)
-      function drawCyclist(c, w, h, xNorm, alpha) {
+      // Gambar Pesepeda Bergerak
+      function drawCyclist(c, w, h, xNorm, alpha, scaleMult) {
         const x = xNorm * w;
-        const y = h * 0.725;
-        const s = w * 0.022;
+        const y = h * 0.72;
+        const s = w * 0.024 * (scaleMult || 1);
 
         c.save();
         c.globalAlpha = alpha;
         c.strokeStyle = '#0f172a';
-        c.lineWidth = Math.max(1.8, w * 0.0035);
+        c.lineWidth = Math.max(2, w * 0.004);
 
-        // Roda Belakang & Depan
         c.beginPath();
         c.arc(x - s * 1.1, y, s * 0.65, 0, Math.PI * 2);
         c.stroke();
@@ -1047,7 +1269,6 @@
         c.arc(x + s * 1.1, y, s * 0.65, 0, Math.PI * 2);
         c.stroke();
 
-        // Rangka Sepeda
         c.strokeStyle = '#ea580c';
         c.beginPath();
         c.moveTo(x - s * 1.1, y);
@@ -1059,16 +1280,14 @@
         c.lineTo(x + s * 0.8, y - s * 0.85);
         c.stroke();
 
-        // Tubuh Pesepeda
         c.strokeStyle = '#1d4ed8';
-        c.lineWidth = Math.max(2.5, w * 0.005);
+        c.lineWidth = Math.max(2.6, w * 0.0055);
         c.beginPath();
         c.moveTo(x - s * 0.2, y - s * 0.95);
         c.lineTo(x + s * 0.35, y - s * 1.65);
         c.lineTo(x + s * 0.85, y - s * 1.05);
         c.stroke();
 
-        // Kepala & Helm
         c.fillStyle = '#fde68a';
         c.beginPath();
         c.arc(x + s * 0.55, y - s * 1.95, s * 0.32, 0, Math.PI * 2);
@@ -1077,91 +1296,109 @@
         c.beginPath();
         c.arc(x + s * 0.55, y - s * 2.02, s * 0.35, Math.PI, 0);
         c.fill();
-
         c.restore();
       }
 
-      // Menggambar Subjek Utama Potret di Latar Depan (Selalu Fokus Tajam kecuali Camera Shake)
-      function drawForegroundPortrait(c, w, h) {
-        const px = w * 0.30;
-        const baseY = h * 1.02;
-        const scale = w * 0.16;
+      // Gambar Aliran Air Terjun (Butiran air tajam saat Shutter cepat vs Silky Smooth saat Shutter lambat)
+      function drawWaterfallStream(c, w, h, secVal, time) {
+        const leftX = w * 0.38;
+        const streamW = w * 0.28;
+        const topY = h * 0.25;
+        const botY = h * 0.75;
 
         c.save();
+        // Dasar aliran air
+        const baseGrad = c.createLinearGradient(0, topY, 0, botY);
+        baseGrad.addColorStop(0, 'rgba(224, 242, 254, 0.85)');
+        baseGrad.addColorStop(1, 'rgba(255, 255, 255, 0.95)');
+        c.fillStyle = baseGrad;
+        c.fillRect(leftX, topY, streamW, botY - topY);
 
-        // Bahu & Jaket
-        c.fillStyle = '#1e293b';
+        if (secVal >= 1 / 30) {
+          // Shutter Lambat -> Efek air halus seperti kapas (Silky Motion Blur)
+          for (let i = 0; i < 14; i++) {
+            const sx = leftX + (i / 13) * streamW;
+            c.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.75)' : 'rgba(186,230,253,0.65)';
+            c.lineWidth = w * 0.012;
+            c.beginPath();
+            c.moveTo(sx, topY);
+            c.lineTo(sx, botY);
+            c.stroke();
+          }
+        } else {
+          // Shutter Cepat -> Butiran & percikan air beku (Frozen Droplets)
+          c.fillStyle = '#ffffff';
+          for (let i = 0; i < 65; i++) {
+            const seedX = ((i * 73) % 100) / 100;
+            const speed = 0.55 + ((i * 29) % 40) / 100;
+            const yProg = ((time * speed + (i * 0.17)) % 1);
+            const dx = leftX + seedX * streamW;
+            const dy = topY + yProg * (botY - topY);
+            const dropH = Math.max(2, Math.min(18, secVal * 900));
+            c.fillRect(dx, dy, 2.5, dropH);
+          }
+        }
+
+        // Kabut percikan di dasar air terjun
+        c.fillStyle = 'rgba(255, 255, 255, 0.72)';
         c.beginPath();
-        c.moveTo(px - scale * 0.92, baseY);
-        c.quadraticCurveTo(px - scale * 0.78, baseY - scale * 1.15, px - scale * 0.25, baseY - scale * 1.25);
-        c.lineTo(px + scale * 0.25, baseY - scale * 1.25);
-        c.quadraticCurveTo(px + scale * 0.78, baseY - scale * 1.15, px + scale * 0.92, baseY);
-        c.closePath();
+        c.ellipse(leftX + streamW / 2, botY, streamW * 0.75, h * 0.045, 0, 0, Math.PI * 2);
         c.fill();
-
-        // Kerah Kaos Dalam
-        c.fillStyle = '#f8fafc';
-        c.beginPath();
-        c.moveTo(px - scale * 0.24, baseY - scale * 1.22);
-        c.lineTo(px, baseY - scale * 0.88);
-        c.lineTo(px + scale * 0.24, baseY - scale * 1.22);
-        c.closePath();
-        c.fill();
-
-        // Tali Kamera Sony Alpha di Leher
-        c.strokeStyle = '#ea580c';
-        c.lineWidth = Math.max(2.5, scale * 0.05);
-        c.beginPath();
-        c.moveTo(px - scale * 0.28, baseY - scale * 1.22);
-        c.quadraticCurveTo(px, baseY - scale * 0.45, px + scale * 0.28, baseY - scale * 1.22);
-        c.stroke();
-
-        // Leher
-        c.fillStyle = '#f1c29b';
-        c.fillRect(px - scale * 0.15, baseY - scale * 1.52, scale * 0.30, scale * 0.35);
-
-        // Wajah
-        c.fillStyle = '#f8cba6';
-        c.beginPath();
-        c.ellipse(px, baseY - scale * 1.85, scale * 0.40, scale * 0.48, 0, 0, Math.PI * 2);
-        c.fill();
-
-        // Rambut
-        c.fillStyle = '#0f172a';
-        c.beginPath();
-        c.arc(px, baseY - scale * 1.98, scale * 0.43, Math.PI * 0.92, Math.PI * 2.08);
-        c.quadraticCurveTo(px + scale * 0.35, baseY - scale * 2.18, px - scale * 0.35, baseY - scale * 2.15);
-        c.fill();
-
-        // Mata & Senyum
-        c.fillStyle = '#0f172a';
-        c.beginPath();
-        c.arc(px - scale * 0.14, baseY - scale * 1.86, scale * 0.042, 0, Math.PI * 2);
-        c.arc(px + scale * 0.14, baseY - scale * 1.86, scale * 0.042, 0, Math.PI * 2);
-        c.fill();
-
-        c.strokeStyle = '#9a3412';
-        c.lineWidth = Math.max(1.8, scale * 0.03);
-        c.lineCap = 'round';
-        c.beginPath();
-        c.arc(px, baseY - scale * 1.72, scale * 0.13, 0.15 * Math.PI, 0.85 * Math.PI);
-        c.stroke();
-
-        // Kotak Eye AF Hijau Khas Sony a6300 di sekitar mata kanan subjek
-        const eyeX = px + scale * 0.14;
-        const eyeY = baseY - scale * 1.86;
-        const boxS = scale * 0.24;
-        c.strokeStyle = '#22c55e';
-        c.lineWidth = Math.max(1.5, w * 0.0025);
-        c.strokeRect(eyeX - boxS / 2, eyeY - boxS / 2, boxS, boxS);
-
         c.restore();
       }
 
-      // Loop Animasi Utama Viewfinder
+      // Hitung & Gambar Histogram Real-time dari Piksel Kanvas
+      function updateHistogram() {
+        if (!state.showHist) return;
+        const hw = histCanvas.width;
+        const hh = histCanvas.height;
+        const bins = new Array(32).fill(0);
+
+        // Sampling ringan dari kanvas utama
+        const sampleW = 64;
+        const sampleH = 42;
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const stepX = Math.max(1, Math.floor(canvas.width / sampleW));
+        const stepY = Math.max(1, Math.floor(canvas.height / sampleH));
+
+        let maxBin = 1;
+        for (let y = 0; y < canvas.height; y += stepY) {
+          for (let x = 0; x < canvas.width; x += stepX) {
+            const idx = (y * canvas.width + x) * 4;
+            const lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
+            const b = Math.min(31, Math.floor((lum / 256) * 32));
+            bins[b]++;
+            if (bins[b] > maxBin) maxBin = bins[b];
+          }
+        }
+
+        histCtx.clearRect(0, 0, hw, hh);
+        // Garis bantu vertikal tengah
+        histCtx.strokeStyle = 'rgba(255,255,255,0.18)';
+        histCtx.lineWidth = 1;
+        histCtx.beginPath();
+        histCtx.moveTo(hw / 2, 0);
+        histCtx.lineTo(hw / 2, hh);
+        histCtx.stroke();
+
+        // Kurva area putih khas Sony
+        histCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        histCtx.beginPath();
+        histCtx.moveTo(0, hh);
+        for (let i = 0; i < 32; i++) {
+          const x = (i / 31) * hw;
+          const barH = (bins[i] / maxBin) * (hh - 4);
+          histCtx.lineTo(x, hh - barH);
+        }
+        histCtx.lineTo(hw, hh);
+        histCtx.closePath();
+        histCtx.fill();
+      }
+
+      let frameCount = 0;
       function renderFrame(timestamp) {
         resizeCanvas();
-        state.animTime = timestamp * 0.001; // detik
+        state.animTime = timestamp * 0.001;
 
         const w = canvas.width;
         const h = canvas.height;
@@ -1170,123 +1407,158 @@
         const isoVal = ISOS[state.isoIdx];
         const expDiff = getExposureDiff();
 
-        // 1. Render Latar Belakang ke Offscreen Canvas + Terapkan Blur Aperture (Bokeh)
+        // 1. Gambar Latar Belakang ke Offscreen Canvas + Terapkan Blur Aperture (Bokeh)
         bgCtx.clearRect(0, 0, w, h);
-        drawBackgroundScene(bgCtx, w, h, fVal);
+        drawScenarioBackground(bgCtx, w, h, fVal);
 
-        // Hitung tingkat blur latar belakang berdasarkan Aperture (f/1.4 paling blur, f/16 tajam)
         const blurRatio = Math.max(0, 1 - (Math.log2(fVal) - Math.log2(1.4)) / (Math.log2(16) - Math.log2(1.4)));
-        const bgBlurPx = blurRatio * (w * 0.016);
+        const bgBlurPx = blurRatio * (w * 0.017);
+        const isShake = secVal > (1 / 60) + 0.0001;
+        const shakeBlurPx = isShake ? Math.min(w * 0.006, Math.log2(secVal * 60) * (w * 0.0013)) : 0;
 
         ctx.save();
         ctx.clearRect(0, 0, w, h);
-
-        // Simulasi getaran tangan ringan jika shutter < 1/60
-        const isShake = secVal > (1 / 60) + 0.0001;
-        const shakeBlurPx = isShake ? Math.min(w * 0.007, (Math.log2(secVal * 60)) * (w * 0.0014)) : 0;
-
-        // Gambar latar belakang dengan blur bokeh + shake
         ctx.filter = `blur(${(bgBlurPx + shakeBlurPx).toFixed(1)}px)`;
         ctx.drawImage(bgCanvas, 0, 0, w, h);
         ctx.filter = 'none';
 
-        // 2. Gambar Objek Bergerak (Kincir Angin & Pesepeda) dengan Motion Blur sesuai Shutter Speed
-        // Sedikit blur aperture di midground (lebih ringan dari background jauh)
-        const midBlurPx = bgBlurPx * 0.35 + shakeBlurPx;
-        ctx.save();
-        if (midBlurPx > 0.4) ctx.filter = `blur(${midBlurPx.toFixed(1)}px)`;
-
-        drawWindmillTower(ctx, w, h);
-
-        // Hitung berapa banyak sampel jejak gerakan (motion trail) berdasarkan shutter speed
-        // Shutter 1/4000 -> 1 sampel (beku tajam); Shutter 1" -> banyak sampel jejak blur halus
-        const motionSamples = secVal >= 1 / 125 ? Math.min(18, Math.max(3, Math.round(secVal * 90))) : 1;
-        const baseAngle = state.animTime * 2.2;
-        const baseCyclistX = ((state.animTime * 0.22) % 1.24) - 0.12;
-
-        // Panjang rentang waktu jejak gerak (dibatasi agar estetis)
-        const trailSpan = Math.min(0.65, secVal * 1.4);
-
-        for (let i = 0; i < motionSamples; i++) {
-          const frac = motionSamples === 1 ? 0 : i / (motionSamples - 1);
-          const dt = frac * trailSpan;
-          const sampleAlpha = motionSamples === 1 ? 1 : (0.14 + 0.55 * (1 - frac)) / Math.sqrt(motionSamples * 0.45);
-          drawWindmill(ctx, w, h, baseAngle - dt * 2.2, Math.min(1, sampleAlpha * 1.35));
-          drawCyclist(ctx, w, h, baseCyclistX - dt * 0.22, Math.min(1, sampleAlpha * 1.4));
-        }
-        ctx.restore();
-
-        // 3. Gambar Subjek Utama Potret di Latar Depan
-        ctx.save();
-        if (shakeBlurPx > 0.3) ctx.filter = `blur(${shakeBlurPx.toFixed(1)}px)`;
-        drawForegroundPortrait(ctx, w, h);
-        ctx.restore();
-
-        // 4. Simulasi Noise ISO (Tekstur Grain Real-time)
-        // ISO 100-400 bersih, ISO 800 mulai sangat tipis, ISO 3200-25600 makin terasa
-        if (isoVal >= 800) {
-          const noiseStrength = Math.min(0.42, ((Math.log2(isoVal / 400)) / 6) * 0.36);
+        // 2. Gambar Subjek Utama & Elemen Bergerak Sesuai Skenario
+        if (state.scene === 'portrait' || state.scene === 'cafe') {
+          // Potret Manusia di Latar Depan
           ctx.save();
-          ctx.globalAlpha = noiseStrength;
+          if (shakeBlurPx > 0.3) ctx.filter = `blur(${shakeBlurPx.toFixed(1)}px)`;
+          drawPortraitSubject(ctx, w, h, 0.34);
+          ctx.restore();
+
+          if (state.scene === 'cafe') {
+            // Cangkir Kopi Hangat di Meja
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(w * 0.64, h * 0.68, w * 0.09, h * 0.10);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(w * 0.61, h * 0.78, w * 0.15, h * 0.025);
+          }
+        } else if (state.scene === 'cyclist') {
+          // Aksi Pesepeda Cepat dengan Motion Blur dinamis
+          const samples = secVal >= 1 / 125 ? Math.min(18, Math.max(3, Math.round(secVal * 85))) : 1;
+          const baseX = ((state.animTime * 0.28) % 1.24) - 0.12;
+          const span = Math.min(0.6, secVal * 1.4);
+
+          ctx.save();
+          if (shakeBlurPx > 0.3) ctx.filter = `blur(${shakeBlurPx.toFixed(1)}px)`;
+          for (let i = 0; i < samples; i++) {
+            const frac = samples === 1 ? 0 : i / (samples - 1);
+            const alpha = samples === 1 ? 1 : (0.15 + 0.55 * (1 - frac)) / Math.sqrt(samples * 0.45);
+            drawCyclist(ctx, w, h, baseX - frac * span * 0.28, Math.min(1, alpha * 1.35), 1.35);
+          }
+          // Kotak AF Tracking Hijau di sekitar pesepeda
+          const trackX = Math.max(0.1, Math.min(0.88, baseX)) * w;
+          ctx.strokeStyle = '#22c55e';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(trackX - w * 0.045, h * 0.60, w * 0.09, h * 0.15);
+          ctx.restore();
+
+        } else if (state.scene === 'waterfall') {
+          ctx.save();
+          if (shakeBlurPx > 0.3) ctx.filter = `blur(${shakeBlurPx.toFixed(1)}px)`;
+          drawWaterfallStream(ctx, w, h, secVal, state.animTime);
+          ctx.restore();
+        }
+
+        // 3. Simulasi Grain / Noise ISO Real-time
+        if (isoVal >= 800) {
+          const noiseAlpha = Math.min(0.42, (Math.log2(isoVal / 400) / 6) * 0.36);
+          ctx.save();
+          ctx.globalAlpha = noiseAlpha;
           ctx.globalCompositeOperation = 'overlay';
           const ox = Math.floor(Math.random() * 60);
           const oy = Math.floor(Math.random() * 60);
-          const pattern = ctx.createPattern(noiseCanvas, 'repeat');
           ctx.translate(-ox, -oy);
-          ctx.fillStyle = pattern;
+          ctx.fillStyle = ctx.createPattern(noiseCanvas, 'repeat');
           ctx.fillRect(ox, oy, w + 60, h + 60);
           ctx.restore();
         }
 
-        // 5. Simulasi Eksposur (Terlalu Gelap / Terlalu Terang) berdasarkan Rumus EV
+        // 4. Simulasi Kecerahan Eksposur (Underexposed / Overexposed)
         if (expDiff < -0.15) {
-          // Underexposed (Gelap)
           const darkAlpha = Math.min(0.94, Math.abs(expDiff) / 3.8);
           ctx.fillStyle = `rgba(2, 6, 23, ${darkAlpha.toFixed(3)})`;
           ctx.fillRect(0, 0, w, h);
         } else if (expDiff > 0.15) {
-          // Overexposed (Terang / Blown Highlights)
           const brightAlpha = Math.min(0.95, expDiff / 3.6);
           ctx.fillStyle = `rgba(255, 255, 255, ${brightAlpha.toFixed(3)})`;
           ctx.fillRect(0, 0, w, h);
         }
 
         ctx.restore();
+
+        // Perbarui histogram setiap 4 frame agar performa tetap ringan di HP
+        frameCount++;
+        if (frameCount % 4 === 0) {
+          updateHistogram();
+        }
+
         requestAnimationFrame(renderFrame);
       }
 
-      // -----------------------------------------------------------------
-      // 6. PEMBARUAN ANTARMUKA (HUD, SLIDER, INDIKATOR)
-      // -----------------------------------------------------------------
+      // -------------------------------------------------------------------
+      // 6. PEMBARUAN ANTARMUKA KONTROL & OSD VIEWFINDER
+      // -------------------------------------------------------------------
+      const MODE_DESCRIPTIONS = {
+        P: '<strong>Mode P (Program Auto):</strong> Kamera memilih pasangan Aperture &amp; Shutter Speed otomatis. Geser <strong>Program Shift (P*)</strong> untuk menukar pasangan bukaan &amp; rana dengan kecerahan tetap!',
+        A: '<strong>Mode A (Aperture Priority):</strong> Kamu mengatur <strong>Aperture (nilai f/)</strong> untuk mengontrol bokeh latar, sementara kamera menyesuaikan Shutter Speed otomatis.',
+        S: '<strong>Mode S (Shutter Priority):</strong> Kamu mengatur <strong>Shutter Speed</strong> untuk membekukan aksi atau efek gerak, sementara kamera menyesuaikan Aperture otomatis.',
+        M: '<strong>Mode M (Manual):</strong> Kendali penuh atas Aperture, Shutter Speed, dan ISO. Pantau meteran <strong>M.M.</strong> di viewfinder hingga mendekati <code>0.0</code>.',
+      };
+
+      const MODE_BADGES = {
+        P: 'Program Auto',
+        A: 'Aperture Priority',
+        S: 'Shutter Priority',
+        M: 'Manual Exposure',
+      };
+
       function updateUI() {
-        autoAdjustForPriorityMode();
+        computeAutoExposure();
 
         const fVal = APERTURES[state.apertureIdx];
         const sObj = SHUTTERS[state.shutterIdx];
         const isoVal = ISOS[state.isoIdx];
         const expDiff = getExposureDiff();
 
-        // Sinkronisasi posisi slider & status disabled berdasarkan mode A/S/M
+        // Sinkronisasi slider & status disable
         apertureSlider.value = state.apertureIdx;
         shutterSlider.value = state.shutterIdx;
         isoSlider.value = state.isoIdx;
+        pShiftSlider.value = state.pShift;
+        expCompSlider.value = Math.round(state.expComp * 10);
 
-        apertureSlider.disabled = (state.mode === 'S');
-        shutterSlider.disabled = (state.mode === 'A');
-        apertureAutoBadge.classList.toggle('hidden', state.mode !== 'S');
-        shutterAutoBadge.classList.toggle('hidden', state.mode !== 'A');
+        apertureSlider.disabled = (state.mode === 'P' || state.mode === 'S');
+        shutterSlider.disabled = (state.mode === 'P' || state.mode === 'A');
 
-        // Label nilai slider
+        apertureAutoBadge.classList.toggle('hidden', !(state.mode === 'P' || state.mode === 'S'));
+        shutterAutoBadge.classList.toggle('hidden', !(state.mode === 'P' || state.mode === 'A'));
+        apertureAutoBadge.textContent = state.mode === 'P' ? 'AUTO (P)' : 'AUTO (Mode S)';
+        shutterAutoBadge.textContent = state.mode === 'P' ? 'AUTO (P)' : 'AUTO (Mode A)';
+
+        // Tampilkan panel Program Shift & Exposure Comp khusus saat Mode P aktif
+        modePPanel.classList.toggle('hidden', state.mode !== 'P');
+
+        // Label nilai
         apertureValEl.textContent = `f/${fVal}`;
         shutterValEl.textContent = sObj.label;
         isoValEl.textContent = isoVal;
 
-        // Animasi lubang diafragma SVG (radius 13.5 di f/1.4 hingga 3.5 di f/16)
-        const fProgress = state.apertureIdx / (APERTURES.length - 1);
-        const holeR = 13.5 - fProgress * 10;
-        apertureSvgHole.setAttribute('r', holeR.toFixed(1));
+        const isShifted = state.mode === 'P' && state.pShift !== 0;
+        pShiftValEl.textContent = isShifted
+          ? `P* (${state.pShift > 0 ? '+' : ''}${state.pShift})`
+          : 'P (Default)';
+        expCompValEl.textContent = `${state.expComp >= 0 ? '+' : ''}${state.expComp.toFixed(1)} EV`;
 
-        // Deskripsi efek singkat di bawah tiap slider
+        // Animasi lubang diafragma SVG
+        const fProg = state.apertureIdx / (APERTURES.length - 1);
+        apertureSvgHole.setAttribute('r', (13.5 - fProg * 10).toFixed(1));
+
+        // Keterangan singkat efek di tiap slider
         if (fVal <= 2.0) apertureEffectEl.textContent = 'Bokeh Sangat Kuat';
         else if (fVal <= 4.0) apertureEffectEl.textContent = 'Latar Buram Lembut';
         else if (fVal <= 8.0) apertureEffectEl.textContent = 'Ruang Tajam Sedang';
@@ -1294,183 +1566,166 @@
 
         const isShake = sObj.sec > (1 / 60) + 0.0001;
         if (sObj.sec <= 1 / 500) shutterEffectEl.textContent = 'Membekukan Aksi';
-        else if (sObj.sec <= 1 / 60) shutterEffectEl.textContent = 'Aman Genggam Tangan';
-        else shutterEffectEl.textContent = 'Efek Motion Blur';
+        else if (sObj.sec <= 1 / 60) shutterEffectEl.textContent = 'Aman Genggam';
+        else shutterEffectEl.textContent = 'Motion Blur';
 
         sliderShakeAlert.classList.toggle('hidden', !isShake);
         hudShakeWarning.classList.toggle('hidden', !isShake);
+        hudPShiftBadge.classList.toggle('hidden', !isShifted);
 
         if (isoVal <= 400) {
           isoEffectEl.textContent = 'Sangat Bersih';
-          isoEffectEl.className = 'text-emerald-700 font-semibold';
+          isoEffectEl.className = 'text-emerald-700 dark:text-emerald-400 font-semibold';
         } else if (isoVal <= 3200) {
-          isoEffectEl.textContent = 'Noise Halus (Layak Pakai)';
-          isoEffectEl.className = 'text-amber-700 font-semibold';
+          isoEffectEl.textContent = 'Noise Halus (Layak)';
+          isoEffectEl.className = 'text-amber-700 dark:text-amber-400 font-semibold';
         } else {
-          isoEffectEl.textContent = 'Noise / Bintik Terlihat';
-          isoEffectEl.className = 'text-rose-600 font-semibold';
+          isoEffectEl.textContent = 'Noise Tinggi';
+          isoEffectEl.className = 'text-rose-600 dark:text-rose-400 font-semibold';
         }
 
-        // HUD Sony a6300 di bawah Viewfinder
-        hudTopMode.textContent = state.mode;
+        // OSD Sony a6300 di Viewfinder
+        hudTopMode.textContent = isShifted ? 'P*' : state.mode;
         hudShutter.textContent = sObj.label;
         hudAperture.textContent = `F${fVal}`;
         hudIso.textContent = isoVal;
+        hudMeterLabel.textContent = state.mode === 'M' ? 'M.M.' : 'EV';
 
-        const roundedEV = Math.round(expDiff * 10) / 10;
-        const sign = roundedEV >= 0 ? '+' : '';
-        hudEvNum.textContent = `${sign}${roundedEV.toFixed(1)}`;
+        const displayEV = Math.round(expDiff * 10) / 10;
+        const sign = displayEV >= 0 ? '+' : '';
+        hudEvNum.textContent = `${sign}${displayEV.toFixed(1)}`;
 
-        // Posisi penanda skala M.M. (-2.0 hingga +2.0 dipetakan ke 5% - 95%)
-        const clampedEV = Math.max(-2.2, Math.min(2.2, expDiff));
-        const pct = 50 + (clampedEV / 2.2) * 45;
+        const clamped = Math.max(-2.2, Math.min(2.2, expDiff));
+        const pct = 50 + (clamped / 2.2) * 45;
         hudEvMarker.style.left = `${pct.toFixed(1)}%`;
 
-        // Warna & Banner Status Eksposur
-        if (Math.abs(expDiff) <= 0.45) {
+        if (Math.abs(expDiff - (state.mode === 'M' ? 0 : state.expComp)) <= 0.45) {
           hudEvNum.className = 'text-emerald-400 font-bold';
-          hudEvMarker.className = 'absolute top-0 bottom-0 w-2.5 rounded-full bg-emerald-400 transition-all duration-150 -translate-x-1/2';
-          liveExpBanner.className = 'rounded-2xl border p-4 flex items-center justify-between gap-3 bg-emerald-50 border-emerald-200 text-emerald-900 transition-colors';
-          liveExpIcon.textContent = '✅';
-          liveExpTitle.textContent = 'Eksposur Seimbang (Pas)';
-          liveExpDesc.textContent = 'Pencahayaan ideal. Meteran M.M. berada di sekitar 0.0 EV.';
-        } else if (expDiff < -0.45) {
+          hudEvMarker.className = 'absolute top-0 bottom-0 w-2 rounded-full bg-emerald-400 transition-all duration-150 -translate-x-1/2';
+        } else if (expDiff < 0) {
           hudEvNum.className = 'text-sky-400 font-bold';
-          hudEvMarker.className = 'absolute top-0 bottom-0 w-2.5 rounded-full bg-sky-400 transition-all duration-150 -translate-x-1/2';
-          liveExpBanner.className = 'rounded-2xl border p-4 flex items-center justify-between gap-3 bg-slate-100 border-slate-300 text-slate-900 transition-colors';
-          liveExpIcon.textContent = '🌑';
-          liveExpTitle.textContent = 'Foto Terlalu Gelap (Underexposed)';
-          liveExpDesc.textContent = 'Perbesar bukaan (F kecil), perlambat Shutter, atau naikkan ISO.';
+          hudEvMarker.className = 'absolute top-0 bottom-0 w-2 rounded-full bg-sky-400 transition-all duration-150 -translate-x-1/2';
         } else {
           hudEvNum.className = 'text-amber-400 font-bold';
-          hudEvMarker.className = 'absolute top-0 bottom-0 w-2.5 rounded-full bg-amber-400 transition-all duration-150 -translate-x-1/2';
-          liveExpBanner.className = 'rounded-2xl border p-4 flex items-center justify-between gap-3 bg-amber-50 border-amber-200 text-amber-900 transition-colors';
-          liveExpIcon.textContent = '☀️';
-          liveExpTitle.textContent = 'Foto Terlalu Terang (Overexposed)';
-          liveExpDesc.textContent = 'Percepat Shutter Speed, kecilkan bukaan (F besar), atau turunkan ISO.';
+          hudEvMarker.className = 'absolute top-0 bottom-0 w-2 rounded-full bg-amber-400 transition-all duration-150 -translate-x-1/2';
         }
-        liveExpBadge.textContent = `${sign}${roundedEV.toFixed(1)} EV`;
+
+        sceneEvPill.textContent = `Cahaya: EV ${getSceneEV()}`;
       }
 
-      // -----------------------------------------------------------------
-      // 7. EVALUASI HASIL JEPRETAN (TOMBOL SHUTTER)
-      // -----------------------------------------------------------------
-      function evaluatePhoto() {
-        // Animasi kedipan rana
+      // -------------------------------------------------------------------
+      // 7. JEPRET FOTO & GALERI PERBANDINGAN (MAKSIMAL 4 JEPRETAN)
+      // -------------------------------------------------------------------
+      const shotsGridEl = document.getElementById('shots-grid');
+      const clearGalleryBtn = document.getElementById('clear-gallery-btn');
+
+      function renderShotsGallery() {
+        if (state.shots.length === 0) {
+          clearGalleryBtn.classList.add('hidden');
+          shotsGridEl.innerHTML = `
+            <div class="col-span-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-4 text-center text-xs text-slate-500 dark:text-slate-400">
+              Belum ada foto dijepret. Ubah pengaturan lalu tekan <strong>Jepret</strong> pada layar kamera untuk membandingkan hasilnya.
+            </div>
+          `;
+          return;
+        }
+
+        clearGalleryBtn.classList.remove('hidden');
+        shotsGridEl.innerHTML = state.shots.map((shot, idx) => `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 overflow-hidden shadow-xs">
+            <div class="relative aspect-[3/2] bg-slate-950">
+              <img src="${shot.dataUrl}" alt="Jepretan ${idx + 1}" class="w-full h-full object-cover" />
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/75 text-white font-mono text-[10px] font-bold">#${shot.num} • ${shot.modeLabel}</span>
+              <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-emerald-300 font-mono text-[10px]">${shot.evText}</span>
+            </div>
+            <div class="p-2 space-y-0.5">
+              <div class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100 truncate">f/${shot.f} • ${shot.shutter} • ISO ${shot.iso}</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${shot.sceneName}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      let shotCounter = 0;
+      function capturePhoto() {
+        // Animasi rana
         shutterFlash.classList.remove('animate-shutter');
-        void shutterFlash.offsetWidth; // trigger reflow
+        void shutterFlash.offsetWidth;
         shutterFlash.classList.add('animate-shutter');
 
+        shotCounter++;
         const fVal = APERTURES[state.apertureIdx];
         const sObj = SHUTTERS[state.shutterIdx];
         const isoVal = ISOS[state.isoIdx];
         const expDiff = getExposureDiff();
-        const roundedEV = (expDiff >= 0 ? '+' : '') + expDiff.toFixed(1);
+        const isShifted = state.mode === 'P' && state.pShift !== 0;
 
-        evalSummary.textContent = `Mode ${state.mode} • f/${fVal} • ${sObj.label} • ISO ${isoVal} • M.M. ${roundedEV} EV`;
+        // Buat thumbnail resolusi ringkas dari kanvas
+        const thumbCanvas = document.createElement('canvas');
+        thumbCanvas.width = 300;
+        thumbCanvas.height = 200;
+        thumbCanvas.getContext('2d').drawImage(canvas, 0, 0, 300, 200);
 
-        // 1. Analisis Eksposur
-        let expStatus, expDesc, expBadge;
-        if (Math.abs(expDiff) <= 0.45) {
-          expStatus = 'Eksposur Pas';
-          expBadge = 'bg-emerald-100 text-emerald-800';
-          expDesc = `Cahaya seimbang (${roundedEV} EV). Detail area terang dan bayangan tertangkap dengan baik.`;
-        } else if (expDiff < -0.45) {
-          expStatus = 'Terlalu Gelap';
-          expBadge = 'bg-rose-100 text-rose-800';
-          expDesc = `Kekurangan cahaya (${roundedEV} EV). Coba turunkan nilai F, perlambat Shutter, atau naikkan ISO.`;
-        } else {
-          expStatus = 'Terlalu Terang';
-          expBadge = 'bg-amber-100 text-amber-800';
-          expDesc = `Kelebihan cahaya (${roundedEV} EV). Area langit mudah kehilangan detail (overexposed).`;
-        }
+        state.shots.unshift({
+          num: shotCounter,
+          dataUrl: thumbCanvas.toDataURL('image/jpeg', 0.85),
+          modeLabel: isShifted ? 'P*' : state.mode,
+          f: fVal,
+          shutter: sObj.label,
+          iso: isoVal,
+          evText: `${expDiff >= 0 ? '+' : ''}${expDiff.toFixed(1)} EV`,
+          sceneName: SCENARIOS[state.scene].name,
+        });
 
-        // 2. Analisis Bokeh / Aperture
-        let bokehStatus, bokehDesc;
-        if (fVal <= 2.8) {
-          bokehStatus = 'Bokeh Kuat';
-          bokehDesc = `Bukaan lebar f/${fVal} memisahkan subjek potret dengan latar belakang buram yang estetis.`;
-        } else if (fVal <= 5.6) {
-          bokehStatus = 'Bokeh Moderat';
-          bokehDesc = `f/${fVal} memberikan keseimbangan antara ketajaman subjek dan latar yang sedikit lembut.`;
-        } else {
-          bokehStatus = 'Tajam Merata';
-          bokehDesc = `Bukaan sempit f/${fVal} membuat subjek depan, pesepeda, hingga pegunungan terlihat jelas semua.`;
-        }
-
-        // 3. Analisis Gerakan / Shutter
-        let motionStatus, motionDesc;
-        if (sObj.sec <= 1 / 500) {
-          motionStatus = 'Gerakan Beku (Tajam)';
-          motionDesc = `Kecepatan ${sObj.label} detik membekukan putaran kincir angin dan pesepeda tanpa blur.`;
-        } else if (sObj.sec <= 1 / 60) {
-          motionStatus = 'Cukup Stabil';
-          motionDesc = `${sObj.label} detik aman untuk digenggam tangan tanpa tripod, namun objek cepat mulai sedikit lembut.`;
-        } else {
-          motionStatus = 'Motion Blur / Shake';
-          motionDesc = `${sObj.label} detik menciptakan jejak gerakan halus, tetapi berisiko goyang jika tanpa tripod.`;
-        }
-
-        // 4. Analisis Noise / ISO
-        let isoStatus, isoDesc;
-        if (isoVal <= 400) {
-          isoStatus = 'Gambar Bersih';
-          isoDesc = `ISO ${isoVal} menghasilkan warna akurat, rentang dinamis luas, dan nyaris tanpa bintik noise.`;
-        } else if (isoVal <= 3200) {
-          isoStatus = 'Noise Ringan';
-          isoDesc = `ISO ${isoVal} masih sangat layak pakai di sensor APS-C Sony a6300 dengan tekstur grain halus.`;
-        } else {
-          isoStatus = 'Noise Tinggi';
-          isoDesc = `ISO ${isoVal} sangat membantu di tempat gelap, namun bintik noise mulai mengurangi ketajaman detail.`;
-        }
-
-        evalCards.innerHTML = `
-          <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/70">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-slate-500 uppercase">Eksposur</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${expBadge}">${expStatus}</span>
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed">${expDesc}</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/70">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-slate-500 uppercase">Ruang Tajam</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${bokehStatus}</span>
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed">${bokehDesc}</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/70">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-slate-500 uppercase">Gerakan</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">${motionStatus}</span>
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed">${motionDesc}</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/70">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-slate-500 uppercase">Kualitas ISO</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-800">${isoStatus}</span>
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed">${isoDesc}</p>
-          </div>
-        `;
-
-        // Tips Spesifik Sony a6300
-        if (Math.abs(expDiff) > 0.5 && state.mode === 'M') {
-          evalTip.innerHTML = `<strong>💡 Tips a6300:</strong> Di Mode M, putar <strong>Control Dial (atas)</strong> untuk Shutter Speed atau <strong>Control Wheel (belakang)</strong> untuk Aperture hingga indikator <strong>M.M.</strong> mendekati <code>0.0</code>.`;
-        } else if (sObj.sec > 1 / 60) {
-          evalTip.innerHTML = `<strong>💡 Tips a6300:</strong> Jika tidak membawa tripod, naikkan ISO lewat tombol arah kanan (<strong>ISO</strong>) agar Shutter Speed bisa dinaikkan minimal ke <code>1/60</code> atau <code>1/125</code>.`;
-        } else {
-          evalTip.innerHTML = `<strong>💡 Tips a6300:</strong> Kombinasi pengaturan sudah sangat bagus! Jika memotret subjek orang di dunia nyata, tahan tombol <strong>AEL (Eye AF)</strong> agar fokus terkunci tajam di mata.`;
-        }
-
-        evalPanel.classList.remove('hidden');
-        evalPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (state.shots.length > 4) state.shots.pop();
+        renderShotsGallery();
       }
 
-      // -----------------------------------------------------------------
+      document.getElementById('shutter-btn').addEventListener('click', capturePhoto);
+      clearGalleryBtn.addEventListener('click', () => {
+        state.shots = [];
+        renderShotsGallery();
+      });
+
+      // -------------------------------------------------------------------
       // 8. EVENT LISTENERS SIMULATOR
-      // -----------------------------------------------------------------
+      // -------------------------------------------------------------------
+      function setCameraMode(mode) {
+        state.mode = mode;
+        if (mode !== 'P') {
+          state.pShift = 0;
+          state.expComp = 0;
+        }
+        document.querySelectorAll('.cam-mode-btn').forEach((btn) => {
+          const active = btn.dataset.mode === mode;
+          btn.className = active
+            ? 'cam-mode-btn py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white dark:bg-slate-900 text-alpha-600 dark:text-alpha-400 shadow-sm'
+            : 'cam-mode-btn py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-slate-600 dark:text-slate-300';
+        });
+        modeRoleBadge.textContent = MODE_BADGES[mode];
+        modeHelperText.innerHTML = MODE_DESCRIPTIONS[mode];
+        updateUI();
+      }
+
+      document.querySelectorAll('.cam-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setCameraMode(btn.dataset.mode));
+      });
+
+      function setScenario(sceneId) {
+        state.scene = sceneId;
+        document.querySelectorAll('.scene-btn').forEach((btn) => {
+          const active = btn.dataset.scene === sceneId;
+          btn.className = active
+            ? 'scene-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-alpha-50 dark:bg-alpha-500/15 border-alpha-500 text-alpha-700 dark:text-alpha-300'
+            : 'scene-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-alpha-400';
+        });
+        updateUI();
+      }
+
+      document.querySelectorAll('.scene-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setScenario(btn.dataset.scene));
+      });
+
       apertureSlider.addEventListener('input', (e) => {
         state.apertureIdx = parseInt(e.target.value, 10);
         updateUI();
@@ -1486,257 +1741,395 @@
         updateUI();
       });
 
-      // Pilih Kondisi Cahaya
-      document.querySelectorAll('.light-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.sceneEV = parseInt(btn.dataset.ev, 10);
-          document.querySelectorAll('.light-btn').forEach((b) => {
-            const active = b === btn;
-            b.className = active
-              ? 'light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-alpha-50 border-alpha-500 text-alpha-700'
-              : 'light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
-          });
-          updateUI();
-        });
-      });
-
-      // Pilih Mode Pemotretan (A / S / M)
-      function setCameraMode(mode) {
-        state.mode = mode;
-        document.querySelectorAll('.cam-mode-btn').forEach((b) => {
-          const active = b.dataset.mode === mode;
-          b.className = active
-            ? 'cam-mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-alpha-600 shadow-sm'
-            : 'cam-mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
-        });
+      pShiftSlider.addEventListener('input', (e) => {
+        state.pShift = parseInt(e.target.value, 10);
         updateUI();
-      }
-
-      document.querySelectorAll('.cam-mode-btn').forEach((btn) => {
-        btn.addEventListener('click', () => setCameraMode(btn.dataset.mode));
       });
 
-      // Preset Skenario Cepat
-      const PRESETS = {
-        portrait:  { ev: 11, mode: 'A', apertureIdx: 1, shutterIdx: 9,  isoIdx: 0 }, // f/1.8, Mendung, Mode A -> Bokeh Kuat
-        freeze:    { ev: 15, mode: 'S', apertureIdx: 5, shutterIdx: 11, isoIdx: 1 }, // 1/2000, Siang, Mode S -> Bekukan Aksi
-        landscape: { ev: 15, mode: 'A', apertureIdx: 8, shutterIdx: 8,  isoIdx: 0 }, // f/11, Siang, Mode A -> Tajam Merata
-        lowlight:  { ev: 7,  mode: 'M', apertureIdx: 1, shutterIdx: 7,  isoIdx: 4 }, // f/1.8, 1/125, ISO 1600 -> EV 6.7 (~Pas di EV 7)
-      };
-
-      document.querySelectorAll('.preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = PRESETS[btn.dataset.preset];
-          if (!p) return;
-          state.sceneEV = p.ev;
-          state.apertureIdx = p.apertureIdx;
-          state.shutterIdx = p.shutterIdx;
-          state.isoIdx = p.isoIdx;
-
-          // Update tombol cahaya
-          document.querySelectorAll('.light-btn').forEach((b) => {
-            const active = parseInt(b.dataset.ev, 10) === p.ev;
-            b.className = active
-              ? 'light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-alpha-50 border-alpha-500 text-alpha-700'
-              : 'light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
-          });
-          setCameraMode(p.mode);
-          evalPanel.classList.add('hidden');
-        });
+      expCompSlider.addEventListener('input', (e) => {
+        state.expComp = parseInt(e.target.value, 10) / 10;
+        updateUI();
       });
 
-      // Toggle Grid Rule of 3rds
+      // Toggle Grid & Histogram
       const toggleGridBtn = document.getElementById('toggle-grid-btn');
       const gridOverlay = document.getElementById('rule-of-thirds');
       toggleGridBtn.addEventListener('click', () => {
         state.showGrid = !state.showGrid;
         gridOverlay.classList.toggle('hidden', !state.showGrid);
-        toggleGridBtn.textContent = state.showGrid ? 'Grid: ON' : 'Grid: OFF';
         toggleGridBtn.classList.toggle('text-alpha-400', state.showGrid);
       });
 
-      // Tombol Shutter & Tutup Evaluasi
-      document.getElementById('shutter-btn').addEventListener('click', evaluatePhoto);
-      document.getElementById('close-eval-btn').addEventListener('click', () => {
-        evalPanel.classList.add('hidden');
+      const toggleHistBtn = document.getElementById('toggle-hist-btn');
+      const histogramBox = document.getElementById('histogram-box');
+      toggleHistBtn.addEventListener('click', () => {
+        state.showHist = !state.showHist;
+        histogramBox.classList.toggle('hidden', !state.showHist);
+        toggleHistBtn.classList.toggle('text-alpha-400', state.showHist);
       });
 
-      // -----------------------------------------------------------------
-      // 9. DATA & INTERAKSI TAB 2 (PANDUAN MODE DIAL SONY A6300)
-      // -----------------------------------------------------------------
-      const MODE_GUIDE_DATA = [
+      // -------------------------------------------------------------------
+      // 9. RODA MODE DIAL INTERAKTIF & TABEL PERBANDINGAN (TAB 2)
+      // -------------------------------------------------------------------
+      const DIAL_MODES = [
         {
           id: 'AUTO',
-          label: 'AUTO (iAuto / Superior Auto)',
-          group: 'Otomatis',
-          userControls: 'Hanya menekan tombol shutter',
-          camControls: 'Aperture, Shutter, ISO, WB, Scene',
-          bestFor: 'Pemotretan cepat tanpa memikirkan angka teknis',
-          desc: 'Mode serba otomatis. Intelligent Auto (iAuto) langsung mengenali adegan, sedangkan Superior Auto dapat mengambil beberapa frame sekaligus lalu menggabungkannya agar noise lebih rendah di kondisi cahaya sulit.',
-          tip: 'Cocok saat menyerahkan kamera ke teman agar mereka bisa langsung memotretmu dengan aman.'
-        },
-        {
-          id: 'SCN',
-          label: 'SCN (Scene Selection)',
-          group: 'Otomatis',
-          userControls: 'Memilih jenis adegan (Portrait, Sports, Night, dll.)',
-          camControls: 'Semua angka eksposur sesuai tema adegan',
-          bestFor: 'Pemula yang ingin hasil optimal sesuai situasi tertentu',
-          desc: 'Kamu cukup memberi tahu kamera situasi apa yang sedang difoto (misalnya Olahraga, Lanskap, Makro, atau Malam Hari), lalu a6300 menerapkan preset eksposur dan warna paling sesuai.',
-          tip: 'Pilih sub-mode Sports Action untuk membekukan gerakan anak kecil atau hewan peliharaan.'
-        },
-        {
-          id: 'PANO',
-          label: 'Sweep Panorama',
-          group: 'Khusus',
-          userControls: 'Arah sapuan kamera',
-          camControls: 'Penggabungan gambar & eksposur otomatis',
-          bestFor: 'Foto pemandangan super lebar',
-          desc: 'Membuat foto lanskap ekstra lebar secara otomatis. Cukup tahan tombol shutter lalu geser kamera secara halus ke kanan/kiri sesuai panah di layar.',
-          tip: 'Jaga kecepatan sapuan tetap konstan dan hindari objek bergerak cepat di depan kamera.'
+          short: 'AUTO',
+          title: 'AUTO (iAuto & Superior Auto)',
+          group: 'Otomatis Penuh',
+          angleDeg: -90,
+          userCtrl: 'Hanya menekan tombol shutter',
+          camCtrl: 'Aperture, Shutter, ISO, WB, Fokus, & Scene',
+          when: 'Memotret cepat tanpa ingin memikirkan pengaturan teknis',
+          desc: 'Mode otomatis penuh. Intelligent Auto (iAuto) langsung mengenali situasi, sedangkan Superior Auto dapat mengambil beberapa frame sekaligus lalu menggabungkannya untuk mengurangi noise di tempat gelap.',
+          tip: 'Menu pilihan ISO, WB, dan kualitas RAW dikunci di mode ini. Gunakan Mode P jika ingin pengaturan otomatis namun tetap fleksibel.'
         },
         {
           id: 'P',
-          label: 'P (Program Auto)',
+          short: 'P',
+          title: 'P (Program Auto & Program Shift P*)',
           group: 'Kreatif (PASM)',
-          userControls: 'ISO, White Balance, Focus Mode, Exposure Comp (+/-)',
-          camControls: 'Kombinasi Aperture & Shutter Speed',
-          bestFor: 'Foto kasual/traveling dengan kendali ekstra',
-          desc: 'Mirip mode AUTO dalam mengatur bukaan dan rana, tetapi kamu tetap bebas mengatur ISO, White Balance, area fokus, serta menggeser kombinasi Aperture-Shutter lewat Program Shift.',
-          tip: 'Pilihan ideal untuk naik kelas dari AUTO sebelum terbiasa memakai Mode A atau M.'
+          angleDeg: -50,
+          userCtrl: 'Program Shift (P*), ISO, WB, Focus Area, +/- EV',
+          camCtrl: 'Pasangan Aperture & Shutter Speed otomatis',
+          when: 'Traveling, street photography, & naik kelas dari AUTO',
+          desc: 'Kamera menghitung pasangan Aperture dan Shutter Speed secara otomatis agar pencahayaan pas. Keunggulannya dibanding AUTO adalah kamu tetap bebas mengatur ISO, White Balance, titik fokus, serta memakai fitur Program Shift (P*).',
+          tip: 'Putar Control Dial (atas) saat di Mode P untuk menggeser kombinasi Aperture & Shutter (P*) sesuai selera bokeh atau kecepatan gerak.'
         },
         {
           id: 'A',
-          label: 'A (Aperture Priority)',
+          short: 'A',
+          title: 'A (Aperture Priority)',
           group: 'Kreatif (PASM)',
-          userControls: 'Aperture (nilai f/) & ISO',
-          camControls: 'Shutter Speed otomatis agar eksposur pas',
-          bestFor: 'Foto potret (bokeh), produk, dan pemandangan',
-          desc: 'Mode favorit mayoritas fotografer. Kamu cukup memutar Control Dial untuk memilih bukaan lebar (f/1.8–f/2.8) demi efek bokeh, atau bukaan sempit (f/8–f/11) agar seluruh pemandangan tajam.',
-          tip: 'Perhatikan angka Shutter Speed otomatis di layar agar tidak turun di bawah 1/60 saat memotret tanpa tripod.'
+          angleDeg: -10,
+          userCtrl: 'Aperture (nilai f/), ISO, & +/- EV',
+          camCtrl: 'Shutter Speed otomatis',
+          when: 'Foto potret (bokeh), produk, dan pemandangan tajam',
+          desc: 'Kamu mengatur bukaan lensa (nilai f/) untuk menentukan seberapa buram latar belakang (bokeh), sementara Sony a6300 menyesuaikan Shutter Speed secara otomatis agar eksposur seimbang.',
+          tip: 'Gunakan f/1.8–f/2.8 untuk foto potret dengan latar buram, dan f/8–f/11 untuk pemandangan tajam merata.'
         },
         {
           id: 'S',
-          label: 'S (Shutter Priority)',
+          short: 'S',
+          title: 'S (Shutter Priority)',
           group: 'Kreatif (PASM)',
-          userControls: 'Shutter Speed & ISO',
-          camControls: 'Aperture (nilai f/) otomatis agar eksposur pas',
-          bestFor: 'Olahraga, kendaraan, aksi cepat, atau efek motion blur',
-          desc: 'Kamu menentukan kecepatan rana—misalnya 1/1000 untuk membekukan lompatan atau 1/15 untuk efek aliran air halus—sementara kamera menyesuaikan bukaan lensa secara otomatis.',
-          tip: 'Jika angka Aperture di layar berkedip, artinya batas bukaan lensa tercapai; sesuaikan ISO untuk mengimbanginya.'
+          angleDeg: 30,
+          userCtrl: 'Shutter Speed, ISO, & +/- EV',
+          camCtrl: 'Aperture (nilai f/) otomatis',
+          when: 'Olahraga, anak aktif, kendaraan, & efek air terjun halus',
+          desc: 'Kamu menentukan kecepatan rana untuk membekukan gerakan cepat (misal 1/1000) atau menciptakan efek motion blur artistik (misal 1/15), sementara kamera mengatur bukaan lensa.',
+          tip: 'Pastikan ISO disetel ke AUTO atau dinaikkan jika angka F berkedip akibat cahaya kurang.'
         },
         {
           id: 'M',
-          label: 'M (Manual Exposure)',
+          short: 'M',
+          title: 'M (Manual Exposure)',
           group: 'Kreatif (PASM)',
-          userControls: 'Aperture, Shutter Speed, dan ISO sepenuhnya',
-          camControls: 'Tidak ada (kecuali ISO disetel ke AUTO)',
-          bestFor: 'Studio, malam hari, long exposure, kendali kreatif penuh',
-          desc: 'Memberikan kebebasan 100% atas cahaya dan efek visual. Kamu menggunakan Control Dial (atas) untuk Shutter Speed dan Control Wheel (belakang) untuk Aperture sambil memantau meteran M.M.',
-          tip: 'Kamu bisa memakai Mode M + ISO AUTO agar kamu tetap mengontrol bokeh & gerakan sementara ISO menyesuaikan cahaya.'
-        },
-        {
-          id: 'MOVIE',
-          label: 'Movie (Ikon Rol Film)',
-          group: 'Video',
-          userControls: 'Format (XAVC S 4K/HD), Framerate, & eksposur video',
-          camControls: 'Sesuai sub-mode video (P / A / S / M)',
-          bestFor: 'Perekaman video serius & sinematik',
-          desc: 'Menampilkan rasio bingkai 16:9 sejak sebelum merekam serta membuka pengaturan eksposur khusus video (termasuk S-Log/Picture Profile dan aturan shutter 2x framerate).',
-          tip: 'Untuk hasil sinematik 24p, atur Shutter Speed ke 1/50 dan aktifkan Focus Peaking saat memakai fokus manual.'
+          angleDeg: 70,
+          userCtrl: 'Aperture, Shutter Speed, dan ISO sepenuhnya',
+          camCtrl: 'Tidak ada (kecuali ISO disetel AUTO)',
+          when: 'Studio, malam hari, long exposure, & kendali penuh',
+          desc: 'Memberikan kontrol 100% atas cahaya dan efek visual. Kamu mengatur Shutter Speed lewat Control Dial (atas) dan Aperture lewat Control Wheel (belakang) sambil memantau skala M.M.',
+          tip: 'Gunakan Mode M + ISO AUTO jika ingin mengunci bokeh dan kecepatan rana sekaligus tanpa khawatir perubahan cahaya mendadak.'
         },
         {
           id: 'MR',
-          label: '1 & 2 (Memory Recall)',
-          group: 'Kustom',
-          userControls: 'Memanggil preset pengaturan tersimpan',
-          camControls: 'Mengikuti seluruh setting yang disimpan',
-          bestFor: 'Berpindah cepat antara setting foto & video favorit',
-          desc: 'Dua slot memori cepat di bodi kamera (ditambah M1–M4 di kartu memori) untuk menyimpan kombinasi Mode, Aperture, Shutter, ISO, hingga Focus Area favoritmu.',
-          tip: 'Simpan preset lewat Menu Kamera (hal. 9) → Memory. Contoh: Slot 1 untuk Potret, Slot 2 untuk Video 4K 24p.'
+          short: '1 / 2',
+          title: '1 & 2 (Memory Recall)',
+          group: 'Kustom Cepat',
+          angleDeg: 110,
+          userCtrl: 'Memanggil preset kombinasi tersimpan',
+          camCtrl: 'Mengikuti seluruh pengaturan preset',
+          when: 'Berpindah cepat antara setting foto & video favorit',
+          desc: 'Dua slot memori cepat di dial bodi kamera (ditambah M1–M4 di SD card) untuk memanggil kombinasi Mode, Aperture, Shutter, ISO, dan Focus Mode yang sudah disimpan sebelumnya.',
+          tip: 'Simpan preset melalui Menu Kamera (hal. 9) → Memory.'
+        },
+        {
+          id: 'MOVIE',
+          short: '🎬',
+          title: 'Movie (Mode Video)',
+          group: 'Video',
+          angleDeg: 150,
+          userCtrl: 'Format XAVC S 4K/HD, Framerate, & eksposur video',
+          camCtrl: 'Sesuai sub-mode video (P / A / S / M)',
+          when: 'Perekaman video sinematik & kontrol audio manual',
+          desc: 'Menampilkan bingkai 16:9 sejak sebelum merekam serta membuka pengaturan eksposur khusus video, Picture Profile (S-Log), dan kontrol level mikrofon.',
+          tip: 'Gunakan Shutter Speed 1/50 untuk rekaman 24p agar gerakan terlihat natural dan sinematik.'
+        },
+        {
+          id: 'PANO',
+          short: 'PANO',
+          title: 'Sweep Panorama',
+          group: 'Khusus',
+          angleDeg: 190,
+          userCtrl: 'Arah sapuan kamera',
+          camCtrl: 'Penggabungan bingkai & eksposur otomatis',
+          when: 'Foto lanskap super lebar tanpa lensa ultra-wide',
+          desc: 'Tahan tombol shutter sambil menggeser kamera secara mendatar mengikuti panah di layar, dan a6300 akan menggabungkan serangkaian foto menjadi satu panorama lebar.',
+          tip: 'Putar kamera dengan kecepatan konstan dan hindari objek bergerak cepat di depan lensa.'
+        },
+        {
+          id: 'SCN',
+          short: 'SCN',
+          title: 'SCN (Scene Selection)',
+          group: 'Otomatis Tematik',
+          angleDeg: 230,
+          userCtrl: 'Memilih jenis adegan (Portrait, Sports, Night, dll.)',
+          camCtrl: 'Semua angka eksposur sesuai tema adegan',
+          when: 'Pemula yang ingin hasil sesuai tema situasi tertentu',
+          desc: 'Pilih tema pemotretan seperti Portrait, Sports Action, Macro, Landscape, Sunset, atau Night Scene, lalu kamera menerapkan kombinasi eksposur dan warna optimal.',
+          tip: 'Gunakan Control Wheel untuk berpindah antar pilihan adegan SCN.'
         }
       ];
 
-      const modePillsEl = document.getElementById('mode-guide-pills');
-      const modeDetailEl = document.getElementById('mode-detail-card');
-      const modeTbodyEl = document.getElementById('mode-comparison-tbody');
+      const dialRingEl = document.getElementById('dial-buttons-ring');
+      const dialCenterCodeEl = document.getElementById('dial-center-code');
+      const dialCenterNameEl = document.getElementById('dial-center-name');
+      const modeDetailCardEl = document.getElementById('mode-detail-card');
+      const modeComparisonTbody = document.getElementById('mode-comparison-tbody');
 
-      function renderModeGuide(activeId) {
-        modePillsEl.innerHTML = MODE_GUIDE_DATA.map((m) => {
-          const isActive = m.id === activeId;
-          return `<button data-mid="${m.id}" class="mode-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
-            isActive
-              ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-              : 'bg-white text-slate-700 border-slate-200 hover:border-alpha-400 hover:text-alpha-700'
-          }">${m.id === 'PANO' ? 'Panorama' : m.id === 'MR' ? '1 & 2' : m.id}</button>`;
+      function selectDialMode(modeId) {
+        const item = DIAL_MODES.find((m) => m.id === modeId) || DIAL_MODES[1];
+        dialCenterCodeEl.textContent = item.short;
+        dialCenterNameEl.textContent = item.group;
+
+        // Render tombol melingkar pada roda Mode Dial
+        dialRingEl.innerHTML = DIAL_MODES.map((m) => {
+          const rad = (m.angleDeg * Math.PI) / 180;
+          const rPct = 39; // jarak dari pusat (%)
+          const left = 50 + rPct * Math.cos(rad);
+          const top = 50 + rPct * Math.sin(rad);
+          const active = m.id === item.id;
+          return `
+            <button data-dial="${m.id}" style="left:${left.toFixed(1)}%; top:${top.toFixed(1)}%;"
+              class="dial-node -translate-x-1/2 -translate-y-1/2 absolute w-10 h-10 sm:w-11 sm:h-11 rounded-full font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center transition-all cursor-pointer ${
+                active
+                  ? 'bg-alpha-600 text-white ring-4 ring-alpha-500/40 scale-110 shadow-md'
+                  : 'bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600'
+              }">
+              ${m.short}
+            </button>
+          `;
         }).join('');
 
-        const item = MODE_GUIDE_DATA.find((m) => m.id === activeId) || MODE_GUIDE_DATA[0];
-        modeDetailEl.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="text-lg font-bold text-slate-900">${item.label}</h3>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-alpha-100 text-alpha-700">${item.group}</span>
+        dialRingEl.querySelectorAll('.dial-node').forEach((btn) => {
+          btn.addEventListener('click', () => selectDialMode(btn.dataset.dial));
+        });
+
+        modeDetailCardEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${item.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-alpha-100 dark:bg-alpha-500/20 text-alpha-700 dark:text-alpha-300">${item.group}</span>
           </div>
-          <p class="text-sm text-slate-700 leading-relaxed mb-4">${item.desc}</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="bg-white rounded-xl p-3 border border-slate-200">
-              <span class="font-bold text-slate-500 uppercase block mb-1">Kamu Mengatur</span>
-              <span class="text-slate-800 font-medium">${item.userControls}</span>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${item.desc}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-700">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Kamu Mengatur</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${item.userCtrl}</span>
             </div>
-            <div class="bg-white rounded-xl p-3 border border-slate-200">
-              <span class="font-bold text-slate-500 uppercase block mb-1">Kamera Mengatur</span>
-              <span class="text-slate-800 font-medium">${item.camControls}</span>
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-700">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Kamera Mengatur</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${item.camCtrl}</span>
             </div>
-            <div class="bg-white rounded-xl p-3 border border-slate-200">
-              <span class="font-bold text-slate-500 uppercase block mb-1">Paling Cocok Untuk</span>
-              <span class="text-slate-800 font-medium">${item.bestFor}</span>
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-700">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Waktu Terbaik</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${item.when}</span>
             </div>
           </div>
-          <div class="mt-3 rounded-xl bg-alpha-50 border border-alpha-200 px-3.5 py-2.5 text-xs sm:text-sm text-alpha-900">
-            <strong>💡 Tips Praktis:</strong> ${item.tip}
+          <div class="rounded-xl bg-alpha-50 dark:bg-alpha-500/10 border border-alpha-200 dark:border-alpha-500/30 p-3 text-xs text-alpha-900 dark:text-alpha-200">
+            <strong>💡 Tips a6300:</strong> ${item.tip}
           </div>
         `;
-
-        modePillsEl.querySelectorAll('.mode-pill').forEach((btn) => {
-          btn.addEventListener('click', () => renderModeGuide(btn.dataset.mid));
-        });
       }
 
-      // Isi Tabel Perbandingan Mode
-      modeTbodyEl.innerHTML = MODE_GUIDE_DATA.map((m) => `
-        <tr class="hover:bg-slate-50/80 transition-colors">
-          <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${m.label}</td>
-          <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${m.group}</span></td>
-          <td class="py-3 px-4 text-xs sm:text-sm">${m.userControls}</td>
-          <td class="py-3 px-4 text-xs sm:text-sm">${m.camControls}</td>
-          <td class="py-3 px-4 text-xs sm:text-sm">${m.bestFor}</td>
+      modeComparisonTbody.innerHTML = DIAL_MODES.map((m) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <td class="py-3 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">${m.title}</td>
+          <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${m.group}</span></td>
+          <td class="py-3 px-4">${m.userCtrl}</td>
+          <td class="py-3 px-4">${m.camCtrl}</td>
+          <td class="py-3 px-4">${m.when}</td>
         </tr>
       `).join('');
 
-      renderModeGuide('A');
+      selectDialMode('P');
 
-      // -----------------------------------------------------------------
-      // 10. NAVIGASI TAB (DESKTOP & MOBILE BOTTOM BAR)
-      // -----------------------------------------------------------------
+      document.getElementById('try-mode-p-btn').addEventListener('click', () => {
+        switchTab('simulator');
+        setScenario('portrait');
+        setCameraMode('P');
+      });
+
+      // -------------------------------------------------------------------
+      // 10. TAB TANTANGAN PRAKTIK INTERAKTIF (4 STUDI KASUS)
+      // -------------------------------------------------------------------
+      const CHALLENGES = [
+        {
+          id: 'c1',
+          title: 'Misi 1: Potret Bokeh Siang Hari',
+          scene: 'portrait',
+          suggestedMode: 'A',
+          goal: 'Buat latar belakang taman menjadi buram (bokeh kuat) dengan pencahayaan pas pada skenario Potret Outdoor Siang.',
+          criteriaText: 'Skenario Potret • Bukaan f/1.4 – f/2.8 • Eksposur pas (±0.6 EV)',
+          check: () => {
+            const f = APERTURES[state.apertureIdx];
+            const ev = getExposureDiff();
+            const ok = state.scene === 'portrait' && f <= 2.8 && Math.abs(ev) <= 0.65;
+            return {
+              ok,
+              msg: ok
+                ? `Berhasil! Bukaan f/${f} menciptakan bokeh lembut dengan eksposur seimbang (${ev >= 0 ? '+' : ''}${ev.toFixed(1)} EV).`
+                : `Belum pas. Pastikan skenario di "Potret Outdoor Siang", Aperture di f/2.8 atau lebih lebar, dan eksposur mendekati 0.0 EV (saat ini f/${f}, ${ev.toFixed(1)} EV).`
+            };
+          }
+        },
+        {
+          id: 'c2',
+          title: 'Misi 2: Bekukan Aksi Pesepeda Cepat',
+          scene: 'cyclist',
+          suggestedMode: 'S',
+          goal: 'Tangkap pesepeda yang melaju kencang tanpa bayangan blur sama sekali di bawah cahaya siang.',
+          criteriaText: 'Skenario Pesepeda • Shutter 1/1000 atau lebih cepat • Eksposur pas',
+          check: () => {
+            const s = SHUTTERS[state.shutterIdx];
+            const ev = getExposureDiff();
+            const ok = state.scene === 'cyclist' && s.sec <= 1 / 1000 && Math.abs(ev) <= 0.65;
+            return {
+              ok,
+              msg: ok
+                ? `Sempurna! Kecepatan ${s.label} detik membekukan putaran roda dan gerakan pesepeda secara tajam.`
+                : `Belum pas. Pilih skenario "Aksi Pesepeda Cepat", gunakan Shutter minimal 1/1000 (saat ini ${s.label}), dan jaga eksposur pas.`
+            };
+          }
+        },
+        {
+          id: 'c3',
+          title: 'Misi 3: Kafe Indoor Redup Minim Noise',
+          scene: 'cafe',
+          suggestedMode: 'M',
+          goal: 'Potret suasana Kafe Indoor Redup tanpa goyangan tangan (Shutter ≥ 1/60) namun gambar tetap bersih tanpa noise berlebihan.',
+          criteriaText: 'Skenario Kafe Redup • Shutter ≥ 1/60 • ISO ≤ 3200 • Eksposur pas',
+          check: () => {
+            const s = SHUTTERS[state.shutterIdx];
+            const iso = ISOS[state.isoIdx];
+            const ev = getExposureDiff();
+            const ok = state.scene === 'cafe' && s.sec <= 1 / 60 && iso <= 3200 && Math.abs(ev) <= 0.65;
+            return {
+              ok,
+              msg: ok
+                ? `Hebat! Dengan bukaan lebar f/${APERTURES[state.apertureIdx]}, kamu bisa memakai Shutter ${s.label} dan ISO ${iso} yang tetap bersih.`
+                : `Coba lagi: di "Kafe Indoor Redup", buka Aperture selebar mungkin (f/1.4–f/2.0) agar Shutter minimal 1/60 dan ISO tidak perlu melebihi 3200.`
+            };
+          }
+        },
+        {
+          id: 'c4',
+          title: 'Misi 4: Eksplorasi Program Shift (P*)',
+          scene: 'waterfall',
+          suggestedMode: 'P',
+          goal: 'Gunakan Mode P pada skenario Air Terjun, lalu geser Program Shift (P*) ke kiri untuk membuka lensa lebih lebar tanpa mengubah eksposur.',
+          criteriaText: 'Mode P aktif • Program Shift P* bergeser negatif (f/ ≤ 2.8)',
+          check: () => {
+            const f = APERTURES[state.apertureIdx];
+            const ok = state.mode === 'P' && state.pShift < 0 && f <= 2.8;
+            return {
+              ok,
+              msg: ok
+                ? `Mantap! Kamu berhasil memakai Program Shift (P* ${state.pShift}) untuk menggeser bukaan ke f/${f} sementara kamera menjaga eksposur tetap seimbang.`
+                : `Belum sesuai. Aktifkan Mode P, lalu geser slider "Program Shift (P*)" ke arah kiri hingga Aperture terbuka ke f/2.8 atau lebih lebar.`
+            };
+          }
+        }
+      ];
+
+      const challengesGridEl = document.getElementById('challenges-grid');
+      const challengeFeedbackMap = {};
+
+      function renderChallenges() {
+        const solvedCount = state.solvedChallenges.size;
+        document.getElementById('challenge-score-text').textContent = `${solvedCount} / ${CHALLENGES.length}`;
+        document.getElementById('desktop-challenge-badge').textContent = `${solvedCount}/${CHALLENGES.length}`;
+        document.getElementById('mobile-challenge-dot').classList.toggle('hidden', solvedCount === 0);
+
+        challengesGridEl.innerHTML = CHALLENGES.map((ch) => {
+          const isDone = state.solvedChallenges.has(ch.id);
+          const fb = challengeFeedbackMap[ch.id];
+          return `
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border ${isDone ? 'border-emerald-400 dark:border-emerald-500/50' : 'border-slate-200 dark:border-slate-800'} p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${ch.title}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${isDone ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}">
+                    ${isDone ? '✓ Selesai' : `Saran: Mode ${ch.suggestedMode}`}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${ch.goal}</p>
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/80 px-3 py-2 text-[11px] font-mono text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700">
+                  Target: ${ch.criteriaText}
+                </div>
+                ${fb ? `
+                  <div class="rounded-xl p-2.5 text-xs leading-relaxed ${fb.ok ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-500/30' : 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-500/30'}">
+                    ${fb.msg}
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="flex gap-2 pt-1">
+                <button data-launch="${ch.id}" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition-all cursor-pointer">
+                  Atur di Simulator
+                </button>
+                <button data-verify="${ch.id}" class="flex-1 py-2.5 px-3 rounded-xl bg-alpha-600 hover:bg-alpha-700 text-white text-xs font-bold transition-all cursor-pointer">
+                  Periksa Jawaban
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        challengesGridEl.querySelectorAll('[data-launch]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ch = CHALLENGES.find((c) => c.id === btn.dataset.launch);
+            if (!ch) return;
+            switchTab('simulator');
+            setScenario(ch.scene);
+            setCameraMode(ch.suggestedMode);
+          });
+        });
+
+        challengesGridEl.querySelectorAll('[data-verify]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ch = CHALLENGES.find((c) => c.id === btn.dataset.verify);
+            if (!ch) return;
+            const res = ch.check();
+            challengeFeedbackMap[ch.id] = res;
+            if (res.ok) state.solvedChallenges.add(ch.id);
+            renderChallenges();
+          });
+        });
+      }
+
+      renderChallenges();
+
+      // -------------------------------------------------------------------
+      // 11. NAVIGASI TAB (DESKTOP & MOBILE BOTTOM BAR)
+      // -------------------------------------------------------------------
       function switchTab(tabName) {
         document.querySelectorAll('.tab-panel').forEach((panel) => {
           panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
         });
 
-        // Update tombol desktop
         document.querySelectorAll('.nav-btn').forEach((btn) => {
           const active = btn.dataset.tab === tabName;
           btn.className = active
-            ? 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-alpha-600 shadow-sm'
-            : 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+            ? 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-alpha-600 dark:text-alpha-400 shadow-sm'
+            : 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
         });
 
-        // Update tombol mobile bottom bar
         document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
           const active = btn.dataset.tab === tabName;
           btn.className = active
-            ? 'mobile-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-alpha-600 bg-alpha-50 font-semibold transition-all'
-            : 'mobile-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 font-medium transition-all';
+            ? 'mobile-nav-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-alpha-600 dark:text-alpha-400 bg-alpha-50 dark:bg-alpha-500/15 font-bold transition-all cursor-pointer'
+            : 'mobile-nav-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 dark:text-slate-400 font-medium transition-all cursor-pointer';
         });
 
         if (tabName === 'simulator') {
@@ -1749,13 +2142,19 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // -----------------------------------------------------------------
-      // 11. INISIALISASI SAAT HALAMAN SIAP
-      // -----------------------------------------------------------------
-      window.addEventListener('resize', resizeCanvas);
-      window.addEventListener('load', () => {
+      // -------------------------------------------------------------------
+      // 12. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+      // -------------------------------------------------------------------
+      window.addEventListener('resize', () => {
         resizeCanvas();
-        updateUI();
+        syncGallerySlot();
+      });
+
+      window.addEventListener('load', () => {
+        syncGallerySlot();
+        resizeCanvas();
+        setCameraMode('P');
+        renderShotsGallery();
         requestAnimationFrame(renderFrame);
       });
     })();
