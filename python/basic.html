@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Pemrograman Python untuk Siswa SMA</title>
+  <!-- Memuat Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Memuat Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+          colors: {
+            pythonBlue: '#306998',
+            pythonYellow: '#FFD43B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Pola grid halus untuk bagian Hero */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Kustomisasi scrollbar horizontal pada navigasi dan blok kode */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Transisi sorotan node SVG pada simulasi flowchart */
+    .fc-node {
+      transition: all 0.35s ease;
+    }
+    .fc-active-node {
+      filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.75));
+      transform-origin: center;
+    }
+
+    /* Menonaktifkan ligatur font agar simbol seperti ==, !=, >=, <= tampil terpisah */
+    code, pre, .font-mono {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300">
+
+  <!-- Indikator Progres Baca di Bagian Atas -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-slate-200/60 dark:bg-slate-800/60">
+    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-blue-600 via-indigo-500 to-amber-400 transition-all duration-150"></div>
+  </div>
+
+  <!-- Navigasi Sticky Glassmorphism -->
+  <nav class="sticky top-1 z-40 mx-auto max-w-6xl px-3 sm:px-6 pt-2">
+    <div class="flex items-center justify-between gap-2 rounded-2xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-900/5 px-3 sm:px-5 py-2.5">
+      <!-- Logo & Judul Singkat -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform">
+          <!-- Ikon Terminal / Python -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <span class="block text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Python<span class="text-blue-600 dark:text-blue-400">SMA</span></span>
+          <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Modul Informatika</span>
+        </div>
+      </a>
+
+      <!-- Tautan Bab (Scrollable di Mobile) -->
+      <div id="navLinks" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
+        <a href="#algoritma" data-section="algoritma" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap transition-colors">1. Algoritma</a>
+        <a href="#flowchart" data-section="flowchart" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap transition-colors">2. Flowchart</a>
+        <a href="#variabel" data-section="variabel" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap transition-colors">3. Variabel</a>
+        <a href="#io" data-section="io" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap transition-colors">4. Input/Output</a>
+        <a href="#operator" data-section="operator" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap transition-colors">5. Operator</a>
+        <a href="#percabangan" data-section="percabangan" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap transition-colors">6. Percabangan</a>
+        <a href="#pengulangan" data-section="pengulangan" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap transition-colors">7. Pengulangan</a>
+        <a href="#list" data-section="list" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap transition-colors">8. List</a>
+        <a href="#simulasi" data-section="simulasi" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap transition-colors">9. Simulasi &amp; Kuis</a>
+      </div>
+
+      <!-- Tombol Ubah Tema (Terang / Gelap) -->
+      <button id="themeToggle" type="button" aria-label="Ubah Tema Tampilan" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0">
+        <!-- Ikon Matahari (Tampil saat Dark Mode) -->
+        <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <!-- Ikon Bulan (Tampil saat Light Mode) -->
+        <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO HEADER -->
+  <header class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-7 sm:p-12 shadow-2xl shadow-blue-950/20">
+      <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+      <!-- Efek Cahaya Dekoratif -->
+      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-semibold text-amber-300">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Kurikulum Informatika SMA &bull; Dasar Pemrograman
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Belajar Pemrograman <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-200 to-amber-300">Python</span> dari Nol
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Kuasai fondasi berpikir komputasional secara runtut: mulai dari menyusun algoritma, membaca simbol flowchart standar, mengenal variabel &amp; operator, hingga membangun logika percabangan.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#algoritma" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/30 transition-all hover:-translate-y-0.5">
+              Mulai Belajar Bab 1
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#simulasi" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition-all">
+              Coba Simulasi Program
+            </a>
+          </div>
+        </div>
+
+        <!-- Preview Kode Dekoratif di Hero -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-slate-950/90 border border-slate-700/70 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="text-xs font-mono text-slate-400">halo_sma.py</span>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto text-slate-200"><code><span class="text-slate-500 italic"># Program pertama siswa SMA</span>
+nama = <span class="text-emerald-400">"Siswa Hebat"</span>
+nilai = <span class="text-amber-300">92</span>
+
+<span class="text-sky-400 font-semibold">if</span> nilai &gt;= <span class="text-amber-300">75</span>:
+    <span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Selamat </span>{nama}<span class="text-emerald-400">, kamu LULUS!"</span>)
+<span class="text-sky-400 font-semibold">else</span>:
+    <span class="text-purple-400">print</span>(<span class="text-emerald-400">"Tetap semangat belajar!"</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peta Topik Pembelajaran -->
+      <div class="relative z-10 mt-8 pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 text-center">
+        <a href="#algoritma" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+          <span class="block text-xs text-amber-300 font-bold">Bab 1</span>
+          <span class="text-xs font-semibold">Algoritma</span>
+        </a>
+        <a href="#flowchart" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+          <span class="block text-xs text-amber-300 font-bold">Bab 2</span>
+          <span class="text-xs font-semibold">Flowchart</span>
+        </a>
+        <a href="#variabel" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+          <span class="block text-xs text-amber-300 font-bold">Bab 3</span>
+          <span class="text-xs font-semibold">Tipe Data</span>
+        </a>
+        <a href="#io" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+          <span class="block text-xs text-amber-300 font-bold">Bab 4</span>
+          <span class="text-xs font-semibold">Input/Output</span>
+        </a>
+        <a href="#operator" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+          <span class="block text-xs text-amber-300 font-bold">Bab 5</span>
+          <span class="text-xs font-semibold">Operator</span>
+        </a>
+        <a href="#percabangan" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+          <span class="block text-xs text-amber-300 font-bold">Bab 6</span>
+          <span class="text-xs font-semibold">Percabangan</span>
+        </a>
+        <a href="#pengulangan" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+          <span class="block text-xs text-amber-300 font-bold">Bab 7</span>
+          <span class="text-xs font-semibold">Pengulangan</span>
+        </a>
+        <a href="#list" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+          <span class="block text-xs text-amber-300 font-bold">Bab 8</span>
+          <span class="text-xs font-semibold">List</span>
+        </a>
+        <a href="#simulasi" class="col-span-2 sm:col-span-1 p-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/30 transition-colors">
+          <span class="block text-xs text-amber-300 font-bold">Bab 9</span>
+          <span class="text-xs font-semibold text-amber-100">Simulasi &amp; Kuis</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- ==================== BAB 1: ALGORITMA ==================== -->
+    <section id="algoritma" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-9">
+      <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-blue-600/20 shrink-0">1</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Fondasi Logika</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Algoritma</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        <strong class="text-slate-900 dark:text-white">Algoritma</strong> adalah urutan langkah logis dan sistematis yang disusun untuk menyelesaikan suatu masalah. Sebelum menulis baris kode Python, seorang pemrogram merancang algoritma terlebih dahulu agar alur penyelesaian masalah terstruktur, jelas, dan bebas dari kesalahan logika.
+      </p>
+
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Empat Ciri Algoritma yang Baik</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center gap-2.5 mb-1.5">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-bold text-xs flex items-center justify-center">01</span>
+            <h4 class="font-bold text-slate-900 dark:text-white">Terbatas (<em>Finiteness</em>)</h4>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Memiliki titik awal dan titik akhir yang jelas sehingga proses berhenti setelah sejumlah langkah tertentu.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center gap-2.5 mb-1.5">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-bold text-xs flex items-center justify-center">02</span>
+            <h4 class="font-bold text-slate-900 dark:text-white">Pasti (<em>Definiteness</em>)</h4>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Setiap langkah didefinisikan secara tegas dan tidak menimbulkan makna ganda (ambigu).</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center gap-2.5 mb-1.5">
+            <span class="w-7 h-7 rounded-lg bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300 font-bold text-xs flex items-center justify-center">03</span>
+            <h4 class="font-bold text-slate-900 dark:text-white">Input &amp; Output</h4>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Menerima data masukan, mengolahnya, lalu menghasilkan keluaran yang sesuai tujuan.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center gap-2.5 mb-1.5">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 font-bold text-xs flex items-center justify-center">04</span>
+            <h4 class="font-bold text-slate-900 dark:text-white">Efektif (<em>Effectiveness</em>)</h4>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Setiap langkah sederhana, masuk akal, dan dapat dikerjakan secara logis untuk menghasilkan solusi tepat.</p>
+        </div>
+      </div>
+
+      <!-- Contoh Studi Kasus Algoritma -->
+      <div class="rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-200/80 dark:border-blue-800/60 p-5 sm:p-6">
+        <div class="flex items-center gap-2 text-blue-800 dark:text-blue-300 font-bold mb-3">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span>Contoh Algoritma: Menghitung Nilai Akhir dan Kelulusan Siswa</span>
+        </div>
+        <ol class="space-y-2 text-sm sm:text-base text-slate-700 dark:text-slate-200 list-decimal list-inside">
+          <li><strong>Mulai</strong> program.</li>
+          <li><strong>Masukkan</strong> <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 font-mono text-xs text-blue-700 dark:text-blue-300">nilai_tugas</code> dan <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 font-mono text-xs text-blue-700 dark:text-blue-300">nilai_ujian</code>.</li>
+          <li><strong>Hitung</strong> nilai akhir dengan rumus rata-rata: <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 font-mono text-xs text-indigo-700 dark:text-indigo-300">nilai_akhir = (nilai_tugas + nilai_ujian) / 2</code>.</li>
+          <li><strong>Periksa</strong> apakah <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 font-mono text-xs text-amber-700 dark:text-amber-300">nilai_akhir &gt;= 75</code>.</li>
+          <li>Jika <strong>Ya</strong> (minimal 75), tampilkan keterangan <span class="font-bold text-emerald-600 dark:text-emerald-400">"Lulus"</span>.</li>
+          <li>Jika <strong>Tidak</strong> (di bawah 75), tampilkan keterangan <span class="font-bold text-rose-600 dark:text-rose-400">"Tidak Lulus"</span>.</li>
+          <li><strong>Selesai</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 2: FLOWCHART ==================== -->
+    <section id="flowchart" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-9">
+      <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-11 h-11 rounded-2xl bg-teal-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-teal-600/20 shrink-0">2</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Visualisasi Alur</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Flowchart (Diagram Alir)</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        <strong class="text-slate-900 dark:text-white">Flowchart</strong> adalah bagan yang menggambarkan alur kerja suatu algoritma menggunakan simbol-simbol grafis standar internasional (ANSI/ISO). Penggunaan flowchart memudahkan siswa memahami urutan proses dan percabangan keputusan secara visual.
+      </p>
+
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Simbol-Simbol Standar Flowchart</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <!-- 1. Terminator -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex flex-col items-center text-center">
+          <div class="h-16 flex items-center justify-center mb-2">
+            <svg width="144" height="48" viewBox="0 0 144 48" aria-label="Simbol Terminator">
+              <rect x="10" y="6" width="124" height="36" rx="18" ry="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
+              <text x="72" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Mulai / Selesai</text>
+            </svg>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-sm">Terminator</h4>
+          <span class="text-xs text-blue-600 dark:text-blue-400 font-medium mb-1.5">Persegi Panjang Bersudut Tumpul</span>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Menandai titik <strong>mulai (Start)</strong> atau <strong>berakhirnya (End)</strong> suatu program.</p>
+        </div>
+
+        <!-- 2. Input / Output -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex flex-col items-center text-center">
+          <div class="h-16 flex items-center justify-center mb-2">
+            <svg width="144" height="48" viewBox="0 0 144 48" aria-label="Simbol Input Output">
+              <polygon points="26,6 134,6 118,42 10,42" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/>
+              <text x="72" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Input / Output</text>
+            </svg>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-sm">Input / Output (Data)</h4>
+          <span class="text-xs text-teal-600 dark:text-teal-400 font-medium mb-1.5">Jajar Genjang</span>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Menyatakan proses <strong>memasukkan data</strong> atau <strong>menampilkan hasil</strong> ke layar.</p>
+        </div>
+
+        <!-- 3. Process -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex flex-col items-center text-center">
+          <div class="h-16 flex items-center justify-center mb-2">
+            <svg width="144" height="48" viewBox="0 0 144 48" aria-label="Simbol Proses">
+              <rect x="14" y="6" width="116" height="36" rx="4" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.4"/>
+              <text x="72" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">Proses</text>
+            </svg>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-sm">Process (Proses)</h4>
+          <span class="text-xs text-indigo-600 dark:text-indigo-400 font-medium mb-1.5">Persegi Panjang</span>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Menyatakan kegiatan pengolahan data, pemberian nilai variabel, atau perhitungan.</p>
+        </div>
+
+        <!-- 4. Decision -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex flex-col items-center text-center">
+          <div class="h-16 flex items-center justify-center mb-2">
+            <svg width="144" height="62" viewBox="0 0 144 62" aria-label="Simbol Decision">
+              <polygon points="72,4 130,31 72,58 14,31" fill="#fef3c7" stroke="#b45309" stroke-width="2.4"/>
+              <text x="72" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Kondisi?</text>
+            </svg>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-sm">Decision (Keputusan)</h4>
+          <span class="text-xs text-amber-600 dark:text-amber-400 font-medium mb-1.5">Belah Ketupat</span>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Menyatakan pengujian kondisi logika dengan dua cabang: <strong>Ya (True)</strong> atau <strong>Tidak (False)</strong>.</p>
+        </div>
+
+        <!-- 5. Flowline -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex flex-col items-center text-center">
+          <div class="h-16 flex items-center justify-center mb-2">
+            <svg width="144" height="40" viewBox="0 0 144 40" aria-label="Simbol Flowline">
+              <defs>
+                <marker id="arrow-legend-new" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                  <path d="M0,0 L9,4.5 L0,9 Z" fill="#475569"/>
+                </marker>
+              </defs>
+              <line x1="20" y1="20" x2="118" y2="20" stroke="#475569" stroke-width="2.6" marker-end="url(#arrow-legend-new)"/>
+            </svg>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-sm">Flowline (Garis Alir)</h4>
+          <span class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1.5">Garis Berpanah</span>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Menunjukkan arah urutan aliran eksekusi dari satu simbol ke simbol berikutnya.</p>
+        </div>
+
+        <!-- 6. On-Page Connector -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex flex-col items-center text-center">
+          <div class="h-16 flex items-center justify-center mb-2">
+            <svg width="144" height="48" viewBox="0 0 144 48" aria-label="Simbol Connector">
+              <circle cx="72" cy="24" r="17" fill="#f1f5f9" stroke="#334155" stroke-width="2.4"/>
+              <text x="72" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">A</text>
+            </svg>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-sm">On-Page Connector</h4>
+          <span class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1.5">Lingkaran Kecil</span>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Menghubungkan alur flowchart yang terputus pada halaman yang sama agar tetap rapi.</p>
+        </div>
+      </div>
+
+      <!-- DIAGRAM FLOWCHART UTUH & INTERAKTIF -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border-2 border-dashed border-slate-300 dark:border-slate-700 p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Diagram Flowchart: Penentuan Kelulusan Siswa</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">Klik tombol simulasi di samping untuk melihat alur cabang yang ditempuh program:</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="traceFlowchart('lulus')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-colors">
+              Simulasi Jalur Lulus (85)
+            </button>
+            <button type="button" onclick="traceFlowchart('gagal')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-sm transition-colors">
+              Simulasi Jalur Tidak Lulus (60)
+            </button>
+            <button type="button" onclick="resetFlowchart()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="fcTraceStatus" class="hidden mb-4 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-center"></div>
+
+        <div class="overflow-x-auto flex justify-center">
+          <svg id="flowchartSvg" class="w-full max-w-2xl h-auto" viewBox="0 0 660 660" role="img" aria-label="Diagram Flowchart Penentuan Kelulusan Siswa">
+            <defs>
+              <marker id="fcArrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+                <path d="M0,0 L9,3.5 L0,7 Z" fill="#475569"/>
+              </marker>
+              <marker id="fcArrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+                <path d="M0,0 L9,3.5 L0,7 Z" fill="#16a34a"/>
+              </marker>
+              <marker id="fcArrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+                <path d="M0,0 L9,3.5 L0,7 Z" fill="#dc2626"/>
+              </marker>
+              <linearGradient id="gradTerminator" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1d4ed8"/>
+                <stop offset="100%" stop-color="#3730a3"/>
+              </linearGradient>
+              <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.14"/>
+              </filter>
+            </defs>
+
+            <!-- 1. TERMINATOR: MULAI -->
+            <g id="fc-start" class="fc-node" filter="url(#cardShadow)">
+              <rect x="245" y="16" width="170" height="46" rx="23" ry="23" fill="url(#gradTerminator)" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="330" y="44" text-anchor="middle" font-size="14.5" font-weight="800" letter-spacing="0.5" fill="#ffffff">MULAI</text>
+            </g>
+
+            <!-- Panah 1 -> 2 -->
+            <line id="fc-line-1" x1="330" y1="62" x2="330" y2="96" stroke="#475569" stroke-width="2.4" marker-end="url(#fcArrow)"/>
+
+            <!-- 2. INPUT/OUTPUT: INPUT NILAI -->
+            <g id="fc-input" class="fc-node" filter="url(#cardShadow)">
+              <polygon points="210,102 480,102 450,164 180,164" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.4"/>
+              <text x="330" y="129" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">Input nilai_tugas,</text>
+              <text x="330" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">nilai_ujian</text>
+            </g>
+
+            <!-- Panah 2 -> 3 -->
+            <line id="fc-line-2" x1="330" y1="164" x2="330" y2="198" stroke="#475569" stroke-width="2.4" marker-end="url(#fcArrow)"/>
+
+            <!-- 3. PROSES: HITUNG RATA-RATA -->
+            <g id="fc-process" class="fc-node" filter="url(#cardShadow)">
+              <rect x="175" y="204" width="310" height="58" rx="8" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.4"/>
+              <text x="330" y="228" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e1b4b">Proses Hitung Nilai Akhir:</text>
+              <text x="330" y="248" text-anchor="middle" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace" font-weight="600" fill="#312e81">nilai_akhir = (tugas + ujian) / 2</text>
+            </g>
+
+            <!-- Panah 3 -> 4 -->
+            <line id="fc-line-3" x1="330" y1="262" x2="330" y2="296" stroke="#475569" stroke-width="2.4" marker-end="url(#fcArrow)"/>
+
+            <!-- 4. DECISION: NILAI_AKHIR >= 75 ? -->
+            <g id="fc-decision" class="fc-node" filter="url(#cardShadow)">
+              <polygon points="330,302 462,364 330,426 198,364" fill="#fef3c7" stroke="#d97706" stroke-width="2.6"/>
+              <text x="330" y="360" text-anchor="middle" font-size="13.5" font-weight="800" fill="#78350f">Apakah</text>
+              <text x="330" y="379" text-anchor="middle" font-size="13.5" font-weight="800" fill="#78350f">nilai_akhir &gt;= 75 ?</text>
+            </g>
+
+            <!-- Cabang Kiri: YA (True) -->
+            <polyline id="fc-branch-yes" points="198,364 115,364 115,442" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#fcArrowGreen)"/>
+            <rect x="130" y="338" width="46" height="22" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+            <text x="153" y="353" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">Ya</text>
+
+            <!-- Cabang Kanan: TIDAK (False) -->
+            <polyline id="fc-branch-no" points="462,364 545,364 545,442" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#fcArrowRed)"/>
+            <rect x="478" y="338" width="54" height="22" rx="6" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+            <text x="505" y="353" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">Tidak</text>
+
+            <!-- 5A. OUTPUT KIRI: LULUS -->
+            <g id="fc-out-yes" class="fc-node" filter="url(#cardShadow)">
+              <polygon points="32,448 218,448 198,506 12,506" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+              <text x="115" y="473" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Tampilkan Output:</text>
+              <text x="115" y="492" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">"LULUS"</text>
+            </g>
+
+            <!-- 5B. OUTPUT KANAN: TIDAK LULUS -->
+            <g id="fc-out-no" class="fc-node" filter="url(#cardShadow)">
+              <polygon points="462,448 648,448 628,506 442,506" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>
+              <text x="545" y="473" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Tampilkan Output:</text>
+              <text x="545" y="492" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">"TIDAK LULUS"</text>
+            </g>
+
+            <!-- Garis Penggabung ke Terminator Selesai -->
+            <polyline id="fc-merge-yes" points="115,506 115,554 330,554" fill="none" stroke="#475569" stroke-width="2.4"/>
+            <polyline id="fc-merge-no" points="545,506 545,554 330,554" fill="none" stroke="#475569" stroke-width="2.4"/>
+            <circle cx="330" cy="554" r="5" fill="#475569"/>
+            <line id="fc-line-end" x1="330" y1="554" x2="330" y2="588" stroke="#475569" stroke-width="2.4" marker-end="url(#fcArrow)"/>
+
+            <!-- 6. TERMINATOR: SELESAI -->
+            <g id="fc-end" class="fc-node" filter="url(#cardShadow)">
+              <rect x="245" y="594" width="170" height="46" rx="23" ry="23" fill="url(#gradTerminator)" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="330" y="622" text-anchor="middle" font-size="14.5" font-weight="800" letter-spacing="0.5" fill="#ffffff">SELESAI</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 3: VARIABEL DAN TIPE DATA ==================== -->
+    <section id="variabel" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-9">
+      <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-indigo-600/20 shrink-0">3</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Penyimpanan Data</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Variabel dan Tipe Data</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        <strong class="text-slate-900 dark:text-white">Variabel</strong> adalah wadah di dalam memori komputer yang diberi nama untuk menyimpan nilai data. Di Python, variabel dibuat otomatis saat pertama kali diberi nilai menggunakan tanda sama dengan (<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-rose-600 dark:text-rose-400">=</code>), tanpa perlu menuliskan tipe datanya secara manual.
+      </p>
+
+      <!-- Aturan Penamaan Variabel -->
+      <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 p-5 mb-7">
+        <h3 class="text-base font-bold text-amber-900 dark:text-amber-300 mb-2.5 flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          Aturan Penamaan Variabel di Python
+        </h3>
+        <ul class="space-y-1.5 text-sm text-amber-950/90 dark:text-amber-200/90 list-disc list-inside">
+          <li>Hanya boleh terdiri dari huruf (<code class="font-mono text-xs">a-z</code>, <code class="font-mono text-xs">A-Z</code>), angka (<code class="font-mono text-xs">0-9</code>), dan garis bawah (<code class="font-mono text-xs">_</code>).</li>
+          <li><strong>Tidak boleh diawali angka</strong> (benar: <code class="font-mono text-xs bg-white/70 dark:bg-slate-800 px-1 rounded">nilai1</code>, salah: <code class="font-mono text-xs bg-white/70 dark:bg-slate-800 px-1 rounded">1nilai</code>).</li>
+          <li>Bersifat <em>case-sensitive</em> (peka huruf kapital): <code class="font-mono text-xs">nilai</code> berbeda dengan <code class="font-mono text-xs">Nilai</code>.</li>
+          <li>Tidak boleh menggunakan kata kunci bawaan Python seperti <code class="font-mono text-xs">if</code>, <code class="font-mono text-xs">else</code>, <code class="font-mono text-xs">for</code>, atau <code class="font-mono text-xs">print</code>.</li>
+        </ul>
+      </div>
+
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Empat Tipe Data Dasar Python</h3>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mb-6">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+              <th class="py-3.5 px-4 font-semibold">Tipe Data</th>
+              <th class="py-3.5 px-4 font-semibold">Kode Python</th>
+              <th class="py-3.5 px-4 font-semibold">Penjelasan</th>
+              <th class="py-3.5 px-4 font-semibold">Contoh Nilai</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr class="hover:bg-blue-50/50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white">Integer</td>
+              <td class="py-3.5 px-4"><code class="px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-mono text-xs font-semibold">int</code></td>
+              <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300">Bilangan bulat positif maupun negatif</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-amber-600 dark:text-amber-400">17, -5, 100</td>
+            </tr>
+            <tr class="hover:bg-blue-50/50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white">Float</td>
+              <td class="py-3.5 px-4"><code class="px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-semibold">float</code></td>
+              <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300">Bilangan desimal atau pecahan (memakai titik)</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-amber-600 dark:text-amber-400">3.14, 88.75, -0.25</td>
+            </tr>
+            <tr class="hover:bg-blue-50/50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white">String</td>
+              <td class="py-3.5 px-4"><code class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-semibold">str</code></td>
+              <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300">Kumpulan karakter/teks diapit tanda kutip</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-emerald-600 dark:text-emerald-400">"Rina Wijaya", 'SMA 1'</td>
+            </tr>
+            <tr class="hover:bg-blue-50/50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white">Boolean</td>
+              <td class="py-3.5 px-4"><code class="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-mono text-xs font-semibold">bool</code></td>
+              <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300">Nilai kebenaran logika (benar atau salah)</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-sky-600 dark:text-sky-400">True, False</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Blok Kode -->
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 shadow-lg overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span class="ml-2 text-xs font-mono text-slate-400">variabel_tipe_data.py</span>
+          </div>
+          <button type="button" onclick="copyCode(this)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition-colors">Salin Kode</button>
+        </div>
+        <pre class="p-4 sm:p-5 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto text-slate-200"><code><span class="text-slate-500 italic"># Contoh deklarasi variabel dan pemeriksaan tipe data</span>
+nama_siswa = <span class="text-emerald-400">"Rina Wijaya"</span>
+umur = <span class="text-amber-300">16</span>
+nilai_rata_rata = <span class="text-amber-300">88.75</span>
+status_lulus = <span class="text-sky-400 font-semibold">True</span>
+
+<span class="text-purple-400">print</span>(<span class="text-purple-400">type</span>(nama_siswa))       <span class="text-slate-500 italic"># Output: &lt;class 'str'&gt;</span>
+<span class="text-purple-400">print</span>(<span class="text-purple-400">type</span>(umur))             <span class="text-slate-500 italic"># Output: &lt;class 'int'&gt;</span>
+<span class="text-purple-400">print</span>(<span class="text-purple-400">type</span>(nilai_rata_rata))  <span class="text-slate-500 italic"># Output: &lt;class 'float'&gt;</span>
+<span class="text-purple-400">print</span>(<span class="text-purple-400">type</span>(status_lulus))     <span class="text-slate-500 italic"># Output: &lt;class 'bool'&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 4: INPUT DAN OUTPUT ==================== -->
+    <section id="io" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-9">
+      <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-11 h-11 rounded-2xl bg-sky-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-sky-600/20 shrink-0">4</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interaksi Pengguna</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Input dan Output</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/50">
+          <h3 class="font-bold text-sky-900 dark:text-sky-300 mb-2">Proses Output (<code class="font-mono text-sm">print()</code>)</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Digunakan untuk menampilkan informasi ke layar. Untuk menggabungkan teks dan variabel secara rapi, Python menyediakan format <strong>f-string</strong> dengan menambahkan huruf <code class="font-mono text-xs bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded">f</code> sebelum tanda kutip.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-800/50">
+          <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-2">Proses Input (<code class="font-mono text-sm">input()</code>)</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Menerima masukan dari papan ketik. Secara bawaan hasilnya bertipe <code class="font-mono text-xs bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded">str</code>, sehingga wajib diubah menggunakan <code class="font-mono text-xs bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded">int()</code> atau <code class="font-mono text-xs bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded">float()</code> jika ingin dihitung.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 shadow-lg overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span class="ml-2 text-xs font-mono text-slate-400">luas_persegi_panjang.py</span>
+          </div>
+          <button type="button" onclick="copyCode(this)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition-colors">Salin Kode</button>
+        </div>
+        <pre class="p-4 sm:p-5 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto text-slate-200"><code><span class="text-slate-500 italic"># Program menghitung luas persegi panjang</span>
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">"=== Program Hitung Luas Persegi Panjang ==="</span>)
+
+<span class="text-slate-500 italic"># Mengambil input dan langsung mengonversinya menjadi float</span>
+panjang = <span class="text-purple-400">float</span>(<span class="text-purple-400">input</span>(<span class="text-emerald-400">"Masukkan panjang dalam cm: "</span>))
+lebar = <span class="text-purple-400">float</span>(<span class="text-purple-400">input</span>(<span class="text-emerald-400">"Masukkan lebar dalam cm: "</span>))
+
+luas = panjang * lebar
+
+<span class="text-slate-500 italic"># Menampilkan output menggunakan f-string</span>
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Luas persegi panjang adalah </span>{luas}<span class="text-emerald-400"> cm persegi."</span>)</code></pre>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 5: OPERATOR DALAM PYTHON ==================== -->
+    <section id="operator" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-9">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 font-extrabold text-lg flex items-center justify-center shadow-md shadow-amber-500/20 shrink-0">5</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Pengolahan Nilai</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Operator dalam Python</h2>
+          </div>
+        </div>
+
+        <!-- Filter Kategori Operator -->
+        <div class="flex flex-wrap gap-1.5" id="opFilterBar">
+          <button type="button" onclick="filterOperators('all', this)" class="op-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition-colors">Semua</button>
+          <button type="button" onclick="filterOperators('assignment', this)" class="op-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Assignment</button>
+          <button type="button" onclick="filterOperators('aritmatika', this)" class="op-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Aritmatika</button>
+          <button type="button" onclick="filterOperators('perbandingan', this)" class="op-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Perbandingan</button>
+          <button type="button" onclick="filterOperators('logika', this)" class="op-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Logika</button>
+        </div>
+      </div>
+
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-7">
+        <strong class="text-slate-900 dark:text-white">Operator</strong> adalah simbol khusus yang digunakan untuk melakukan operasi perhitungan, perbandingan, maupun logika terhadap nilai dan variabel.
+      </p>
+
+      <div class="space-y-9">
+        <!-- 5.1 Operator Assignment -->
+        <div class="op-group" data-category="assignment">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">5.1 Operator Assignment (Penugasan)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Berfungsi untuk memberikan atau memperbarui nilai ke dalam suatu variabel.</p>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mb-4">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+                  <th class="py-3 px-4 font-semibold">Operator</th>
+                  <th class="py-3 px-4 font-semibold">Contoh</th>
+                  <th class="py-3 px-4 font-semibold">Bentuk Setara</th>
+                  <th class="py-3 px-4 font-semibold">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-blue-600 dark:text-blue-400">=</td><td class="py-2.5 px-4 font-mono text-xs">x = 10</td><td class="py-2.5 px-4 font-mono text-xs">x = 10</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Menyimpan nilai 10 ke dalam variabel <code class="font-mono text-xs">x</code></td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-blue-600 dark:text-blue-400">+=</td><td class="py-2.5 px-4 font-mono text-xs">x += 5</td><td class="py-2.5 px-4 font-mono text-xs">x = x + 5</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Menambahkan nilai <code class="font-mono text-xs">x</code> dengan 5</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-blue-600 dark:text-blue-400">-=</td><td class="py-2.5 px-4 font-mono text-xs">x -= 3</td><td class="py-2.5 px-4 font-mono text-xs">x = x - 3</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Mengurangi nilai <code class="font-mono text-xs">x</code> dengan 3</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-blue-600 dark:text-blue-400">*=</td><td class="py-2.5 px-4 font-mono text-xs">x *= 2</td><td class="py-2.5 px-4 font-mono text-xs">x = x * 2</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Mengalikan nilai <code class="font-mono text-xs">x</code> dengan 2</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-blue-600 dark:text-blue-400">/=</td><td class="py-2.5 px-4 font-mono text-xs">x /= 4</td><td class="py-2.5 px-4 font-mono text-xs">x = x / 4</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Membagi nilai <code class="font-mono text-xs">x</code> dengan 4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">operator_assignment.py</span>
+              <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code>skor = <span class="text-amber-300">50</span>
+skor += <span class="text-amber-300">20</span>   <span class="text-slate-500 italic"># skor sekarang bernilai 70</span>
+skor -= <span class="text-amber-300">10</span>   <span class="text-slate-500 italic"># skor sekarang bernilai 60</span>
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Skor akhir: </span>{skor}<span class="text-emerald-400">"</span>)</code></pre>
+          </div>
+        </div>
+
+        <!-- 5.2 Operator Aritmatika -->
+        <div class="op-group" data-category="aritmatika">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">5.2 Operator Aritmatika</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Digunakan untuk melakukan perhitungan matematika dasar.</p>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mb-4">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+                  <th class="py-3 px-4 font-semibold">Operator</th>
+                  <th class="py-3 px-4 font-semibold">Nama Operasi</th>
+                  <th class="py-3 px-4 font-semibold">Contoh</th>
+                  <th class="py-3 px-4 font-semibold">Hasil</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">+</td><td class="py-2.5 px-4">Penjumlahan</td><td class="py-2.5 px-4 font-mono text-xs">10 + 3</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">13</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">-</td><td class="py-2.5 px-4">Pengurangan</td><td class="py-2.5 px-4 font-mono text-xs">10 - 3</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">7</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">*</td><td class="py-2.5 px-4">Perkalian</td><td class="py-2.5 px-4 font-mono text-xs">10 * 3</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">30</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">/</td><td class="py-2.5 px-4">Pembagian desimal</td><td class="py-2.5 px-4 font-mono text-xs">10 / 3</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">3.3333333333333335</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">//</td><td class="py-2.5 px-4">Pembagian bulat ke bawah</td><td class="py-2.5 px-4 font-mono text-xs">10 // 3</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">3</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">%</td><td class="py-2.5 px-4">Sisa hasil bagi (modulus)</td><td class="py-2.5 px-4 font-mono text-xs">10 % 3</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">1</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">**</td><td class="py-2.5 px-4">Perpangkatan</td><td class="py-2.5 px-4 font-mono text-xs">2 ** 3</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">8</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">operator_aritmatika.py</span>
+              <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code>a = <span class="text-amber-300">15</span>
+b = <span class="text-amber-300">4</span>
+
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Hasil bagi bulat: </span>{a // b}<span class="text-emerald-400">"</span>)   <span class="text-slate-500 italic"># Output: 3</span>
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Sisa hasil bagi: </span>{a % b}<span class="text-emerald-400">"</span>)     <span class="text-slate-500 italic"># Output: 3</span>
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Pangkat dua dari b: </span>{b ** <span class="text-amber-300">2</span>}<span class="text-emerald-400">"</span>) <span class="text-slate-500 italic"># Output: 16</span></code></pre>
+          </div>
+        </div>
+
+        <!-- 5.3 Operator Perbandingan -->
+        <div class="op-group" data-category="perbandingan">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">5.3 Operator Perbandingan</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Membandingkan dua buah nilai dan menghasilkan nilai Boolean (<code class="font-mono text-xs">True</code> atau <code class="font-mono text-xs">False</code>). Penulisan sama dengan menggunakan dua tanda sama dengan (<code class="font-mono text-xs">==</code>) yang diketik terpisah tanpa spasi, berbeda dengan satu tanda (<code class="font-mono text-xs">=</code>) untuk mengisi nilai variabel.</p>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mb-4">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+                  <th class="py-3 px-4 font-semibold">Operator</th>
+                  <th class="py-3 px-4 font-semibold">Arti Perbandingan</th>
+                  <th class="py-3 px-4 font-semibold">Penjelasan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-teal-600 dark:text-teal-400">==</td><td class="py-2.5 px-4 font-medium">Sama dengan</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Bernilai <code class="font-mono text-xs">True</code> jika kedua nilai sama persis</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-teal-600 dark:text-teal-400">!=</td><td class="py-2.5 px-4 font-medium">Tidak sama dengan</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Bernilai <code class="font-mono text-xs">True</code> jika kedua nilai berbeda</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-teal-600 dark:text-teal-400">&gt;</td><td class="py-2.5 px-4 font-medium">Lebih besar dari</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Bernilai <code class="font-mono text-xs">True</code> jika nilai kiri lebih besar dari nilai kanan</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-teal-600 dark:text-teal-400">&lt;</td><td class="py-2.5 px-4 font-medium">Lebih kecil dari</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Bernilai <code class="font-mono text-xs">True</code> jika nilai kiri lebih kecil dari nilai kanan</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-teal-600 dark:text-teal-400">&gt;=</td><td class="py-2.5 px-4 font-medium">Lebih besar atau sama dengan</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Bernilai <code class="font-mono text-xs">True</code> jika nilai kiri lebih besar atau sama dengan nilai kanan</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-teal-600 dark:text-teal-400">&lt;=</td><td class="py-2.5 px-4 font-medium">Lebih kecil atau sama dengan</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Bernilai <code class="font-mono text-xs">True</code> jika nilai kiri lebih kecil atau sama dengan nilai kanan</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">operator_perbandingan.py</span>
+              <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code>nilai_andi = <span class="text-amber-300">80</span>
+nilai_kkm = <span class="text-amber-300">75</span>
+
+<span class="text-purple-400">print</span>(nilai_andi == nilai_kkm)  <span class="text-slate-500 italic"># Sama dengan -&gt; False</span>
+<span class="text-purple-400">print</span>(nilai_andi != nilai_kkm)  <span class="text-slate-500 italic"># Tidak sama dengan -&gt; True</span>
+<span class="text-purple-400">print</span>(nilai_andi &gt; nilai_kkm)   <span class="text-slate-500 italic"># Lebih besar dari -&gt; True</span>
+<span class="text-purple-400">print</span>(nilai_andi &lt; nilai_kkm)   <span class="text-slate-500 italic"># Lebih kecil dari -&gt; False</span>
+<span class="text-purple-400">print</span>(nilai_andi &gt;= <span class="text-amber-300">80</span>)         <span class="text-slate-500 italic"># Lebih besar atau sama dengan -&gt; True</span>
+<span class="text-purple-400">print</span>(nilai_andi &lt;= <span class="text-amber-300">70</span>)         <span class="text-slate-500 italic"># Lebih kecil atau sama dengan -&gt; False</span></code></pre>
+          </div>
+        </div>
+
+        <!-- 5.4 Operator Logika -->
+        <div class="op-group" data-category="logika">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">5.4 Operator Logika</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Digunakan untuk menggabungkan atau membalikkan beberapa pernyataan perbandingan.</p>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mb-4">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+                  <th class="py-3 px-4 font-semibold">Operator</th>
+                  <th class="py-3 px-4 font-semibold">Fungsi</th>
+                  <th class="py-3 px-4 font-semibold">Contoh</th>
+                  <th class="py-3 px-4 font-semibold">Hasil</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">and</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Bernilai <code class="font-mono text-xs">True</code> hanya jika <strong>kedua kondisi</strong> bernilai <code class="font-mono text-xs">True</code></td><td class="py-2.5 px-4 font-mono text-xs">True and False</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-rose-600 dark:text-rose-400">False</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">or</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Bernilai <code class="font-mono text-xs">True</code> jika <strong>minimal salah satu kondisi</strong> bernilai <code class="font-mono text-xs">True</code></td><td class="py-2.5 px-4 font-mono text-xs">True or False</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">True</td></tr>
+                <tr><td class="py-2.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">not</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Membalikkan nilai logika dari <code class="font-mono text-xs">True</code> menjadi <code class="font-mono text-xs">False</code> atau sebaliknya</td><td class="py-2.5 px-4 font-mono text-xs">not True</td><td class="py-2.5 px-4 font-mono text-xs font-bold text-rose-600 dark:text-rose-400">False</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">operator_logika.py</span>
+              <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code>nilai_ujian = <span class="text-amber-300">85</span>
+kehadiran = <span class="text-amber-300">90</span>
+
+<span class="text-slate-500 italic"># Syarat beasiswa: nilai minimal 80 DAN kehadiran minimal 85 persen</span>
+layak_beasiswa = (nilai_ujian &gt;= <span class="text-amber-300">80</span>) <span class="text-sky-400 font-semibold">and</span> (kehadiran &gt;= <span class="text-amber-300">85</span>)
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Layak mendapat beasiswa: </span>{layak_beasiswa}<span class="text-emerald-400">"</span>)  <span class="text-slate-500 italic"># Output: True</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 6: PERCABANGAN ==================== -->
+    <section id="percabangan" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-9">
+      <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-11 h-11 rounded-2xl bg-purple-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-purple-600/20 shrink-0">6</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Pengambilan Keputusan</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Percabangan</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        <strong class="text-slate-900 dark:text-white">Percabangan</strong> memungkinkan program memilih jalur eksekusi kode berdasarkan kondisi tertentu. Python menggunakan <strong class="text-purple-600 dark:text-purple-400">indentasi</strong> berupa 4 spasi di awal baris untuk menandai blok kode yang berada di dalam suatu percabangan.
+      </p>
+
+      <div class="space-y-7">
+        <!-- 6.1 if -->
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-mono text-xs font-bold">if</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Percabangan Satu Kondisi</h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Digunakan apabila hanya terdapat satu kondisi yang perlu diperiksa. Blok kode di dalamnya hanya dijalankan jika kondisi bernilai <code class="font-mono text-xs">True</code>.</p>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">percabangan_if.py</span>
+              <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code>suhu_ruangan = <span class="text-amber-300">32</span>
+
+<span class="text-sky-400 font-semibold">if</span> suhu_ruangan &gt; <span class="text-amber-300">30</span>:
+    <span class="text-purple-400">print</span>(<span class="text-emerald-400">"Suhu ruangan panas, silakan nyalakan pendingin ruangan."</span>)</code></pre>
+          </div>
+        </div>
+
+        <!-- 6.2 if-else -->
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-mono text-xs font-bold">if - else</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Percabangan Dua Pilihan</h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Blok <code class="font-mono text-xs">if</code> dijalankan jika kondisi bernilai <code class="font-mono text-xs">True</code>, sedangkan blok <code class="font-mono text-xs">else</code> dijalankan jika kondisi bernilai <code class="font-mono text-xs">False</code>.</p>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">percabangan_if_else.py</span>
+              <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code>umur = <span class="text-purple-400">int</span>(<span class="text-purple-400">input</span>(<span class="text-emerald-400">"Masukkan umur Anda: "</span>))
+
+<span class="text-sky-400 font-semibold">if</span> umur &gt;= <span class="text-amber-300">17</span>:
+    <span class="text-purple-400">print</span>(<span class="text-emerald-400">"Anda sudah memenuhi syarat untuk membuat KTP."</span>)
+<span class="text-sky-400 font-semibold">else</span>:
+    <span class="text-purple-400">print</span>(<span class="text-emerald-400">"Anda belum memenuhi syarat untuk membuat KTP."</span>)</code></pre>
+          </div>
+        </div>
+
+        <!-- 6.3 if-elif-else -->
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-mono text-xs font-bold">if - elif - else</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Percabangan Banyak Kondisi (Studi Kasus Lengkap)</h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Digunakan saat program memeriksa lebih dari dua kondisi secara berurutan dari atas ke bawah.</p>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 shadow-lg overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 text-xs font-mono text-slate-400">studi_kasus_rapor_sma.py</span>
+              </div>
+              <button type="button" onclick="copyCode(this)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 sm:p-5 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto text-slate-200"><code><span class="text-slate-500 italic"># Studi kasus lengkap: Penentuan predikat nilai dan status kelulusan siswa SMA</span>
+nama = <span class="text-purple-400">input</span>(<span class="text-emerald-400">"Masukkan nama siswa: "</span>)
+tugas = <span class="text-purple-400">float</span>(<span class="text-purple-400">input</span>(<span class="text-emerald-400">"Masukkan nilai tugas: "</span>))
+uts = <span class="text-purple-400">float</span>(<span class="text-purple-400">input</span>(<span class="text-emerald-400">"Masukkan nilai UTS: "</span>))
+uas = <span class="text-purple-400">float</span>(<span class="text-purple-400">input</span>(<span class="text-emerald-400">"Masukkan nilai UAS: "</span>))
+kehadiran = <span class="text-purple-400">int</span>(<span class="text-purple-400">input</span>(<span class="text-emerald-400">"Masukkan persentase kehadiran dalam angka: "</span>))
+
+<span class="text-slate-500 italic"># Menghitung nilai akhir berbobot</span>
+nilai_akhir = (<span class="text-amber-300">0.3</span> * tugas) + (<span class="text-amber-300">0.3</span> * uts) + (<span class="text-amber-300">0.4</span> * uas)
+
+<span class="text-slate-500 italic"># Menentukan predikat nilai menggunakan if-elif-else</span>
+<span class="text-sky-400 font-semibold">if</span> nilai_akhir &gt;= <span class="text-amber-300">90</span>:
+    predikat = <span class="text-emerald-400">"A"</span>
+<span class="text-sky-400 font-semibold">elif</span> nilai_akhir &gt;= <span class="text-amber-300">80</span>:
+    predikat = <span class="text-emerald-400">"B"</span>
+<span class="text-sky-400 font-semibold">elif</span> nilai_akhir &gt;= <span class="text-amber-300">75</span>:
+    predikat = <span class="text-emerald-400">"C"</span>
+<span class="text-sky-400 font-semibold">else</span>:
+    predikat = <span class="text-emerald-400">"D"</span>
+
+<span class="text-slate-500 italic"># Menentukan kelulusan menggunakan operator logika dan if-else</span>
+<span class="text-sky-400 font-semibold">if</span> nilai_akhir &gt;= <span class="text-amber-300">75</span> <span class="text-sky-400 font-semibold">and</span> kehadiran &gt;= <span class="text-amber-300">80</span>:
+    status = <span class="text-emerald-400">"LULUS"</span>
+<span class="text-sky-400 font-semibold">else</span>:
+    status = <span class="text-emerald-400">"TIDAK LULUS"</span>
+
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">"\n--- Laporan Hasil Belajar ---"</span>)
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Nama Siswa  : </span>{nama}<span class="text-emerald-400">"</span>)
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Nilai Akhir : </span>{nilai_akhir:.2f}<span class="text-emerald-400">"</span>)
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Predikat    : </span>{predikat}<span class="text-emerald-400">"</span>)
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Status      : </span>{status}<span class="text-emerald-400">"</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 7: PENGULANGAN (LOOPING) ==================== -->
+    <section id="pengulangan" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-9">
+      <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-rose-600/20 shrink-0">7</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Eksekusi Berulang</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Pengulangan (Looping)</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        <strong class="text-slate-900 dark:text-white">Pengulangan (<em>Looping</em>)</strong> adalah struktur kontrol yang memungkinkan komputer menjalankan satu blok kode berulang kali secara otomatis selama syarat tertentu masih terpenuhi. Dengan pengulangan, kita tidak perlu menyalin baris kode yang sama puluhan hingga ribuan kali.
+      </p>
+
+      <div class="space-y-8">
+        <!-- 7.1 Perulangan for dan range() -->
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-mono text-xs font-bold">for &amp; range()</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">7.1 Perulangan <code class="font-mono text-base">for</code> (Jumlah Terukur)</h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">
+            Perulangan <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">for</code> digunakan ketika kita sudah mengetahui berapa kali pengulangan akan dilakukan atau saat menelusuri setiap elemen dalam urutan data. Fungsi bawaan <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">range()</code> sering dipakai untuk menghasilkan deret angka.
+          </p>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mb-4">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+                  <th class="py-3 px-4 font-semibold">Bentuk Penulisan</th>
+                  <th class="py-3 px-4 font-semibold">Penjelasan Parameter</th>
+                  <th class="py-3 px-4 font-semibold">Deret Angka yang Dihasilkan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-xs font-bold text-rose-600 dark:text-rose-400">range(5)</td>
+                  <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Mulai dari <code class="font-mono text-xs">0</code> sampai sebelum <code class="font-mono text-xs">5</code></td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-emerald-600 dark:text-emerald-400">0, 1, 2, 3, 4</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-xs font-bold text-rose-600 dark:text-rose-400">range(1, 6)</td>
+                  <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Mulai dari <code class="font-mono text-xs">1</code> sampai sebelum <code class="font-mono text-xs">6</code></td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-emerald-600 dark:text-emerald-400">1, 2, 3, 4, 5</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-xs font-bold text-rose-600 dark:text-rose-400">range(2, 11, 2)</td>
+                  <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Mulai dari <code class="font-mono text-xs">2</code> sampai sebelum <code class="font-mono text-xs">11</code>, kelipatan <code class="font-mono text-xs">2</code></td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-emerald-600 dark:text-emerald-400">2, 4, 6, 8, 10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">perulangan_for.py</span>
+              <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code><span class="text-slate-500 italic"># Mencetak tabel perkalian 5 dari 1 sampai 5</span>
+<span class="text-sky-400 font-semibold">for</span> i <span class="text-sky-400 font-semibold">in</span> <span class="text-purple-400">range</span>(<span class="text-amber-300">1</span>, <span class="text-amber-300">6</span>):
+    hasil = <span class="text-amber-300">5</span> * i
+    <span class="text-purple-400">print</span>(<span class="text-emerald-400">f"5 x </span>{i}<span class="text-emerald-400"> = </span>{hasil}<span class="text-emerald-400">"</span>)</code></pre>
+          </div>
+        </div>
+
+        <!-- 7.2 Perulangan while -->
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-mono text-xs font-bold">while</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">7.2 Perulangan <code class="font-mono text-base">while</code> (Perulangan Bersyarat)</h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">
+            Perulangan <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">while</code> terus menjalankan blok kode selama kondisi logika bernilai <code class="font-mono text-xs">True</code>. Pastikan nilai variabel pengontrol selalu diperbarui di dalam blok agar tidak terjadi <em>infinite loop</em> (perulangan tanpa henti).
+          </p>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">perulangan_while.py</span>
+              <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code><span class="text-slate-500 italic"># Simulasi menabung Rp10.000 per minggu hingga mencapai target Rp50.000</span>
+tabungan = <span class="text-amber-300">0</span>
+minggu = <span class="text-amber-300">0</span>
+
+<span class="text-sky-400 font-semibold">while</span> tabungan &lt; <span class="text-amber-300">50000</span>:
+    minggu += <span class="text-amber-300">1</span>
+    tabungan += <span class="text-amber-300">10000</span>
+    <span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Minggu ke-</span>{minggu}<span class="text-emerald-400">: Total tabungan = Rp</span>{tabungan}<span class="text-emerald-400">"</span>)
+
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">"Target tabungan tercapai!"</span>)</code></pre>
+          </div>
+        </div>
+
+        <!-- 7.3 Kontrol Perulangan: break dan continue -->
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-mono text-xs font-bold">break &amp; continue</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">7.3 Mengatur Alur dengan <code class="font-mono text-base">break</code> dan <code class="font-mono text-base">continue</code></h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">
+            Pernyataan <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">break</code> menghentikan perulangan secara paksa sebelum selesai, sedangkan <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">continue</code> melompati sisa kode pada putaran saat ini dan langsung lanjut ke putaran berikutnya.
+          </p>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">kontrol_perulangan.py</span>
+              <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code><span class="text-slate-500 italic"># Menampilkan angka ganjil 1-10, namun berhenti jika mencapai angka 7</span>
+<span class="text-sky-400 font-semibold">for</span> angka <span class="text-sky-400 font-semibold">in</span> <span class="text-purple-400">range</span>(<span class="text-amber-300">1</span>, <span class="text-amber-300">11</span>):
+    <span class="text-sky-400 font-semibold">if</span> angka % <span class="text-amber-300">2</span> == <span class="text-amber-300">0</span>:
+        <span class="text-sky-400 font-semibold">continue</span>  <span class="text-slate-500 italic"># Lewati bilangan genap</span>
+    <span class="text-sky-400 font-semibold">if</span> angka == <span class="text-amber-300">7</span>:
+        <span class="text-sky-400 font-semibold">break</span>     <span class="text-slate-500 italic"># Hentikan perulangan saat angka bernilai 7</span>
+    <span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Angka ganjil: </span>{angka}<span class="text-emerald-400">"</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 8: LIST (DAFTAR DATA) ==================== -->
+    <section id="list" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-9">
+      <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-11 h-11 rounded-2xl bg-cyan-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-cyan-600/20 shrink-0">8</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Koleksi Data Terurut</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">List (Struktur Data Daftar)</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        <strong class="text-slate-900 dark:text-white">List</strong> adalah struktur data di Python yang mampu menyimpan banyak nilai sekaligus di dalam satu variabel secara berurutan. Elemen di dalam list ditulis di dalam tanda kurung siku <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-cyan-700 dark:text-cyan-300">[...]</code>, dipisahkan dengan koma, bersifat terurut, dan isinya dapat diubah (<em>mutable</em>).
+      </p>
+
+      <!-- 8.1 Konsep Indeks pada List -->
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">8.1 Membuat List dan Mengakses Elemen via Indeks</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">
+        Setiap elemen di dalam list memiliki nomor posisi yang disebut <strong>indeks</strong>. Penomoran indeks positif selalu dimulai dari <code class="font-mono text-xs font-bold">0</code> untuk elemen pertama, sedangkan indeks negatif dimulai dari <code class="font-mono text-xs font-bold">-1</code> untuk elemen paling akhir.
+      </p>
+
+      <!-- Visualisasi Diagram Indeks List -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 mb-5 overflow-x-auto">
+        <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-3">
+          mapel = <span class="text-emerald-600 dark:text-emerald-400 font-semibold">["Matematika", "Fisika", "Kimia", "Informatika"]</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2.5 min-w-[440px] text-center">
+          <div class="rounded-xl border border-cyan-300 dark:border-cyan-800 bg-white dark:bg-slate-900 p-3 shadow-xs">
+            <span class="block text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-400 mb-1">Indeks [0]</span>
+            <span class="block text-xs sm:text-sm font-bold text-slate-900 dark:text-white">"Matematika"</span>
+            <span class="block text-[11px] font-mono text-slate-400 mt-1">Indeks [-4]</span>
+          </div>
+          <div class="rounded-xl border border-cyan-300 dark:border-cyan-800 bg-white dark:bg-slate-900 p-3 shadow-xs">
+            <span class="block text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-400 mb-1">Indeks [1]</span>
+            <span class="block text-xs sm:text-sm font-bold text-slate-900 dark:text-white">"Fisika"</span>
+            <span class="block text-[11px] font-mono text-slate-400 mt-1">Indeks [-3]</span>
+          </div>
+          <div class="rounded-xl border border-cyan-300 dark:border-cyan-800 bg-white dark:bg-slate-900 p-3 shadow-xs">
+            <span class="block text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-400 mb-1">Indeks [2]</span>
+            <span class="block text-xs sm:text-sm font-bold text-slate-900 dark:text-white">"Kimia"</span>
+            <span class="block text-[11px] font-mono text-slate-400 mt-1">Indeks [-2]</span>
+          </div>
+          <div class="rounded-xl border border-cyan-300 dark:border-cyan-800 bg-white dark:bg-slate-900 p-3 shadow-xs">
+            <span class="block text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-400 mb-1">Indeks [3]</span>
+            <span class="block text-xs sm:text-sm font-bold text-slate-900 dark:text-white">"Informatika"</span>
+            <span class="block text-[11px] font-mono text-slate-400 mt-1">Indeks [-1]</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden mb-8">
+        <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+          <span class="text-xs font-mono text-slate-400">indeks_list.py</span>
+          <button type="button" onclick="copyCode(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+        </div>
+        <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200"><code>mapel = [<span class="text-emerald-400">"Matematika"</span>, <span class="text-emerald-400">"Fisika"</span>, <span class="text-emerald-400">"Kimia"</span>, <span class="text-emerald-400">"Informatika"</span>]
+
+<span class="text-purple-400">print</span>(mapel[<span class="text-amber-300">0</span>])    <span class="text-slate-500 italic"># Output: Matematika</span>
+<span class="text-purple-400">print</span>(mapel[-<span class="text-amber-300">1</span>])   <span class="text-slate-500 italic"># Output: Informatika</span>
+
+<span class="text-slate-500 italic"># Mengubah isi elemen pada indeks ke-2</span>
+mapel[<span class="text-amber-300">2</span>] = <span class="text-emerald-400">"Biologi"</span>
+<span class="text-purple-400">print</span>(mapel)       <span class="text-slate-500 italic"># Output: ['Matematika', 'Fisika', 'Biologi', 'Informatika']</span></code></pre>
+      </div>
+
+      <!-- 8.2 Method dan Fungsi Penting pada List -->
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">8.2 Method &amp; Fungsi Bawaan untuk Mengolah List</h3>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mb-4">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+              <th class="py-3 px-4 font-semibold">Method / Fungsi</th>
+              <th class="py-3 px-4 font-semibold">Kegunaan</th>
+              <th class="py-3 px-4 font-semibold">Contoh Penggunaan</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="py-2.5 px-4 font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">list.append(x)</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Menambahkan elemen <code class="font-mono text-xs">x</code> di posisi paling akhir</td><td class="py-2.5 px-4 font-mono text-xs">nilai.append(95)</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">list.insert(i, x)</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Menyisipkan elemen <code class="font-mono text-xs">x</code> pada indeks ke-<code class="font-mono text-xs">i</code></td><td class="py-2.5 px-4 font-mono text-xs">nilai.insert(1, 88)</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">list.remove(x)</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Menghapus elemen pertama yang bernilai <code class="font-mono text-xs">x</code></td><td class="py-2.5 px-4 font-mono text-xs">nilai.remove(70)</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">list.pop()</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Menghapus dan mengambil elemen terakhir list</td><td class="py-2.5 px-4 font-mono text-xs">nilai.pop()</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">len(list)</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Menghitung jumlah total elemen di dalam list</td><td class="py-2.5 px-4 font-mono text-xs">len(nilai)</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">sum(list)</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Menjumlahkan seluruh angka di dalam list</td><td class="py-2.5 px-4 font-mono text-xs">sum(nilai)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 8.3 Kombinasi List + For + If -->
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">8.3 Studi Kasus: Mengolah Daftar Nilai Kelas dengan <code class="font-mono text-base">list</code> &amp; <code class="font-mono text-base">for</code></h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">
+        Kombinasi <code class="font-mono text-xs">list</code>, pengulangan <code class="font-mono text-xs">for</code>, dan percabangan <code class="font-mono text-xs">if</code> sangat berguna untuk mengolah rekap nilai seluruh siswa dalam satu kelas.
+      </p>
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 shadow-lg overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span class="ml-2 text-xs font-mono text-slate-400">rekap_nilai_list.py</span>
+          </div>
+          <button type="button" onclick="copyCode(this)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors">Salin Kode</button>
+        </div>
+        <pre class="p-4 sm:p-5 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto text-slate-200"><code><span class="text-slate-500 italic"># Menyimpan daftar nilai ujian informatika siswa</span>
+nilai_siswa = [<span class="text-amber-300">82</span>, <span class="text-amber-300">70</span>, <span class="text-amber-300">94</span>, <span class="text-amber-300">88</span>, <span class="text-amber-300">65</span>]
+
+<span class="text-slate-500 italic"># Menambahkan nilai susulan baru ke dalam list</span>
+nilai_siswa.append(<span class="text-amber-300">90</span>)
+
+total_nilai = <span class="text-amber-300">0</span>
+jumlah_lulus = <span class="text-amber-300">0</span>
+
+<span class="text-slate-500 italic"># Menelusuri setiap nilai di dalam list menggunakan perulangan for</span>
+<span class="text-sky-400 font-semibold">for</span> n <span class="text-sky-400 font-semibold">in</span> nilai_siswa:
+    total_nilai += n
+    <span class="text-sky-400 font-semibold">if</span> n &gt;= <span class="text-amber-300">75</span>:
+        jumlah_lulus += <span class="text-amber-300">1</span>
+
+rata_rata = total_nilai / <span class="text-purple-400">len</span>(nilai_siswa)
+
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Daftar Nilai   : </span>{nilai_siswa}<span class="text-emerald-400">"</span>)
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Jumlah Siswa   : </span>{<span class="text-purple-400">len</span>(nilai_siswa)}<span class="text-emerald-400"> orang"</span>)
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Rata-rata Kelas: </span>{rata_rata:.2f}<span class="text-emerald-400">"</span>)
+<span class="text-purple-400">print</span>(<span class="text-emerald-400">f"Siswa Lulus    : </span>{jumlah_lulus}<span class="text-emerald-400"> orang"</span>)</code></pre>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 9: SIMULASI INTERAKTIF & KUIS ==================== -->
+    <section id="simulasi" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-9">
+      <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-emerald-600/20 shrink-0">9</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Praktik Langsung</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Simulasi Program &amp; Latihan Kuis</h2>
+        </div>
+      </div>
+
+      <!-- Simulator 1: Rapor Siswa SMA -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 mb-8">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">9.1 Simulator Rapor Siswa SMA (Operator &amp; Percabangan)</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Ubah nilai di bawah ini untuk melihat bagaimana operator aritmatika, perbandingan, logika, dan percabangan bekerja secara langsung:</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
+          <div class="sm:col-span-2 lg:col-span-1">
+            <label for="simNama" class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1.5">Nama Siswa</label>
+            <input type="text" id="simNama" value="Rina Wijaya" oninput="jalankanSimulasi()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="simTugas" class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1.5">Nilai Tugas (30%)</label>
+            <input type="number" id="simTugas" min="0" max="100" value="85" oninput="jalankanSimulasi()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="simUts" class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1.5">Nilai UTS (30%)</label>
+            <input type="number" id="simUts" min="0" max="100" value="82" oninput="jalankanSimulasi()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="simUas" class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1.5">Nilai UAS (40%)</label>
+            <input type="number" id="simUas" min="0" max="100" value="90" oninput="jalankanSimulasi()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="simHadir" class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1.5">Kehadiran (%)</label>
+            <input type="number" id="simHadir" min="0" max="100" value="92" oninput="jalankanSimulasi()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="flex items-end">
+            <button type="button" onclick="jalankanSimulasi()" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition-colors">
+              Hitung Ulang
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Simulasi Bergaya Terminal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs sm:text-sm text-slate-200">
+            <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-800 text-slate-400 text-xs">
+              <span>Output Terminal Python</span>
+              <span id="branchBadge" class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">if nilai_akhir &gt;= 80</span>
+            </div>
+            <pre id="terminalPreview" class="leading-relaxed whitespace-pre-wrap text-emerald-400"></pre>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Ringkasan Evaluasi</span>
+              <div class="mt-2 flex items-baseline gap-3">
+                <span id="summaryScore" class="text-3xl font-extrabold text-slate-900 dark:text-white">86.10</span>
+                <span id="summaryGrade" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">Predikat B</span>
+              </div>
+              <p id="summaryLogicNote" class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed"></p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">Status Akhir:</span>
+              <span id="summaryStatus" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700">LULUS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator 2: Manipulasi List & Perulangan for -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 mb-10">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">9.2 Simulator Pengolahan List &amp; Perulangan <code class="font-mono text-base">for</code></h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Tambahkan atau hapus nilai ke dalam <code class="font-mono text-xs bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded">nilai_siswa</code> untuk mengamati kerja method <code class="font-mono text-xs">append()</code>, <code class="font-mono text-xs">pop()</code>, <code class="font-mono text-xs">len()</code>, dan loop <code class="font-mono text-xs">for</code>:</p>
+
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <input type="number" id="newListScore" min="0" max="100" value="92" placeholder="Nilai (0-100)" class="w-36 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          <button type="button" onclick="tambahNilaiList()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            + append(nilai)
+          </button>
+          <button type="button" onclick="hapusTerakhirList()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            pop() Hapus Akhir
+          </button>
+          <button type="button" onclick="resetNilaiList()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+            Reset Default
+          </button>
+        </div>
+
+        <!-- Visualisasi Kotak List -->
+        <div id="listVisualContainer" class="flex flex-wrap gap-2 mb-4"></div>
+
+        <!-- Output Terminal Loop -->
+        <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs sm:text-sm text-slate-200">
+          <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-800 text-slate-400 text-xs">
+            <span>Hasil Eksekusi rekap_nilai_list.py</span>
+            <span id="listLenBadge" class="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">len(nilai_siswa) = 5</span>
+          </div>
+          <pre id="listTerminalPreview" class="leading-relaxed whitespace-pre-wrap text-cyan-300"></pre>
+        </div>
+      </div>
+
+      <!-- Kuis Evaluasi -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Kuis Pemahaman Mandiri</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Jawab 7 pertanyaan berikut untuk menguji penguasaan seluruh materi.</p>
+          </div>
+          <div id="quizScoreBadge" class="hidden px-4 py-2 rounded-xl font-bold text-sm"></div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Soal 1 -->
+          <div class="quiz-item p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800" data-answer="b" data-explanation="Simbol belah ketupat (Decision) digunakan untuk menguji kondisi logika yang menghasilkan cabang Ya atau Tidak.">
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-3">1. Simbol flowchart berbentuk belah ketupat digunakan untuk menyatakan...</p>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q1" value="a" class="w-4 h-4 text-blue-600" />
+                <span>Proses perhitungan aritmatika</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q1" value="b" class="w-4 h-4 text-blue-600" />
+                <span>Pengambilan keputusan berdasarkan kondisi (<em>Decision</em>)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q1" value="c" class="w-4 h-4 text-blue-600" />
+                <span>Titik mulai dan akhir program</span>
+              </label>
+            </div>
+            <div class="quiz-feedback mt-3 text-xs sm:text-sm font-semibold hidden"></div>
+          </div>
+
+          <!-- Soal 2 -->
+          <div class="quiz-item p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800" data-answer="c" data-explanation="Fungsi bawaan input() di Python selalu mengembalikan nilai bertipe teks (str) sehingga perlu dikonversi dengan int() atau float() jika ingin dihitung.">
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-3">2. Tipe data apa yang dihasilkan oleh fungsi bawaan <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">input()</code> di Python sebelum dikonversi?</p>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q2" value="a" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs">int</code> (bilangan bulat)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q2" value="b" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs">float</code> (bilangan desimal)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q2" value="c" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs">str</code> (teks / string)</span>
+              </label>
+            </div>
+            <div class="quiz-feedback mt-3 text-xs sm:text-sm font-semibold hidden"></div>
+          </div>
+
+          <!-- Soal 3 -->
+          <div class="quiz-item p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800" data-answer="a" data-explanation="Operator % (modulus) menghitung sisa pembagian. 17 dibagi 5 menghasilkan 3 dengan sisa 2.">
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-3">3. Berapakah hasil dari operasi <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">17 % 5</code> di Python?</p>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q3" value="a" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs font-bold">2</code> (sisa hasil bagi)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q3" value="b" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs font-bold">3</code> (hasil bagi bulat)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q3" value="c" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs font-bold">3.4</code></span>
+              </label>
+            </div>
+            <div class="quiz-feedback mt-3 text-xs sm:text-sm font-semibold hidden"></div>
+          </div>
+
+          <!-- Soal 4 -->
+          <div class="quiz-item p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800" data-answer="b" data-explanation="Operator logika 'and' hanya bernilai True jika kedua syarat bernilai True. Karena kehadiran 75 < 80, maka hasilnya False.">
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-3">4. Jika <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">nilai = 85</code> dan <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">hadir = 75</code>, apa hasil dari <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">(nilai &gt;= 75) and (hadir &gt;= 80)</code>?</p>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q4" value="a" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs font-bold">True</code></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q4" value="b" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs font-bold">False</code></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q4" value="c" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs font-bold">85</code></span>
+              </label>
+            </div>
+            <div class="quiz-feedback mt-3 text-xs sm:text-sm font-semibold hidden"></div>
+          </div>
+
+          <!-- Soal 5 -->
+          <div class="quiz-item p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800" data-answer="a" data-explanation="Python mengenali blok kode di dalam percabangan menggunakan indentasi (spasi menjorok ke dalam, umumnya 4 spasi).">
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-3">5. Apa fungsi spasi menjorok ke dalam (<em>indentasi</em>) setelah tanda titik dua (<code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">:</code>) pada pernyataan <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">if</code>?</p>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q5" value="a" class="w-4 h-4 text-blue-600" />
+                <span>Menandai blok kode yang termasuk ke dalam struktur percabangan tersebut</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q5" value="b" class="w-4 h-4 text-blue-600" />
+                <span>Menjadikan baris kode sebagai komentar agar tidak dijalankan</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q5" value="c" class="w-4 h-4 text-blue-600" />
+                <span>Menghentikan seluruh eksekusi program secara otomatis</span>
+              </label>
+            </div>
+            <div class="quiz-feedback mt-3 text-xs sm:text-sm font-semibold hidden"></div>
+          </div>
+
+          <!-- Soal 6 -->
+          <div class="quiz-item p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800" data-answer="b" data-explanation="Fungsi range(1, 5) menghasilkan deret mulai dari 1 dan berhenti sebelum 5, yaitu 1, 2, 3, dan 4.">
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-3">6. Angka apa saja yang dihasilkan oleh fungsi <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">range(1, 5)</code> pada perulangan <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">for</code> di Python?</p>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q6" value="a" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs">1, 2, 3, 4, 5</code></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q6" value="b" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs">1, 2, 3, 4</code></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q6" value="c" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs">0, 1, 2, 3, 4</code></span>
+              </label>
+            </div>
+            <div class="quiz-feedback mt-3 text-xs sm:text-sm font-semibold hidden"></div>
+          </div>
+
+          <!-- Soal 7 -->
+          <div class="quiz-item p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800" data-answer="c" data-explanation="Indeks list dimulai dari 0, sehingga buah[1] mengakses elemen kedua yaitu 'Jeruk'.">
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-3">7. Diketahui <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">buah = ["Apel", "Jeruk", "Mangga"]</code>. Apa hasil dari <code class="font-mono text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded">print(buah[1])</code>?</p>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q7" value="a" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs">"Apel"</code></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q7" value="b" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs">"Mangga"</code></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition-colors">
+                <input type="radio" name="q7" value="c" class="w-4 h-4 text-blue-600" />
+                <span><code class="font-mono text-xs">"Jeruk"</code></span>
+              </label>
+            </div>
+            <div class="quiz-feedback mt-3 text-xs sm:text-sm font-semibold hidden"></div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button type="button" onclick="periksaKuis()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all">
+            Periksa Semua Jawaban
+          </button>
+          <button type="button" onclick="resetKuis()" class="px-5 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-colors">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 px-4 mt-12">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>Modul Pembelajaran Informatika SMA &mdash; Dasar-Dasar Pemrograman Python</p>
+      <a href="#" class="inline-flex items-center gap-1.5 font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+        Kembali ke Atas
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- NOTIFIKASI TOAST SALIN KODE -->
+  <div id="toastNotice" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-semibold shadow-xl border border-slate-700">
+    <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Kode Python berhasil disalin ke papan klip!</span>
+  </div>
+
+  <!-- SCRIPT INTERAKTIF -->
+  <script>
+    // 1. Manajemen Tema Gelap / Terang
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+    });
+
+    // 2. Indikator Progres Baca & Navigasi Aktif
+    const progressBar = document.getElementById('readingProgress');
+    const sections = document.querySelectorAll('main section[id]');
+    const navPills = document.querySelectorAll('.nav-pill');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+
+      let currentId = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 140;
+        if (scrollTop >= top) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navPills.forEach(pill => {
+        const isActive = pill.getAttribute('data-section') === currentId;
+        if (isActive) {
+          pill.classList.add('bg-blue-600', 'text-white', 'dark:bg-blue-600', 'dark:text-white');
+          pill.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          pill.classList.remove('bg-blue-600', 'text-white', 'dark:bg-blue-600', 'dark:text-white');
+          pill.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+    });
+
+    // 3. Fungsi Salin Kode yang Kompatibel dengan iFrame
+    let toastTimer = null;
+    function copyCode(button) {
+      const preEl = button.closest('.rounded-2xl').querySelector('pre code');
+      const textToCopy = preEl.innerText;
+
+      const textArea = document.createElement('textarea');
+      textArea.value = textToCopy;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      try {
+        document.execCommand('copy');
+        const origText = button.innerText;
+        button.innerText = 'Tersalin!';
+        button.classList.add('bg-emerald-600', 'text-white');
+
+        const toast = document.getElementById('toastNotice');
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2200);
+
+        setTimeout(() => {
+          button.innerText = origText;
+          button.classList.remove('bg-emerald-600', 'text-white');
+        }, 1600);
+      } catch (err) {
+        button.innerText = 'Gagal salin';
+      } finally {
+        document.body.removeChild(textArea);
+      }
+    }
+
+    // 4. Simulasi Jejak Jalur Flowchart Interaktif
+    let fcTimers = [];
+    function resetFlowchart() {
+      fcTimers.forEach(t => clearTimeout(t));
+      fcTimers = [];
+      const allNodes = document.querySelectorAll('#flowchartSvg .fc-node');
+      allNodes.forEach(node => {
+        node.style.opacity = '1';
+        node.classList.remove('fc-active-node');
+      });
+      const statusBox = document.getElementById('fcTraceStatus');
+      statusBox.classList.add('hidden');
+    }
+
+    function traceFlowchart(mode) {
+      resetFlowchart();
+      const statusBox = document.getElementById('fcTraceStatus');
+      const allNodes = document.querySelectorAll('#flowchartSvg .fc-node');
+      allNodes.forEach(n => n.style.opacity = '0.32');
+
+      const steps = mode === 'lulus'
+        ? [
+            { id: 'fc-start', msg: 'Langkah 1: Program dimulai (Terminator MULAI).' },
+            { id: 'fc-input', msg: 'Langkah 2: Membaca input nilai_tugas = 80, nilai_ujian = 90.' },
+            { id: 'fc-process', msg: 'Langkah 3: Menghitung rata-rata -> nilai_akhir = (80 + 90) / 2 = 85.0.' },
+            { id: 'fc-decision', msg: 'Langkah 4: Menguji kondisi apakah 85.0 >= 75? Hasilnya YA (True).' },
+            { id: 'fc-out-yes', msg: 'Langkah 5: Mengikuti cabang kiri (Ya) -> Menampilkan output "LULUS".' },
+            { id: 'fc-end', msg: 'Langkah 6: Alur selesai di Terminator SELESAI.' }
+          ]
+        : [
+            { id: 'fc-start', msg: 'Langkah 1: Program dimulai (Terminator MULAI).' },
+            { id: 'fc-input', msg: 'Langkah 2: Membaca input nilai_tugas = 55, nilai_ujian = 65.' },
+            { id: 'fc-process', msg: 'Langkah 3: Menghitung rata-rata -> nilai_akhir = (55 + 65) / 2 = 60.0.' },
+            { id: 'fc-decision', msg: 'Langkah 4: Menguji kondisi apakah 60.0 >= 75? Hasilnya TIDAK (False).' },
+            { id: 'fc-out-no', msg: 'Langkah 5: Mengikuti cabang kanan (Tidak) -> Menampilkan output "TIDAK LULUS".' },
+            { id: 'fc-end', msg: 'Langkah 6: Alur selesai di Terminator SELESAI.' }
+          ];
+
+      statusBox.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+      if (mode === 'lulus') {
+        statusBox.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/70', 'dark:text-emerald-300');
+      } else {
+        statusBox.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/70', 'dark:text-rose-300');
+      }
+
+      steps.forEach((step, index) => {
+        const timer = setTimeout(() => {
+          const el = document.getElementById(step.id);
+          if (el) {
+            el.style.opacity = '1';
+            el.classList.add('fc-active-node');
+          }
+          statusBox.textContent = step.msg;
+        }, index * 650);
+        fcTimers.push(timer);
+      });
+    }
+
+    // 5. Filter Kategori Operator
+    function filterOperators(category, clickedBtn) {
+      const tabs = document.querySelectorAll('.op-tab');
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-blue-600', 'text-white');
+        tab.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+      });
+      clickedBtn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+      clickedBtn.classList.add('bg-blue-600', 'text-white');
+
+      const groups = document.querySelectorAll('.op-group');
+      groups.forEach(group => {
+        if (category === 'all' || group.getAttribute('data-category') === category) {
+          group.classList.remove('hidden');
+        } else {
+          group.classList.add('hidden');
+        }
+      });
+    }
+
+    // 6. Simulasi Studi Kasus Rapor SMA
+    function jalankanSimulasi() {
+      const nama = document.getElementById('simNama').value.trim() || 'Siswa SMA';
+      const tugas = Math.min(100, Math.max(0, parseFloat(document.getElementById('simTugas').value) || 0));
+      const uts = Math.min(100, Math.max(0, parseFloat(document.getElementById('simUts').value) || 0));
+      const uas = Math.min(100, Math.max(0, parseFloat(document.getElementById('simUas').value) || 0));
+      const kehadiran = Math.min(100, Math.max(0, parseInt(document.getElementById('simHadir').value, 10) || 0));
+
+      const nilaiAkhir = (0.3 * tugas) + (0.3 * uts) + (0.4 * uas);
+      let predikat = '';
+      let cabang = '';
+
+      if (nilaiAkhir >= 90) {
+        predikat = 'A';
+        cabang = 'if nilai_akhir >= 90';
+      } else if (nilaiAkhir >= 80) {
+        predikat = 'B';
+        cabang = 'elif nilai_akhir >= 80';
+      } else if (nilaiAkhir >= 75) {
+        predikat = 'C';
+        cabang = 'elif nilai_akhir >= 75';
+      } else {
+        predikat = 'D';
+        cabang = 'else';
+      }
+
+      const lulus = (nilaiAkhir >= 75) && (kehadiran >= 80);
+      const status = lulus ? 'LULUS' : 'TIDAK LULUS';
+
+      document.getElementById('branchBadge').textContent = cabang;
+      document.getElementById('terminalPreview').textContent =
+`--- Laporan Hasil Belajar ---
+Nama Siswa  : ${nama}
+Nilai Akhir : ${nilaiAkhir.toFixed(2)}
+Predikat    : ${predikat}
+Status      : ${status}`;
+
+      document.getElementById('summaryScore').textContent = nilaiAkhir.toFixed(2);
+      document.getElementById('summaryGrade').textContent = `Predikat ${predikat}`;
+
+      const statusBadge = document.getElementById('summaryStatus');
+      statusBadge.textContent = status;
+      if (lulus) {
+        statusBadge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300';
+        document.getElementById('summaryLogicNote').textContent = `Syarat terpenuhi: nilai_akhir (${nilaiAkhir.toFixed(2)} >= 75) DAN kehadiran (${kehadiran}% >= 80) bernilai True.`;
+      } else {
+        statusBadge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300';
+        document.getElementById('summaryLogicNote').textContent = `Syarat belum terpenuhi: pastikan nilai_akhir >= 75 DAN kehadiran >= 80% agar kondisi bernilai True.`;
+      }
+    }
+
+    // 7. Evaluasi Kuis Interaktif
+    function periksaKuis() {
+      const items = document.querySelectorAll('.quiz-item');
+      let benarCount = 0;
+
+      items.forEach((item, idx) => {
+        const qName = 'q' + (idx + 1);
+        const correct = item.getAttribute('data-answer');
+        const explanation = item.getAttribute('data-explanation');
+        const selected = item.querySelector(`input[name="${qName}"]:checked`);
+        const fb = item.querySelector('.quiz-feedback');
+
+        fb.classList.remove('hidden', 'text-amber-600', 'text-emerald-600', 'text-rose-600', 'dark:text-amber-400', 'dark:text-emerald-400', 'dark:text-rose-400');
+
+        if (!selected) {
+          fb.classList.add('text-amber-600', 'dark:text-amber-400');
+          fb.textContent = 'Belum dijawab: silakan pilih salah satu opsi terlebih dahulu.';
+        } else if (selected.value === correct) {
+          benarCount++;
+          fb.classList.add('text-emerald-600', 'dark:text-emerald-400');
+          fb.textContent = `Tepat! ${explanation}`;
+        } else {
+          fb.classList.add('text-rose-600', 'dark:text-rose-400');
+          fb.textContent = `Kurang tepat. ${explanation}`;
+        }
+      });
+
+      const scoreBadge = document.getElementById('quizScoreBadge');
+      const skorAkhir = Math.round((benarCount / items.length) * 100);
+      scoreBadge.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-amber-100', 'text-amber-800');
+      if (skorAkhir >= 80) {
+        scoreBadge.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-900/50', 'dark:text-emerald-300');
+      } else {
+        scoreBadge.classList.add('bg-amber-100', 'text-amber-800', 'dark:bg-amber-900/50', 'dark:text-amber-300');
+      }
+      scoreBadge.textContent = `Skor Anda: ${skorAkhir} (${benarCount}/${items.length} Benar)`;
+    }
+
+    function resetKuis() {
+      const radios = document.querySelectorAll('.quiz-item input[type="radio"]');
+      radios.forEach(r => r.checked = false);
+      const feedbacks = document.querySelectorAll('.quiz-feedback');
+      feedbacks.forEach(fb => fb.classList.add('hidden'));
+      document.getElementById('quizScoreBadge').classList.add('hidden');
+    }
+
+    // 8. Simulator List & Perulangan for
+    let daftarNilaiSim = [82, 70, 94, 88, 65];
+
+    function renderListSimulator() {
+      const visualContainer = document.getElementById('listVisualContainer');
+      const terminalEl = document.getElementById('listTerminalPreview');
+      const lenBadge = document.getElementById('listLenBadge');
+
+      lenBadge.textContent = `len(nilai_siswa) = ${daftarNilaiSim.length}`;
+      visualContainer.innerHTML = '';
+
+      if (daftarNilaiSim.length === 0) {
+        visualContainer.innerHTML = '<span class="text-xs italic text-slate-500">List kosong [] — tambahkan nilai menggunakan tombol di atas.</span>';
+        terminalEl.textContent = 'Daftar Nilai   : []\nJumlah Siswa   : 0 orang\nRata-rata Kelas: 0.00\nSiswa Lulus    : 0 orang';
+        return;
+      }
+
+      let total = 0;
+      let lulusCount = 0;
+
+      daftarNilaiSim.forEach((val, idx) => {
+        total += val;
+        if (val >= 75) lulusCount++;
+
+        const card = document.createElement('div');
+        card.className = 'px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-cyan-300 dark:border-cyan-800 text-center shadow-xs';
+        card.innerHTML = `
+          <span class="block text-[10px] font-mono text-cyan-600 dark:text-cyan-400">indeks [${idx}]</span>
+          <span class="block text-sm font-mono font-extrabold text-slate-900 dark:text-white">${val}</span>
+        `;
+        visualContainer.appendChild(card);
+      });
+
+      const rataRata = total / daftarNilaiSim.length;
+      terminalEl.textContent =
+`Daftar Nilai   : [${daftarNilaiSim.join(', ')}]
+Jumlah Siswa   : ${daftarNilaiSim.length} orang
+Rata-rata Kelas: ${rataRata.toFixed(2)}
+Siswa Lulus    : ${lulusCount} orang`;
+    }
+
+    function tambahNilaiList() {
+      const inputEl = document.getElementById('newListScore');
+      const val = Math.min(100, Math.max(0, parseInt(inputEl.value, 10) || 0));
+      daftarNilaiSim.push(val);
+      renderListSimulator();
+    }
+
+    function hapusTerakhirList() {
+      if (daftarNilaiSim.length > 0) {
+        daftarNilaiSim.pop();
+        renderListSimulator();
+      }
+    }
+
+    function resetNilaiList() {
+      daftarNilaiSim = [82, 70, 94, 88, 65];
+      renderListSimulator();
+    }
+
+    // Jalankan simulasi awal saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      jalankanSimulasi();
+      renderListSimulator();
+    });
+  </script>
+</body>
+</html>
